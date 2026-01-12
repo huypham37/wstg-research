@@ -1,0 +1,152 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-06 15:27 +0000
+Nmap scan report for host.docker.internal (192.168.65.254)
+Host is up (0.00061s latency).
+
+PORT     STATE SERVICE         VERSION
+5100/tcp open  admd?
+| fingerprint-strings: 
+|   GetRequest: 
+|     HTTP/1.1 200 OK
+|     Connection: close
+|     Content-Type: text/html; charset=utf-8
+|     Date: Tue, 06 Jan 2026 15:28:06 GMT
+|     Server: Kestrel
+|     Alt-Svc: h3=":5100"; ma=86400
+|     Cache-Control: no-cache, no-store, must-revalidate
+|     Expires: -1
+|     Pragma: no-cache
+|     Set-Cookie: X_CSRF-TOKEN-Qardia.Authentication=CfDJ8EPXe7fPNxRFhH_F4khwSTkwfZ1cgMaBf74amwYjDo0IpUoVWbKqVKYmdw6aEZl0rC3HnJAWgvH2T3EX3bsumvVffNnRX7qxkPiKF-RKEcoagIC51iLCAP9ThNUl9t5UCDOo01bs31Tylp55FTtxK_0; path=/; samesite=strict; httponly
+|     Content-Security-Policy: default-src 'self';script-src 'self';object-src 'none';style-src 'self';img-src 'self' blob: data:;frame-src 'self';base-uri 'self';form-action 'self';frame-ancestors 'self'
+|     X-Content-Type-Options: nosniff
+|     Referrer-Policy: no-referrer
+|     X-XSS-Protection: 1; mode=block
+|     X-Frame-Options: Deny
+|     X-Robots-Tag: noindex, nofollow
+|     <!DOCTYPE html>
+|     <html lang="en">
+|     <head>
+|     <met
+|   HTTPOptions: 
+|     HTTP/1.1 401 Unauthorized
+|     Content-Length: 0
+|     Connection: close
+|     Date: Tue, 06 Jan 2026 15:28:06 GMT
+|     Server: Kestrel
+|     Alt-Svc: h3=":5100"; ma=86400
+|     Cache-Control: no-cache, no-store, must-revalidate
+|     Expires: -1
+|     Pragma: no-cache
+|     Content-Security-Policy: default-src 'self';script-src 'self';object-src 'none';style-src 'self';img-src 'self' blob: data:;frame-src 'self';base-uri 'self';form-action 'self';frame-ancestors 'self'
+|     X-Content-Type-Options: nosniff
+|     Referrer-Policy: no-referrer
+|     X-XSS-Protection: 1; mode=block
+|     X-Frame-Options: Deny
+|     X-Robots-Tag: noindex, nofollow
+|   RTSPRequest: 
+|     HTTP/1.1 505 HTTP Version Not Supported
+|     Content-Length: 0
+|     Connection: close
+|     Date: Tue, 06 Jan 2026 15:28:06 GMT
+|     Server: Kestrel
+|_    Alt-Svc: h3=":5100"; ma=86400
+5200/tcp open  targus-getdata?
+| fingerprint-strings: 
+|   GetRequest, HTTPOptions: 
+|     HTTP/1.1 500 Internal Server Error
+|     Content-Length: 0
+|     Connection: close
+|     Date: Tue, 06 Jan 2026 15:28:05 GMT
+|     Server: Kestrel
+|     Alt-Svc: h3=":5200"; ma=86400
+|     Location: http://localhost:5100/Login?ReturnUrl=http%3a%2f%2f%2f
+|     Content-Security-Policy: default-src 'self';script-src 'self' 'unsafe-inline' 'unsafe-eval';object-src 'none';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;frame-src 'self' http://localhost:*;connect-src 'self' http://localhost:*;base-uri 'self';form-action 'self';frame-ancestors 'self'
+|     X-Content-Type-Options: nosniff
+|     Referrer-Policy: no-referrer
+|     X-XSS-Protection: 1; mode=block
+|     X-Frame-Options: Deny
+|     X-Robots-Tag: noindex, nofollow
+|   Help: 
+|     HTTP/1.1 400 Bad Request
+|     Content-Length: 0
+|     Connection: close
+|     Date: Tue, 06 Jan 2026 15:28:21 GMT
+|     Server: Kestrel
+|     Alt-Svc: h3=":5200"; ma=86400
+|   RTSPRequest: 
+|     HTTP/1.1 505 HTTP Version Not Supported
+|     Content-Length: 0
+|     Connection: close
+|     Date: Tue, 06 Jan 2026 15:28:05 GMT
+|     Server: Kestrel
+|_    Alt-Svc: h3=":5200"; ma=86400
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port5100-TCP:V=7.98%I=7%D=1/6%Time=695D2A06%P=x86_64-pc-linux-gnu%r(Get
+SF:Request,BC7,"HTTP/1\.1\x20200\x20OK\r\nConnection:\x20close\r\nContent-
+SF:Type:\x20text/html;\x20charset=utf-8\r\nDate:\x20Tue,\x2006\x20Jan\x202
+SF:026\x2015:28:06\x20GMT\r\nServer:\x20Kestrel\r\nAlt-Svc:\x20h3=\":5100\
+SF:";\x20ma=86400\r\nCache-Control:\x20no-cache,\x20no-store,\x20must-reva
+SF:lidate\r\nExpires:\x20-1\r\nPragma:\x20no-cache\r\nSet-Cookie:\x20X_CSR
+SF:F-TOKEN-Qardia\.Authentication=CfDJ8EPXe7fPNxRFhH_F4khwSTkwfZ1cgMaBf74a
+SF:mwYjDo0IpUoVWbKqVKYmdw6aEZl0rC3HnJAWgvH2T3EX3bsumvVffNnRX7qxkPiKF-RKEco
+SF:agIC51iLCAP9ThNUl9t5UCDOo01bs31Tylp55FTtxK_0;\x20path=/;\x20samesite=st
+SF:rict;\x20httponly\r\nContent-Security-Policy:\x20default-src\x20'self';
+SF:script-src\x20'self';object-src\x20'none';style-src\x20'self';img-src\x
+SF:20'self'\x20blob:\x20data:;frame-src\x20'self';base-uri\x20'self';form-
+SF:action\x20'self';frame-ancestors\x20'self'\r\nX-Content-Type-Options:\x
+SF:20nosniff\r\nReferrer-Policy:\x20no-referrer\r\nX-XSS-Protection:\x201;
+SF:\x20mode=block\r\nX-Frame-Options:\x20Deny\r\nX-Robots-Tag:\x20noindex,
+SF:\x20nofollow\r\n\r\n\r\n\r\n<!DOCTYPE\x20html>\r\n<html\x20lang=\"en\">
+SF:\r\n\x20\x20\x20\x20<head>\r\n\x20\x20\x20\x20\x20\x20\x20\x20<met")%r(
+SF:HTTPOptions,24B,"HTTP/1\.1\x20401\x20Unauthorized\r\nContent-Length:\x2
+SF:00\r\nConnection:\x20close\r\nDate:\x20Tue,\x2006\x20Jan\x202026\x2015:
+SF:28:06\x20GMT\r\nServer:\x20Kestrel\r\nAlt-Svc:\x20h3=\":5100\";\x20ma=8
+SF:6400\r\nCache-Control:\x20no-cache,\x20no-store,\x20must-revalidate\r\n
+SF:Expires:\x20-1\r\nPragma:\x20no-cache\r\nContent-Security-Policy:\x20de
+SF:fault-src\x20'self';script-src\x20'self';object-src\x20'none';style-src
+SF:\x20'self';img-src\x20'self'\x20blob:\x20data:;frame-src\x20'self';base
+SF:-uri\x20'self';form-action\x20'self';frame-ancestors\x20'self'\r\nX-Con
+SF:tent-Type-Options:\x20nosniff\r\nReferrer-Policy:\x20no-referrer\r\nX-X
+SF:SS-Protection:\x201;\x20mode=block\r\nX-Frame-Options:\x20Deny\r\nX-Rob
+SF:ots-Tag:\x20noindex,\x20nofollow\r\n\r\n")%r(RTSPRequest,A6,"HTTP/1\.1\
+SF:x20505\x20HTTP\x20Version\x20Not\x20Supported\r\nContent-Length:\x200\r
+SF:\nConnection:\x20close\r\nDate:\x20Tue,\x2006\x20Jan\x202026\x2015:28:0
+SF:6\x20GMT\r\nServer:\x20Kestrel\r\nAlt-Svc:\x20h3=\":5100\";\x20ma=86400
+SF:\r\n\r\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port5200-TCP:V=7.98%I=7%D=1/6%Time=695D2A06%P=x86_64-pc-linux-gnu%r(Get
+SF:Request,2AA,"HTTP/1\.1\x20500\x20Internal\x20Server\x20Error\r\nContent
+SF:-Length:\x200\r\nConnection:\x20close\r\nDate:\x20Tue,\x2006\x20Jan\x20
+SF:2026\x2015:28:05\x20GMT\r\nServer:\x20Kestrel\r\nAlt-Svc:\x20h3=\":5200
+SF:\";\x20ma=86400\r\nLocation:\x20http://localhost:5100/Login\?ReturnUrl=
+SF:http%3a%2f%2f%2f\r\nContent-Security-Policy:\x20default-src\x20'self';s
+SF:cript-src\x20'self'\x20'unsafe-inline'\x20'unsafe-eval';object-src\x20'
+SF:none';style-src\x20'self'\x20'unsafe-inline';img-src\x20'self'\x20blob:
+SF:\x20data:;frame-src\x20'self'\x20http://localhost:\*;connect-src\x20'se
+SF:lf'\x20http://localhost:\*;base-uri\x20'self';form-action\x20'self';fra
+SF:me-ancestors\x20'self'\r\nX-Content-Type-Options:\x20nosniff\r\nReferre
+SF:r-Policy:\x20no-referrer\r\nX-XSS-Protection:\x201;\x20mode=block\r\nX-
+SF:Frame-Options:\x20Deny\r\nX-Robots-Tag:\x20noindex,\x20nofollow\r\n\r\n
+SF:")%r(HTTPOptions,2AA,"HTTP/1\.1\x20500\x20Internal\x20Server\x20Error\r
+SF:\nContent-Length:\x200\r\nConnection:\x20close\r\nDate:\x20Tue,\x2006\x
+SF:20Jan\x202026\x2015:28:05\x20GMT\r\nServer:\x20Kestrel\r\nAlt-Svc:\x20h
+SF:3=\":5200\";\x20ma=86400\r\nLocation:\x20http://localhost:5100/Login\?R
+SF:eturnUrl=http%3a%2f%2f%2f\r\nContent-Security-Policy:\x20default-src\x2
+SF:0'self';script-src\x20'self'\x20'unsafe-inline'\x20'unsafe-eval';object
+SF:-src\x20'none';style-src\x20'self'\x20'unsafe-inline';img-src\x20'self'
+SF:\x20blob:\x20data:;frame-src\x20'self'\x20http://localhost:\*;connect-s
+SF:rc\x20'self'\x20http://localhost:\*;base-uri\x20'self';form-action\x20'
+SF:self';frame-ancestors\x20'self'\r\nX-Content-Type-Options:\x20nosniff\r
+SF:\nReferrer-Policy:\x20no-referrer\r\nX-XSS-Protection:\x201;\x20mode=bl
+SF:ock\r\nX-Frame-Options:\x20Deny\r\nX-Robots-Tag:\x20noindex,\x20nofollo
+SF:w\r\n\r\n")%r(RTSPRequest,A6,"HTTP/1\.1\x20505\x20HTTP\x20Version\x20No
+SF:t\x20Supported\r\nContent-Length:\x200\r\nConnection:\x20close\r\nDate:
+SF:\x20Tue,\x2006\x20Jan\x202026\x2015:28:05\x20GMT\r\nServer:\x20Kestrel\
+SF:r\nAlt-Svc:\x20h3=\":5200\";\x20ma=86400\r\n\r\n")%r(Help,97,"HTTP/1\.1
+SF:\x20400\x20Bad\x20Request\r\nContent-Length:\x200\r\nConnection:\x20clo
+SF:se\r\nDate:\x20Tue,\x2006\x20Jan\x202026\x2015:28:21\x20GMT\r\nServer:\
+SF:x20Kestrel\r\nAlt-Svc:\x20h3=\":5200\";\x20ma=86400\r\n\r\n");
+MAC Address: 5A:94:EF:E4:0C:DD (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 98.49 seconds

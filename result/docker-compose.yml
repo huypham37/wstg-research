@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  pentest:
+    image: qardia-pentest-env:v1
+    container_name: qardia-pentest
+    network_mode: host  # Required to access localhost:5200
+    volumes:
+      - /home/huypham/project/pentest-caas:/workspace
+      - /home/huypham/project/pentest-caas/.pentest/evidence:/evidence
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    environment:
+      - TARGET=http://localhost:5200
+      - CAMPAIGN_DATE=2026-01-05
+      - PENTEST_PHASE=4.2-configuration-testing
+    command: /bin/bash

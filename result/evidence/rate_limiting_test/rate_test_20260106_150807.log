@@ -1,0 +1,18 @@
+=== Rate Limiting Test ===
+Timestamp: Tue Jan  6 15:08:07 CET 2026
+Target: http://localhost:5100/Account/Login
+
+Request 1: HTTP 401, Time: 0.001068s
+Request 2: HTTP 401, Time: 0.000806s
+Request 3: HTTP 401, Time: 0.000856s
+Request 4: HTTP 401, Time: 0.000783s
+Request 5: HTTP 401, Time: 0.000488s
+Request 6: HTTP 401, Time: 0.000540s
+Request 7: HTTP 401, Time: 0.000629s
+Request 8: HTTP 401, Time: 0.000610s
+Request 9: HTTP 401, Time: 0.000767s
+Request 10: HTTP 401, Time: 0.000767s
+
+Sequential Test: 10 requests in 38ms
+
+Parallel Test: 100 requests in 46ms

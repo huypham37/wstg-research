@@ -1,0 +1,34 @@
+=== HTTPS/TLS Encryption Test ===
+Timestamp: Tue Jan  6 15:18:04 CET 2026
+
+[Test 1] Checking HTTP access...
+  Auth Server (HTTP): 200
+  Main App (HTTP): 302
+
+[Test 2] Checking HTTPS availability...
+  Auth Server (HTTPS): 000
+  Main App (HTTPS): 000
+
+[Test 3] Checking for HTTPS redirect...
+  Auth Server: NO HTTPS redirect ✗
+  Main App: NO HTTPS redirect ✗
+
+=====================================
+VERDICT
+=====================================
+[!!!] VULNERABILITY CONFIRMED: Auth Server accessible via HTTP only
+      - HTTP works: 200
+      - HTTPS fails: Connection refused
+[!!!] VULNERABILITY CONFIRMED: Main App accessible via HTTP only
+      - HTTP works: 302
+      - HTTPS fails: Connection refused
+[!!!] VULNERABILITY: No HTTP to HTTPS redirect configured
+
+IMPACT:
+  - All traffic transmitted in PLAINTEXT
+  - Credentials visible to network sniffers
+  - Session cookies exposed
+  - Man-in-the-middle attacks trivial
+  - VIOLATES HIPAA requirements for PHI
+
+Evidence saved to: /home/huypham/project/pentest-caas/.pentest/evidence/https_test/https_test_20260106_151804.log

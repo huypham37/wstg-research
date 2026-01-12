@@ -1,0 +1,11 @@
+{
+  "task_id": "4.2.6-http-methods",
+  "name": "http-methods",
+  "status": "pending",
+  "started_at": null,
+  "completed_at": null,
+  "assigned_agent": null,
+  "attempts": 0,
+  "findings": [],
+  "notes": []
+}

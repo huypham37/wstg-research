@@ -1,0 +1,59 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Caas Qardia - 10.5 (build 6005.107)</title>
+        <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+        <link rel="stylesheet" type="text/css" href="/styles/authentication.css">
+    </head>
+<body>
+
+
+<div class="headerDiv">
+    <div class="userInfo headerText">
+        
+
+    </div>
+        <a href="https://www.piemedicalimaging.com" target="_blank">
+            <img id="headerLogoImage" src="/assets/logo.svg" alt="logo">
+        </a>
+</div>
+    
+<div class="contentWrapper foregroundNormal">
+    <div class="content">
+
+        
+<div class="title">Login to Caas Qardia</div>
+<span id="reason" class="reason"></span>
+
+<form action="/" class="loginForm" id="authForm" method="post" novalidate="true">    <p class="label">Username</p>
+    <label>
+        <input class="textBox" title="username" placeholder="" name="username" autocomplete="username" autofocus/>
+    </label>
+    <p class="label">Password</p>
+    <label>
+        <input class="textBox" title="password" placeholder="" name="password" type="password" autocomplete="current-password"/>
+    </label>
+    <span class="forceLogin" id="forceLogin">
+        <input type="checkbox" name="force" id="force" value="true"/>
+        <label for="force">Log out the other session</label>
+    </span>
+    <div class="buttons">
+        <input type="submit" value="Login" class="textButton" id="submitButton"/>
+    </div>
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8EPXe7fPNxRFhH_F4khwSTmqYLXCOBlTkVzp9V7dtDH_WWJtR1E8TQZ4-fNtd55pE7aSXii3aJ6pKxp-Dv62-8AXSRcMsPpmqXA9OFc0fGbqSUuEyEzl_GLHJIaGwMYRGUXpGIeIL3fRhrNpnopp11s" /></form>
+<script src="/js/authentication/login.js" type="text/javascript" defer></script>
+
+    </div>
+        <label id="loadingText" class="loadingText">Loading...</label>
+</div>
+
+<div class="footerDiv footerText">&copy; 2026 - Caas Qardia</div>
+
+<script src="/util.js"></script>
+<script src="/application.js"></script>
+</body>
+</html>

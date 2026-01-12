@@ -1,0 +1,11 @@
+=== Testing HTTP Methods on Admin Endpoints ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0HTTP/1.1 401 Unauthorized
+Content-Length: 0
+Date: Tue, 06 Jan 2026 16:47:19 GMT
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 401 Unauthorized
+Content-Length: 0

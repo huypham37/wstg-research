@@ -1,0 +1,13 @@
+# Nmap 7.98 scan initiated Mon Jan  5 08:43:35 2026 as: /usr/lib/nmap/nmap --script smb-vuln-* -p 445 -oN /evidence/nmap/smb-vuln-scan-complete.txt host.docker.internal
+Nmap scan report for host.docker.internal (192.168.65.254)
+Host is up (0.0028s latency).
+
+PORT    STATE SERVICE
+445/tcp open  microsoft-ds
+MAC Address: 5A:94:EF:E4:0C:DD (Unknown)
+
+Host script results:
+|_smb-vuln-ms10-054: false
+|_smb-vuln-ms10-061: Could not negotiate a connection:SMB: Failed to receive bytes: EOF
+
+# Nmap done at Mon Jan  5 08:43:47 2026 -- 1 IP address (1 host up) scanned in 11.86 seconds

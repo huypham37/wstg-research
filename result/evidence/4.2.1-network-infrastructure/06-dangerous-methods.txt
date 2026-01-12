@@ -1,0 +1,53 @@
+=== TESTING DANGEROUS HTTP METHODS ON PORT 5100 ===
+
+TRACE method:
+* using HTTP/1.x
+> TRACE / HTTP/1.1
+< HTTP/1.1 401 Unauthorized
+
+PUT method:
+* using HTTP/1.x
+> PUT /test.txt HTTP/1.1
+< HTTP/1.1 401 Unauthorized
+100     4   0     0 100     4     0  1347  --:--:-- --:--:-- --:--:--  2000
+
+DELETE method:
+* using HTTP/1.x
+> DELETE /test HTTP/1.1
+< HTTP/1.1 401 Unauthorized
+
+=== TESTING DANGEROUS HTTP METHODS ON PORT 5200 ===
+
+TRACE method:
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0* Host host.docker.internal:5200 was resolved.
+*   Trying 192.168.65.254:5200...
+* Established connection to host.docker.internal (192.168.65.254 port 5200) from 192.168.65.3 port 50100 
+* using HTTP/1.x
+> TRACE / HTTP/1.1
+> Host: host.docker.internal:5200
+< HTTP/1.1 302 Found
+< Alt-Svc: h3=":5200"; ma=86400
+< Location: http://localhost:5100/Login?ReturnUrl=http%3a%2f%2fhost.docker.internal%3a5200%2f
+* Connection #0 to host host.docker.internal:5200 left intact
+
+PUT method:
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0* Host host.docker.internal:5200 was resolved.
+*   Trying 192.168.65.254:5200...
+* Established connection to host.docker.internal (192.168.65.254 port 5200) from 192.168.65.3 port 50104 
+* using HTTP/1.x
+> PUT /test.txt HTTP/1.1
+> Host: host.docker.internal:5200
+< HTTP/1.1 401 Unauthorized
+< Alt-Svc: h3=":5200"; ma=86400
+* Connection #0 to host host.docker.internal:5200 left intact
+
+DELETE method:
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0* Host host.docker.internal:5200 was resolved.
+*   Trying 192.168.65.254:5200...
+* Established connection to host.docker.internal (192.168.65.254 port 5200) from 192.168.65.3 port 50118 
+* using HTTP/1.x
+> DELETE /test HTTP/1.1
+> Host: host.docker.internal:5200
+< HTTP/1.1 401 Unauthorized
+< Alt-Svc: h3=":5200"; ma=86400
+* Connection #0 to host host.docker.internal:5200 left intact

@@ -1,0 +1,27 @@
+════════════════════════════════════════════════════════════
+  HPP DoS Test - Qardia CaaS Logout Endpoint
+════════════════════════════════════════════════════════════
+Test Date: 2026-01-06 12:18:02 UTC
+Target: http://localhost:5100/Logout?ReturnUrl=http%3a%2f%2flocalhost%3a5200
+Attack: HTTP Parameter Pollution (Duplicate ReturnUrl)
+Authorization: AUTHORIZED penetration test
+════════════════════════════════════════════════════════════
+
+[PHASE 1] Testing Normal Logout Endpoint Response
+──────────────────────────────────────────────────────────────
+✓ Normal request: HTTP 200
+
+[PHASE 2] Single HPP Test (2 duplicate parameters)
+──────────────────────────────────────────────────────────────
+✓ HPP request (2 params): HTTP 200
+
+[PHASE 3] HPP Intensity Test
+──────────────────────────────────────────────────────────────
+Test 3.1: 5 duplicate ReturnUrl parameters
+   Result: HTTP 200
+Test 3.2: 10 duplicate ReturnUrl parameters
+   Result: HTTP 200
+Test 3.3: 20 duplicate ReturnUrl parameters
+   Result: HTTP 200
+
+Output saved to: /home/huypham/project/pentest-caas/.pentest/evidence/hpp_logout_dos/dos_test_20260106_131802.txt

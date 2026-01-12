@@ -1,0 +1,6 @@
+- Nikto v2.5.0/
++ Target Host: host.docker.internal
++ Target Port: 5100
++ GET /: An alt-svc header was found which is advertising HTTP/3. The endpoint is: ':5100'. Nikto cannot test HTTP/3 over QUIC. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/alt-svc: 
++ GET .: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/: 
++ GET /login/: This might be interesting.

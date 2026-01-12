@@ -1,0 +1,91 @@
+=== Authentication Bypass Investigation ===
+Timestamp: Tue Jan  6 15:10:08 CET 2026
+
+[*] Testing default credentials...
+
+[Test] Trying: admin:admin
+  HTTP Code: 401
+[Test] Trying: admin:password
+  HTTP Code: 401
+[Test] Trying: admin:Password123
+  HTTP Code: 401
+[Test] Trying: admin:Admin123
+  HTTP Code: 401
+[Test] Trying: administrator:password
+  HTTP Code: 401
+[Test] Trying: test:test
+  HTTP Code: 401
+[Test] Trying: qardia:qardia
+  HTTP Code: 401
+[Test] Trying: qardia:password
+  HTTP Code: 401
+[Test] Trying: qardia:admin
+  HTTP Code: 401
+[Test] Trying: demo:demo
+  HTTP Code: 401
+[Test] Trying: guest:guest
+  HTTP Code: 401
+[Test] Trying: user:user
+  HTTP Code: 401
+[Test] Trying: root:root
+  HTTP Code: 401
+[Test] Trying: admin:admin123
+  HTTP Code: 401
+[Test] Trying: admin:12345
+  HTTP Code: 401
+[Test] Trying: admin:
+  HTTP Code: 401
+[Test] Trying: admin:changeme
+  HTTP Code: 401
+[Test] Trying: system:system
+  HTTP Code: 401
+[Test] Trying: support:support
+  HTTP Code: 401
+[Test] Trying: doctor:doctor
+  HTTP Code: 401
+[Test] Trying: nurse:nurse
+  HTTP Code: 401
+
+Default credentials test complete: 0 successful logins
+
+[*] Searching for registration/signup endpoints...
+[Test] Checking: http://localhost:5100/Account/Register
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/api/register
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/api/signup
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/signup
+  Auth Server: 500
+[Test] Checking: http://localhost:5100/register
+  Auth Server: 500
+[Test] Checking: http://localhost:5100/api/auth/register
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/api/users/register
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/api/account/register
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/Account/Create
+  Auth Server: 401
+[Test] Checking: http://localhost:5100/api/CreateUser
+  Auth Server: 401
+
+[*] Testing main app (5200) for registration endpoints...
+
+[*] Testing password reset functionality...
+
+[*] Looking for credentials in HTML/JavaScript...
+<form action="/" class="loginForm" id="authForm" method="post" novalidate="true">    <p class="label">Username</p>
+        <input class="textBox" title="username" placeholder="" name="username" autocomplete="username" autofocus/>
+    <p class="label">Password</p>
+        <input class="textBox" title="password" placeholder="" name="password" type="password" autocomplete="current-password"/>
+
+=====================================
+SUMMARY
+=====================================
+Successful logins with default credentials: 0
+
+[✓] No default credentials found
+[+] Application does not accept common default passwords
+
+[*] Evidence saved to: /home/huypham/project/pentest-caas/.pentest/evidence/auth_bypass_investigation

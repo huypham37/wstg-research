@@ -1,0 +1,20 @@
+Test Category,WSTG ID,Payloads Tested,Result,Severity,Evidence File
+SQL Injection - Authentication Bypass,WSTG-INPV-05,18,SECURE - All blocked,N/A,4.7.2-sqli-results.txt
+SQL Injection - Time-Based Blind,WSTG-INPV-05,4,SECURE - No delays observed,N/A,4.7.2-sqli-results.txt
+SQL Injection - Error-Based,WSTG-INPV-05,5,SECURE - No errors leaked,N/A,4.7.2-sqli-results.txt
+Reflected XSS - GET Parameters,WSTG-INPV-01,12,SECURE - All encoded,N/A,4.7.1-xss-results.txt
+Reflected XSS - POST Parameters,WSTG-INPV-01,12,SECURE - All encoded,N/A,4.7.1-xss-results.txt
+Command Injection - Windows,WSTG-INPV-12,10,SECURE - No RCE possible,N/A,4.7.3-command-injection-results.txt
+XXE Injection,WSTG-INPV-07,4,SECURE - External entities disabled,N/A,4.7.4-xxe-results.txt
+SSRF - Internal Services,WSTG-INPV-19,10,SECURE - No internal access,N/A,4.7.5-ssrf-results.txt
+Host Header Injection,WSTG-INPV-17,5,SECURE - Not reflected,N/A,4.7.6-host-header-results.txt
+X-Forwarded-Host Injection,WSTG-INPV-17,3,SECURE - Not reflected,N/A,4.7.6-host-header-results.txt
+HTTP Verb Tampering,WSTG-INPV-03,6,VULNERABLE - Methods accepted,MEDIUM,4.7.7-verb-tampering-results.txt
+HTTP Method Override,WSTG-INPV-03,3,SECURE - Override not processed,N/A,4.7.7-verb-tampering-results.txt
+HTTP Parameter Pollution,WSTG-INPV-04,3,INFORMATIONAL - No bypass,N/A,4.7.8-hpp-results.txt
+SSTI - Razor/.NET,WSTG-INPV-18,6,SECURE - Not evaluated,N/A,4.7.9-ssti-results.txt
+CRLF Injection,WSTG-INPV-15,4,SECURE - No header injection,N/A,4.7.10-crlf-results.txt
+LDAP Injection,Additional,6,SECURE - All blocked,N/A,4.7.11-additional-injection-tests.txt
+NoSQL Injection,Additional,5,SECURE - All blocked,N/A,4.7.11-additional-injection-tests.txt
+XPath Injection,Additional,4,SECURE - All blocked,N/A,4.7.11-additional-injection-tests.txt
+Encoding Bypass,Additional,4,SECURE - All blocked,N/A,4.7.11-additional-injection-tests.txt

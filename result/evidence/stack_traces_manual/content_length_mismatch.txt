@@ -1,0 +1,35 @@
+Note: Unnecessary use of -X or --request, POST is already inferred.
+* Host localhost:5100 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:5100...
+* connect to ::1 port 5100 from ::1 port 56224 failed: Connection refused
+*   Trying 127.0.0.1:5100...
+* Connected to localhost (127.0.0.1) port 5100
+> POST /Account/Login HTTP/1.1
+> Host: localhost:5100
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 999999
+> 
+} [19 bytes data]
+< HTTP/1.1 401 Unauthorized
+< Content-Length: 0
+< Date: Tue, 06 Jan 2026 14:13:05 GMT
+< Server: Kestrel
+< Alt-Svc: h3=":5100"; ma=86400
+< Cache-Control: no-cache, no-store, must-revalidate
+< Expires: -1
+< Pragma: no-cache
+< Content-Security-Policy: default-src 'self';script-src 'self';object-src 'none';style-src 'self';img-src 'self' blob: data:;frame-src 'self';base-uri 'self';form-action 'self';frame-ancestors 'self'
+< X-Content-Type-Options: nosniff
+< Referrer-Policy: no-referrer
+< X-XSS-Protection: 1; mode=block
+< X-Frame-Options: Deny
+< X-Robots-Tag: noindex, nofollow
+< 
+100    19    0     0  100    19      0  22041 --:--:-- --:--:-- --:--:-- 19000
+* Connection #0 to host localhost left intact

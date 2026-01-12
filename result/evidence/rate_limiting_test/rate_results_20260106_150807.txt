@@ -1,0 +1,24 @@
+=== RATE LIMITING TEST RESULTS ===
+Timestamp: Tue Jan  6 15:08:07 CET 2026
+Target: http://localhost:5100/Account/Login
+
+SEQUENTIAL TEST (10 requests):
+  - Total Time: 38ms
+  - Average per request: 3.80ms
+
+PARALLEL BURST TEST (100 concurrent):
+  - Total Time: 46ms
+  - Requests per second: 2173.91
+
+RESPONSE ANALYSIS:
+  - 401 (Unauthorized): 100
+  - 429 (Rate Limited): 0
+  - 503 (Service Unavailable): 0
+  - Success (200/302): 0
+  - Total: 100
+
+VERDICT:
+  [✗] NO rate limiting detected
+  [!] VULNERABILITY CONFIRMED: Server accepted all 100 concurrent requests
+  [!] Measured capacity: 2173.91 requests/second
+  [!] RISK: Enables brute force attacks at high speed

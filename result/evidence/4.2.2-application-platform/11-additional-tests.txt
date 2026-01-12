@@ -1,0 +1,31 @@
+=== Additional Platform Configuration Tests ===
+
+=== Test .well-known directory ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 401 Unauthorized
+Date: Tue, 06 Jan 2026 16:48:06 GMT
+Server: Kestrel
+Alt-Svc: h3=":5100"; ma=86400
+Cache-Control: no-cache, no-store, must-revalidate
+Expires: -1
+Pragma: no-cache
+
+=== Test TRACE method (should be disabled) ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 401 Unauthorized
+Content-Length: 0
+Date: Tue, 06 Jan 2026 16:48:06 GMT
+Server: Kestrel
+Alt-Svc: h3=":5100"; ma=86400
+Cache-Control: no-cache, no-store, must-revalidate
+Expires: -1
+
+=== Test case sensitivity bypass ===
+HTTP 401
+
+=== Test double encoding ===
+HTTP 500

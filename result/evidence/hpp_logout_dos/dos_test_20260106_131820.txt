@@ -1,0 +1,30 @@
+════════════════════════════════════════════════════════════
+  HPP DoS FLOOD TEST - Qardia CaaS Logout Endpoint
+════════════════════════════════════════════════════════════
+Test Date: 2026-01-06 12:18:20 UTC
+Target: http://localhost:5100/Logout (with HPP)
+Test: 200 rapid requests with duplicate ReturnUrl parameters
+════════════════════════════════════════════════════════════
+
+[PHASE 4] Flood Attack - 200 Requests with HPP
+──────────────────────────────────────────────────────────────
+Request 50: HTTP 200 ✓
+Request 100: HTTP 200 ✓
+Request 150: HTTP 200 ✓
+Request 200: HTTP 200 ✓
+
+════════════════════════════════════════════════════════════
+                    ATTACK RESULTS
+════════════════════════════════════════════════════════════
+Total Requests:      200
+HTTP 500 (Crashes):  0
+HTTP 200 (Success):  200
+HTTP 302 (Redirect): 0
+Timeouts:            0
+Other:               0
+Duration:            2.04s
+
+✓ RESULT: Endpoint is RESILIENT to HPP DoS attack
+   The Logout endpoint properly handles duplicate parameters
+
+Output saved to: /home/huypham/project/pentest-caas/.pentest/evidence/hpp_logout_dos/dos_test_20260106_131820.txt

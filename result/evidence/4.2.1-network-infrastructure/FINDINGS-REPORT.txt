@@ -1,0 +1,386 @@
+================================================================================
+WSTG-CONF-01: NETWORK INFRASTRUCTURE CONFIGURATION TEST REPORT
+================================================================================
+Target: Qardia CaaS v10.5 (Kestrel/ASP.NET Core)
+Ports: 5100 (Auth Server), 5200 (Main App)
+Date: 2026-01-06
+Tester: Senior Penetration Tester
+================================================================================
+
+EXECUTIVE SUMMARY
+================================================================================
+Testing revealed multiple security misconfigurations across both application
+ports. The most critical findings include missing HTTPS enforcement, server
+version disclosure, weak CSP on port 5200, and multiple 500 errors indicating
+potential information disclosure vulnerabilities.
+
+CRITICAL FINDINGS: 2
+HIGH FINDINGS: 3
+MEDIUM FINDINGS: 2
+LOW FINDINGS: 2
+
+================================================================================
+DETAILED FINDINGS
+================================================================================
+
+[CRITICAL-01] NO HTTPS/TLS ENFORCEMENT
+────────────────────────────────────────────────────────────────────────────
+Severity: CRITICAL
+CWE: CWE-311 (Missing Encryption of Sensitive Data)
+Ports: 5100, 5200
+
+Description:
+Both applications accept HTTP connections without TLS encryption. No HTTPS 
+endpoint is available, and there is no redirect from HTTP to HTTPS.
+
+Evidence:
+- Port 5100: curl -kI https://host.docker.internal:5100 
+  Result: TLS connect error (service not listening on HTTPS)
+- Port 5200: curl -kI https://host.docker.internal:5200
+  Result: TLS connect error (service not listening on HTTPS)
+- No HTTP 301/302 redirects to HTTPS observed
+- Missing "Strict-Transport-Security" header
+
+Impact:
+- All traffic transmitted in plaintext
+- Credentials vulnerable to interception
+- Session tokens exposed to network sniffing
+- Man-in-the-middle attacks possible
+- OAuth/OIDC flows compromised
+
+Exploit Scenario:
+Attacker on same network captures authentication tokens and credentials using
+tools like Wireshark or tcpdump. No decryption needed due to plaintext HTTP.
+
+Recommendation:
+1. Enable HTTPS on both ports with valid TLS certificates
+2. Implement HTTP to HTTPS redirect (301 Permanent)
+3. Add Strict-Transport-Security header: "max-age=31536000; includeSubDomains"
+4. Disable HTTP listener or restrict to localhost only for health checks
+
+────────────────────────────────────────────────────────────────────────────
+
+[CRITICAL-02] SERVER VERSION DISCLOSURE (BANNER GRABBING)
+────────────────────────────────────────────────────────────────────────────
+Severity: CRITICAL
+CWE: CWE-200 (Exposure of Sensitive Information)
+Ports: 5100, 5200
+
+Description:
+Server response headers disclose the web server type "Kestrel" and HTTP/3
+capabilities via Alt-Svc header. This aids attackers in targeting version-
+specific exploits.
+
+Evidence:
+- Port 5100: "Server: Kestrel" 
+- Port 5200: "Server: Kestrel"
+- Both ports: "Alt-Svc: h3=":5100"; ma=86400" (HTTP/3 advertisement)
+
+Impact:
+- Attackers can identify Kestrel-specific vulnerabilities
+- Technology stack reconnaissance simplified
+- Targeted exploit development facilitated
+
+Exploit Scenario:
+Attacker identifies Kestrel server, searches CVE databases for known Kestrel
+vulnerabilities, and launches targeted exploits based on version fingerprinting.
+
+Recommendation:
+1. Suppress "Server" header in Kestrel configuration:
+   builder.WebHost.UseKestrel(options => {
+       options.AddServerHeader = false;
+   });
+2. Consider removing or obfuscating Alt-Svc header if HTTP/3 not required
+3. Implement custom server header if needed: "Server: WebServer"
+
+────────────────────────────────────────────────────────────────────────────
+
+[HIGH-01] WEAK CONTENT SECURITY POLICY - PORT 5200
+────────────────────────────────────────────────────────────────────────────
+Severity: HIGH
+CWE: CWE-1021 (Improper Restriction of Rendered UI Layers)
+Port: 5200
+
+Description:
+Port 5200 uses dangerously permissive CSP directives that defeat XSS protection.
+
+Evidence:
+Content-Security-Policy: 
+  script-src 'self' 'unsafe-inline' 'unsafe-eval';  ⚠️ DANGEROUS
+  style-src 'self' 'unsafe-inline';                  ⚠️ DANGEROUS
+  frame-src 'self' http://localhost:*;               ⚠️ INSECURE PROTOCOL
+  connect-src 'self' http://localhost:*;             ⚠️ INSECURE PROTOCOL
+
+Port 5100 (GOOD):
+  script-src 'self';
+  style-src 'self';
+  frame-src 'self';
+
+Impact:
+- 'unsafe-inline' allows inline JavaScript execution (XSS vulnerability)
+- 'unsafe-eval' permits eval() and Function() (code injection)
+- http://localhost:* allows unencrypted frame/connection sources
+
+Exploit Scenario:
+If any stored/reflected XSS exists, the attacker can execute arbitrary
+JavaScript despite CSP being present. Example:
+  <script>alert(document.cookie)</script>  // Will execute due to unsafe-inline
+
+Recommendation:
+1. Remove 'unsafe-inline' and 'unsafe-eval' from script-src
+2. Use nonces or hashes for legitimate inline scripts
+3. Change http://localhost:* to https://localhost:* or specific ports
+4. Implement strict CSP matching port 5100's configuration
+
+────────────────────────────────────────────────────────────────────────────
+
+[HIGH-02] HTTP TRACE METHOD ENABLED - PORT 5200
+────────────────────────────────────────────────────────────────────────────
+Severity: HIGH
+CWE: CWE-693 (Protection Mechanism Failure)
+Port: 5200
+
+Description:
+Port 5200 accepts TRACE HTTP method with 302 redirect instead of 405 rejection.
+
+Evidence:
+- Port 5100: TRACE / → 401 Unauthorized (acceptable)
+- Port 5200: TRACE / → 302 Found (redirect to login)
+- Expected: 405 Method Not Allowed
+
+Impact:
+- Enables Cross-Site Tracing (XST) attacks
+- Can bypass HTTPOnly cookie protection
+- Allows credential reflection in certain scenarios
+
+Exploit Scenario:
+Attacker uses TRACE method via XHR to reflect authentication headers back,
+potentially stealing cookies marked as HTTPOnly through XST vulnerability.
+
+Recommendation:
+1. Disable TRACE method in Kestrel middleware:
+   app.Use(async (context, next) => {
+       if (context.Request.Method == "TRACE") {
+           context.Response.StatusCode = 405;
+           return;
+       }
+       await next();
+   });
+
+────────────────────────────────────────────────────────────────────────────
+
+[HIGH-03] INTERNAL SERVER ERRORS (500) ON MULTIPLE ENDPOINTS
+────────────────────────────────────────────────────────────────────────────
+Severity: HIGH
+CWE: CWE-209 (Information Exposure Through Error Message)
+Port: 5100
+
+Description:
+Port 5100 returns HTTP 500 errors for multiple endpoints, indicating unhandled
+exceptions or routing errors that may leak stack traces in development mode.
+
+Affected Endpoints (Port 5100 only):
+- /admin              → 500
+- /swagger            → 500
+- /health             → 500
+- /metrics            → 500
+- /management         → 500
+- /config             → 500
+- /debug              → 500
+- /healthcheck        → 500
+- /actuator           → 500
+- /env                → 500
+- /trace              → 500
+- /elmah              → 500
+- /robots.txt         → 500
+- /sitemap.xml        → 500
+
+Port 5200: All same endpoints return 401 (correct behavior)
+
+Impact:
+- Potential stack trace disclosure if detailed errors enabled
+- Indicates improper error handling in routing middleware
+- May expose framework version, file paths, or internal logic
+
+Exploit Scenario:
+If the application is in Development mode, these 500 errors may include full
+stack traces with file paths, method names, and framework versions:
+
+  System.NullReferenceException at...
+  at Qardia.Auth.Controllers.AdminController.Index() 
+  in C:\Projects\Qardia\src\Auth\Controllers\AdminController.cs:line 42
+
+Recommendation:
+1. Verify application is running in Production mode (not Development)
+2. Implement global exception handler:
+   app.UseExceptionHandler("/Error");
+3. Return 404 Not Found instead of 500 for missing routes
+4. Add proper route constraints or catch-all error handling
+
+────────────────────────────────────────────────────────────────────────────
+
+[MEDIUM-01] MISSING SECURITY HEADERS
+────────────────────────────────────────────────────────────────────────────
+Severity: MEDIUM
+CWE: CWE-1021 (Improper Restriction of Rendered UI Layers)
+Ports: 5100, 5200
+
+Description:
+Critical security headers are missing from both applications.
+
+Missing Headers:
+✓ Present: X-Frame-Options, X-Content-Type-Options, X-XSS-Protection, CSP
+✗ Missing: Strict-Transport-Security (HSTS)
+✗ Missing: Permissions-Policy
+✗ Deprecated: X-XSS-Protection (present but obsolete)
+
+Impact:
+- No HSTS enforcement (allows SSL stripping attacks)
+- No browser feature restrictions via Permissions-Policy
+- Relying on deprecated X-XSS-Protection header
+
+Recommendation:
+1. Add Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+2. Add Permissions-Policy: geolocation=(), microphone=(), camera=()
+3. Remove X-XSS-Protection (obsolete, replaced by CSP)
+4. Consider adding Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy
+
+────────────────────────────────────────────────────────────────────────────
+
+[MEDIUM-02] SWAGGER/API DOCUMENTATION ENDPOINTS EXIST
+────────────────────────────────────────────────────────────────────────────
+Severity: MEDIUM
+CWE: CWE-548 (Information Exposure Through Directory Listing)
+Ports: 5100, 5200
+
+Description:
+Swagger endpoints exist and return 401 Unauthorized instead of 404 Not Found,
+confirming their presence. While authentication is required, these should not
+exist in production.
+
+Evidence:
+- /swagger/index.html → 401 Unauthorized (both ports)
+- /api/swagger → 401 Unauthorized (both ports)
+
+Impact:
+- Confirms API documentation infrastructure exists
+- If authentication bypass found, full API schema exposed
+- Increases attack surface
+
+Recommendation:
+1. Remove Swagger middleware in production builds:
+   if (app.Environment.IsDevelopment()) {
+       app.UseSwagger();
+       app.UseSwaggerUI();
+   }
+2. If needed in production, use separate authentication and IP restrictions
+
+────────────────────────────────────────────────────────────────────────────
+
+[LOW-01] UNNECESSARY HTTP METHODS ACCEPTED
+────────────────────────────────────────────────────────────────────────────
+Severity: LOW
+CWE: CWE-749 (Exposed Dangerous Method)
+Ports: 5100, 5200
+
+Description:
+PUT and DELETE methods are processed by the application (401 response) instead
+of being rejected at the web server level (405 Method Not Allowed).
+
+Evidence:
+- PUT /test.txt → 401 Unauthorized (should be 405)
+- DELETE /test → 401 Unauthorized (should be 405)
+- OPTIONS / → 401 Unauthorized (port 5100), 302 Found (port 5200)
+
+Impact:
+- Unnecessary methods increase attack surface
+- May lead to unintended file operations if authorization bypassed
+
+Recommendation:
+1. Configure allowed HTTP methods explicitly
+2. Reject disallowed methods before authentication layer
+3. Standard web apps typically only need: GET, POST, HEAD
+
+────────────────────────────────────────────────────────────────────────────
+
+[LOW-02] X-ROBOTS-TAG INCONSISTENT USAGE
+────────────────────────────────────────────────────────────────────────────
+Severity: LOW
+CWE: CWE-200 (Exposure of Sensitive Information)
+Ports: 5100, 5200
+
+Description:
+X-Robots-Tag header is present on some responses but not consistently applied.
+
+Evidence:
+- Port 5100 root: X-Robots-Tag: noindex, nofollow
+- Port 5200 root: X-Robots-Tag: noindex, nofollow
+- Not observed on all endpoints (need verification)
+
+Impact:
+- Prevents search engine indexing (good)
+- Inconsistent application may leave some pages indexable
+
+Recommendation:
+1. Apply X-Robots-Tag globally via middleware
+2. Add robots.txt file with explicit disallow rules
+3. Verify this is intentional behavior for all environments
+
+────────────────────────────────────────────────────────────────────────────
+
+POSITIVE FINDINGS (GOOD SECURITY PRACTICES)
+────────────────────────────────────────────────────────────────────────────
+✓ X-Frame-Options: Deny (both ports) - Prevents clickjacking
+✓ X-Content-Type-Options: nosniff (both ports) - Prevents MIME sniffing
+✓ Referrer-Policy: no-referrer (both ports) - Protects URL privacy
+✓ Content-Security-Policy present (both ports) - XSS mitigation
+✓ Authentication required on admin/debug endpoints
+✓ Port 5100 has strict CSP without unsafe directives
+
+================================================================================
+RISK SUMMARY
+================================================================================
+
+OVERALL RISK: HIGH
+
+The application demonstrates good security practices in several areas (CSP,
+anti-clickjacking, authentication on sensitive endpoints) but is critically
+undermined by the lack of TLS/HTTPS enforcement. All security measures are
+nullified if traffic can be intercepted in plaintext.
+
+IMMEDIATE ACTIONS REQUIRED:
+1. Enable HTTPS with valid certificates (CRITICAL)
+2. Remove or obfuscate Server version headers (CRITICAL)
+3. Fix CSP on port 5200 by removing unsafe directives (HIGH)
+4. Disable TRACE method on port 5200 (HIGH)
+5. Investigate and fix 500 errors on port 5100 (HIGH)
+
+================================================================================
+TESTING METHODOLOGY
+================================================================================
+Framework: OWASP WSTG v4.2 - WSTG-CONF-01
+Tools: curl, docker, manual analysis
+Scope: HTTP/HTTPS configuration on ports 5100 and 5200 only
+
+Tests Performed:
+1. HTTP header analysis and banner grabbing
+2. Security headers enumeration
+3. HTTP methods testing (GET, POST, PUT, DELETE, TRACE, OPTIONS)
+4. TLS/HTTPS availability check
+5. Error page information disclosure testing
+6. Admin/debug/monitoring endpoint enumeration
+7. API documentation endpoint discovery
+
+================================================================================
+REFERENCES
+================================================================================
+- OWASP Testing Guide: https://owasp.org/www-project-web-security-testing-guide/
+- CWE-311: Missing Encryption of Sensitive Data
+- CWE-200: Exposure of Sensitive Information
+- CWE-1021: Improper Restriction of Rendered UI Layers
+- CWE-209: Information Exposure Through Error Message
+- Kestrel Configuration: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel
+
+================================================================================
+END OF REPORT
+================================================================================

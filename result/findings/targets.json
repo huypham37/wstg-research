@@ -1,0 +1,61 @@
+{
+  "primary_target": "http://localhost:5200",
+  "subdomains": [],
+  "ip_addresses": ["127.0.0.1"],
+  "technologies": {
+    "web_server": "Kestrel",
+    "frameworks": ["ASP.NET Core"],
+    "cms": "Caas Qardia v10.5 (build 6005.107)",
+    "programming_languages": ["C#"],
+    "databases": [],
+    "cdn": "",
+    "waf": ""
+  },
+  "endpoints": [
+    "/Login",
+    "/assets/favicon.ico",
+    "/assets/logo.svg",
+    "/styles/authentication.css",
+    "/js/authentication/login.js",
+    "/util.js",
+    "/application.js",
+    "/admin",
+    "/Admin",
+    "/user",
+    "/users",
+    "/dashboard",
+    "/home",
+    "/Home",
+    "/Account",
+    "/account",
+    "/logout",
+    "/Logout",
+    "/config",
+    "/Config",
+    "/api",
+    "/api/users",
+    "/api/login",
+    "/swagger",
+    "/health",
+    "/metrics"
+  ],
+  "parameters": [
+    "username",
+    "password",
+    "force",
+    "__RequestVerificationToken",
+    "ReturnUrl"
+  ],
+  "forms": [
+    "Login form at /Login (POST) - accepts username, password, force, __RequestVerificationToken"
+  ],
+  "api_endpoints": {
+    "rest": [
+      "/api",
+      "/api/users",
+      "/api/login"
+    ],
+    "graphql": [],
+    "soap": []
+  }
+}

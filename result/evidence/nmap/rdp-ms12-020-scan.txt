@@ -1,0 +1,9 @@
+# Nmap 7.98 scan initiated Mon Jan  5 08:52:46 2026 as: /usr/lib/nmap/nmap --script rdp-vuln-ms12-020 -p 3389 -oN /evidence/nmap/rdp-ms12-020-scan.txt host.docker.internal
+Nmap scan report for host.docker.internal (192.168.65.254)
+Host is up (0.00042s latency).
+
+PORT     STATE SERVICE
+3389/tcp open  ms-wbt-server
+MAC Address: 5A:94:EF:E4:0C:DD (Unknown)
+
+# Nmap done at Mon Jan  5 08:52:47 2026 -- 1 IP address (1 host up) scanned in 1.37 seconds

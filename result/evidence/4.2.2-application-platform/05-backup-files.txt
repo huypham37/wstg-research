@@ -1,0 +1,40 @@
+Testing web.config.bak on port 5100:
+HTTP 500
+Testing web.config.bak on port 5200:
+HTTP 401
+Testing web.config.old on port 5100:
+HTTP 500
+Testing web.config.old on port 5200:
+HTTP 401
+Testing appsettings.json.bak on port 5100:
+HTTP 500
+Testing appsettings.json.bak on port 5200:
+HTTP 401
+Testing appsettings.json.old on port 5100:
+HTTP 500
+Testing appsettings.json.old on port 5200:
+HTTP 401
+Testing index.html.bak on port 5100:
+HTTP 500
+Testing index.html.bak on port 5200:
+HTTP 401
+Testing default.aspx on port 5100:
+HTTP 500
+Testing default.aspx on port 5200:
+HTTP 401
+Testing sample.aspx on port 5100:
+HTTP 500
+Testing sample.aspx on port 5200:
+HTTP 401
+Testing test.aspx on port 5100:
+HTTP 500
+Testing test.aspx on port 5200:
+HTTP 401
+Testing readme.txt on port 5100:
+HTTP 500
+Testing readme.txt on port 5200:
+HTTP 401
+Testing INSTALL.txt on port 5100:
+HTTP 500
+Testing INSTALL.txt on port 5200:
+HTTP 401

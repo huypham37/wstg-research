@@ -1,0 +1,12 @@
+Test ID,WSTG Category,Finding,Severity,Status,CVSS,CWE,HIPAA Impact
+4.9.1-01,Transport Security,No TLS/HTTPS encryption on ports 5100/5200,CRITICAL,FAIL,9.1,CWE-319,§164.312(e)(1) violation
+4.9.1-02,Transport Security,Missing Strict-Transport-Security (HSTS) header,HIGH,FAIL,6.5,CWE-523,§164.312(e)(2) violation
+4.9.1-03,Transport Security,No CSP upgrade-insecure-requests directive,MEDIUM,FAIL,5.3,CWE-16,Non-compliant
+4.9.2-01,Crypto Implementation,CSRF tokens with sufficient entropy (ASP.NET Core Data Protection),INFO,PASS,0.0,N/A,Compliant
+4.9.2-02,Crypto Implementation,No padding oracle vulnerability detected,INFO,PASS,0.0,N/A,Compliant
+4.9.3-01,Data Exposure,Cookies missing Secure flag (HTTP transmission allowed),CRITICAL,FAIL,7.5,CWE-614,§164.312(e)(1) violation
+4.9.3-02,Data Exposure,HttpOnly flag present on security cookies,INFO,PASS,0.0,N/A,Good practice
+4.9.3-03,Data Exposure,SameSite=Strict flag present on cookies,INFO,PASS,0.0,N/A,Good practice
+4.9.4-01,Algorithm Strength,OIDC discovery endpoint requires authentication (non-standard),MEDIUM,MIXED,4.3,CWE-693,RFC 8414 non-compliant
+4.9.4-02,Algorithm Strength,No weak algorithm references (MD5/SHA1/DES/RC4),INFO,PASS,0.0,N/A,Compliant
+4.9.4-03,Algorithm Strength,Uses ASP.NET Core Data Protection (AES-256/HMAC-SHA256),INFO,PASS,0.0,N/A,Strong crypto

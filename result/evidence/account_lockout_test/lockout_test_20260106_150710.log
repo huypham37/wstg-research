@@ -1,0 +1,319 @@
+=== Account Lockout Test ===
+Timestamp: Tue Jan  6 15:07:10 CET 2026
+Target: http://localhost:5100/Account/Login
+Username: admin
+Total Attempts: 50
+
+--- Attempt 1 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 2 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 3 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 4 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 5 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 6 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 7 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 8 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 4ms
+Response Body: 
+
+--- Attempt 9 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 10 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 11 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 12 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 13 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 14 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 15 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 16 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 17 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 18 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 19 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 20 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 21 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 22 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 23 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 24 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 25 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 26 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 27 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 7ms
+Response Body: 
+
+--- Attempt 28 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 29 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 30 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 31 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 32 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 33 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 34 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 35 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 36 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 37 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 38 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 39 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 40 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 41 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 42 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 43 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 44 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 45 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 6ms
+Response Body: 
+
+--- Attempt 46 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 47 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 48 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 4ms
+Response Body: 
+
+--- Attempt 49 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+--- Attempt 50 ---
+HTTP Code: 401
+Response Size: 0 bytes
+Response Time: 5ms
+Response Body: 
+
+=== RESULTS ===
+Total 401 (Unauthorized): 50
+Total 429 (Rate Limited): 0
+Total 403 (Forbidden/Locked): 0
+Total Other: 0
+
+Response Time Statistics:
+  Average: 5.34ms
+  Minimum: 4ms
+  Maximum: 7ms
+
+[✗] VERDICT: NO account lockout detected after 50 attempts
+[!] VULNERABILITY CONFIRMED: Accounts vulnerable to brute force attacks
