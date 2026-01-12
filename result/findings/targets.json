@@ -5,7 +5,7 @@
   "technologies": {
     "web_server": "Kestrel",
     "frameworks": ["ASP.NET Core"],
-    "cms": "Caas Qardia v10.5 (build 6005.107)",
+    "cms": "App_Name v10.5 (build 6005.107)",
     "programming_languages": ["C#"],
     "databases": [],
     "cdn": "",

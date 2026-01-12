@@ -2,7 +2,7 @@
 
 OUTPUT="/evidence/http_logs/4.5.3-privilege-escalation-results.txt"
 echo "=== TASK 4.5.3 - Privilege Escalation Testing ===" > $OUTPUT
-echo "Target: Caas Qardia v10.5" >> $OUTPUT
+echo "Target: App_Name v10.5" >> $OUTPUT
 echo "Date: $(date)" >> $OUTPUT
 echo "" >> $OUTPUT
 

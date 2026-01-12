@@ -32,7 +32,7 @@ Body:
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>Caas Qardia - 10.5 (build 6005.107)</title>
+        <title>App_Name - 10.5 (build 6005.107)</title>
         <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
         <link rel="stylesheet" type="text/css" href="/styles/authentication.css">
     </head>
@@ -53,7 +53,7 @@ Body:
     <div class="content">
 
         
-<div class="title">Login to Caas Qardia</div>
+<div class="title">Login to App_Name</div>
 <span id="reason" class="reason"></span>
 
 <form action="/Login?ReturnUrl=http%3A%2F%2Flocalhost%3A5200%2F" class="loginForm" id="authForm" method="post" novalidate="true">    <p class="label">Username</p>
@@ -78,7 +78,7 @@ Body:
         <label id="loadingText" class="loadingText">Loading...</label>
 </div>
 
-<div class="footerDiv footerText">&copy; 2026 - Caas Qardia</div>
+<div class="footerDiv footerText">&copy; 2026 - App_Name</div>
 
 <script src="/util.js"></script>
 <script src="/application.js"></script>

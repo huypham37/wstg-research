@@ -8,7 +8,7 @@ PORT     STATE SERVICE     VERSION
 5200/tcp open  http        Kestrel (ASP.NET Core)
 
 ## Service Details:
-Both ports serve the same application (Caas Qardia v10.5 build 6005.107)
+Both ports serve the same application (App_Name v10.5 build 6005.107)
 - Port 5100: Authentication Server
 - Port 5200: Application Server
 

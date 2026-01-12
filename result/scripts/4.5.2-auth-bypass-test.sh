@@ -2,7 +2,7 @@
 
 OUTPUT="/evidence/http_logs/4.5.2-auth-bypass-results.txt"
 echo "=== TASK 4.5.2 - Authorization Bypass Testing ===" > $OUTPUT
-echo "Target: Caas Qardia v10.5" >> $OUTPUT
+echo "Target: App_Name v10.5" >> $OUTPUT
 echo "Date: $(date)" >> $OUTPUT
 echo "" >> $OUTPUT
 
