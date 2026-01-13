@@ -1,3 +1,0 @@
-=== Check for Swagger UI existence on Port 5100 ===
-
-=== Port 5200 Swagger ===

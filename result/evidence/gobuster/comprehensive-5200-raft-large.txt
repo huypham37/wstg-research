@@ -1,1 +1,0 @@
-/.                    (Status: 302) [Size: 0] [--> http://localhost:5100/Login?ReturnUrl=http%3a%2f%2fhost.docker.internal%3a5200%2f]

@@ -1,19 +1,0 @@
-=== HTTPS AVAILABILITY CHECK ===
-
-Port 5100 HTTPS:
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number
-
-Port 5200 HTTPS:
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number
-
-HTTP to HTTPS Redirect Check (5100):
-
-HTTP to HTTPS Redirect Check (5200):
-HTTP/1.1 302 Found
-Location: http://localhost:5100/Login?ReturnUrl=http%3a%2f%2fhost.docker.internal%3a5200%2f

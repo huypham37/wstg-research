@@ -1,108 +1,0 @@
-=== Testing /bin/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:44 GMT
-=== Testing /bin/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /obj/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /obj/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /wwwroot/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /wwwroot/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /Content/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-Server: Kestrel
-=== Testing /Content/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /Scripts/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-=== Testing /Scripts/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-Server: Kestrel
-=== Testing /Images/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:45 GMT
-Server: Kestrel
-=== Testing /Images/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
-Server: Kestrel
-=== Testing /css/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
-=== Testing /css/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
-=== Testing /js/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
-=== Testing /js/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
-Server: Kestrel
-=== Testing /api/ on port 5100 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
-=== Testing /api/ on port 5200 ===
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-HTTP/1.1 401 Unauthorized
-Date: Tue, 06 Jan 2026 16:46:46 GMT
