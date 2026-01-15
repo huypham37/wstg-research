@@ -1,8 +1,9 @@
 # Test for Subdomain Takeover
 
-|ID          |
-|------------|
-|WSTG-CONF-10|
+---
+id: WSTG-CONF-10
+tag: TA
+---
 
 ## Summary
 

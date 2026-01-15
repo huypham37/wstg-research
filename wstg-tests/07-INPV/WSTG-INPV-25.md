@@ -1,5 +1,11 @@
 # Testing for HTTP Splitting Smuggling
 
+---
+id: WSTG-INPV-25
+tag: TD
+technologies: HTTP protocol implementations (Web Servers, Proxies, Caches)
+---
+
 |ID          |
 |------------|
 |WSTG-INPV-15|

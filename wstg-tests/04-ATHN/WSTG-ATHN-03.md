@@ -1,8 +1,10 @@
 # Testing for Weak Lock Out Mechanism
 
-|ID          |
-|------------|
-|WSTG-ATHN-03|
+---
+id: WSTG-ATHN-03
+tag: TA
+---
+Applicability: Local-Auth
 
 ## Summary
 

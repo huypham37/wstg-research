@@ -1,8 +1,9 @@
 # Enumerate Infrastructure and Application Admin Interfaces
 
-|ID          |
-|------------|
-|WSTG-CONF-05|
+---
+id: WSTG-CONF-05
+tag: TA
+---
 
 ## Summary
 

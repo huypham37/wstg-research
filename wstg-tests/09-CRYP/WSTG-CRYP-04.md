@@ -1,8 +1,10 @@
 # Testing for Weak Encryption
 
-|ID          |
-|------------|
-|WSTG-CRYP-04|
+---
+id: WSTG-CRYP-04
+tag: TD
+technologies: Java
+---
 
 ## Summary
 

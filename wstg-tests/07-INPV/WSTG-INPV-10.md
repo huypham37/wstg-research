@@ -1,5 +1,11 @@
 # Testing for MS Access
 
+---
+id: WSTG-INPV-10
+tag: TD
+technologies: Database-specific (MS Access)
+---
+
 ## Summary
 
 As explained in the generic [SQL injection](https://owasp.org/www-community/attacks/SQL_Injection) section, SQL injection vulnerabilities occur whenever user-supplied input is used during the construction of a SQL query without being adequately constrained or sanitized. This class of vulnerabilities allows an attacker to execute SQL code under the privileges of the user that is used to connect to the database. In this section, relevant SQL injection techniques that utilize specific features of [Microsoft Access](https://en.wikipedia.org/wiki/Microsoft_Access) will be discussed.

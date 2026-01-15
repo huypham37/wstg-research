@@ -1,5 +1,10 @@
 # Test Number of Times a Function Can Be Used Limits
 
+---
+id: WSTG-BUSL-06
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-BUSL-05|

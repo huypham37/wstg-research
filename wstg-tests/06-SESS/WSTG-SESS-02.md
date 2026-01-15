@@ -1,8 +1,9 @@
 # Testing for Cookies Attributes
 
-|ID          |
-|------------|
-|WSTG-SESS-02|
+---
+id: WSTG-SESS-02
+tag: TA
+---
 
 ## Summary
 

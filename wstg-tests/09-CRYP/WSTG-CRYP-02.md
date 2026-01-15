@@ -1,8 +1,9 @@
 # Testing for Padding Oracle
 
-|ID          |
-|------------|
-|WSTG-CRYP-02|
+---
+id: WSTG-CRYP-02
+tag: TA
+---
 
 ## Summary
 

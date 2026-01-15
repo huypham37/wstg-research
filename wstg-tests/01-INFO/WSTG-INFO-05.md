@@ -1,8 +1,9 @@
 # Review Webpage Content for Information Leakage
 
-|ID          |
-|------------|
-|WSTG-INFO-05|
+---
+id: WSTG-INFO-05
+tag: TA
+---
 
 ## Summary
 

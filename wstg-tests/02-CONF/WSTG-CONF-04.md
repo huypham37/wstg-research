@@ -1,8 +1,9 @@
 # Review Old Backup and Unreferenced Files for Sensitive Information
 
-|ID          |
-|------------|
-|WSTG-CONF-04|
+---
+id: WSTG-CONF-04
+tag: TA
+---
 
 ## Summary
 

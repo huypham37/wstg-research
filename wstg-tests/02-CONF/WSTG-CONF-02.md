@@ -1,8 +1,9 @@
 # Test Application Platform Configuration
 
-|ID          |
-|------------|
-|WSTG-CONF-02|
+---
+id: WSTG-CONF-02
+tag: TA
+---
 
 ## Summary
 

@@ -1,8 +1,9 @@
 # Testing Browser Storage
 
-|ID          |
-|------------|
-|WSTG-CLNT-12|
+---
+id: WSTG-CLNT-12
+tag: TA
+---
 
 ## Summary
 

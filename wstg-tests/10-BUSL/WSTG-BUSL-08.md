@@ -1,5 +1,10 @@
 # Test Defenses Against Application Misuse
 
+---
+id: WSTG-BUSL-08
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-BUSL-07|

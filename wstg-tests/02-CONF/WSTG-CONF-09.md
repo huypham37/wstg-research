@@ -1,8 +1,9 @@
 # Test File Permission
 
-|ID          |
-|------------|
-|WSTG-CONF-09|
+---
+id: WSTG-CONF-09
+tag: TA
+---
 
 ## Summary
 

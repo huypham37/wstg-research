@@ -1,5 +1,10 @@
 # Testing for the Circumvention of Work Flows
 
+---
+id: WSTG-BUSL-07
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-BUSL-06|

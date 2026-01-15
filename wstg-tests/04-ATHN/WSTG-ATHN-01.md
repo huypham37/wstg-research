@@ -1,8 +1,9 @@
 # Testing for Credentials Transported over an Encrypted Channel
 
-|ID          |
-|------------|
-|WSTG-ATHN-01|
+---
+id: WSTG-ATHN-01
+tag: TA
+---
 
 ## Summary
 

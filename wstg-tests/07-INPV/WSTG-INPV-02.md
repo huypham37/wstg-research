@@ -1,8 +1,9 @@
 # Testing for Stored Cross Site Scripting
 
-|ID          |
-|------------|
-|WSTG-INPV-02|
+---
+id: WSTG-INPV-02
+tag: TA
+---
 
 ## Summary
 

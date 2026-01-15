@@ -1,8 +1,9 @@
 # Testing for Clickjacking
 
-|ID          |
-|------------|
-|WSTG-CLNT-09|
+---
+id: WSTG-CLNT-09
+tag: TA
+---
 
 ## Summary
 

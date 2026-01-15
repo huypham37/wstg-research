@@ -1,8 +1,10 @@
 # Test Ability to Forge Requests
 
-|ID          |
-|------------|
-|WSTG-BUSL-02|
+---
+id: WSTG-BUSL-03
+tag: TA
+---
+
 
 ## Summary
 

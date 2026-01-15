@@ -1,8 +1,9 @@
 # Testing for HTTP Incoming Requests
 
-|ID          |
-|------------|
-|WSTG-INPV-16|
+---
+id: WSTG-INPV-26
+tag: TA
+---
 
 ## Summary
 

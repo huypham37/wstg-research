@@ -1,8 +1,9 @@
 # Testing for Bypassing Authorization Schema
 
-|ID          |
-|------------|
-|WSTG-ATHZ-02|
+---
+id: WSTG-ATHZ-02
+tag: TA
+---
 
 ## Summary
 

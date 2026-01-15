@@ -1,8 +1,9 @@
 # Review Webserver Metafiles for Information Leakage
 
-|ID          |
-|------------|
-|WSTG-INFO-03|
+---
+id: WSTG-INFO-03
+tag: TA
+---
 
 ## Summary
 

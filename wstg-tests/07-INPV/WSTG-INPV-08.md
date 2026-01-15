@@ -1,5 +1,11 @@
 # Testing for SQL Server
 
+---
+id: WSTG-INPV-08
+tag: TD
+technologies: Database-specific (SQL Server)
+---
+
 ## Summary
 
 In this section some [SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection) techniques that utilize specific features of Microsoft SQL Server will be discussed.

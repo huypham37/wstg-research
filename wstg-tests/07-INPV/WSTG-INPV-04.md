@@ -1,8 +1,9 @@
 # Testing for HTTP Parameter Pollution
 
-|ID          |
-|------------|
-|WSTG-INPV-04|
+---
+id: WSTG-INPV-04
+tag: TA
+---
 
 ## Summary
 

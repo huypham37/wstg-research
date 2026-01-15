@@ -1,8 +1,9 @@
 # Testing for Client-side Resource Manipulation
 
-|ID          |
-|------------|
-|WSTG-CLNT-06|
+---
+id: WSTG-CLNT-06
+tag: TA
+---
 
 ## Summary
 

@@ -1,8 +1,10 @@
 # Testing for XPath Injection
 
-|ID          |
-|------------|
-|WSTG-INPV-09|
+---
+id: WSTG-INPV-17
+tag: TD
+technologies: XPath
+---
 
 ## Summary
 

@@ -1,8 +1,10 @@
 # Testing for Weak Password Policy
 
-|ID          |
-|------------|
-|WSTG-ATHN-07|
+---
+id: WSTG-ATHN-07
+tag: TA
+---
+Applicability: Local-Auth
 
 ## Summary
 

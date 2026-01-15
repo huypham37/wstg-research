@@ -1,8 +1,9 @@
 # Testing Session Timeout
 
-|ID          |
-|------------|
-|WSTG-SESS-07|
+---
+id: WSTG-SESS-07
+tag: TA
+---
 
 ## Summary
 

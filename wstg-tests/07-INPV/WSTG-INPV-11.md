@@ -1,5 +1,11 @@
 # Testing for NoSQL Injection
 
+---
+id: WSTG-INPV-11
+tag: TD
+technologies: NoSQL Databases (MongoDB), JavaScript, PHP
+---
+
 ## Summary
 
 NoSQL databases provide looser consistency restrictions than traditional SQL databases. By requiring fewer relational constraints and consistency checks, NoSQL databases often offer performance and scaling benefits. Yet these databases are still potentially vulnerable to injection attacks, even if they aren't using the traditional SQL syntax. Because these NoSQL injection attacks may execute within a [procedural language](https://en.wikipedia.org/wiki/Procedural_programming), rather than in the [declarative SQL language](https://en.wikipedia.org/wiki/Declarative_programming), the potential impacts are greater than traditional SQL injection.

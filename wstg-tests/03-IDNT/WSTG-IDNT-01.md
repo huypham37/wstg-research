@@ -1,8 +1,9 @@
 # Test Role Definitions
 
-|ID          |
-|------------|
-|WSTG-IDNT-01|
+---
+id: WSTG-IDNT-01
+tag: TA
+---
 
 ## Summary
 

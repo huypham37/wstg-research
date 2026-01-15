@@ -1,8 +1,9 @@
 # Testing for JavaScript Execution
 
-|ID          |
-|------------|
-|WSTG-CLNT-02|
+---
+id: WSTG-CLNT-02
+tag: TA
+---
 
 ## Summary
 

@@ -1,8 +1,9 @@
 # Testing for Client-side URL Redirect
 
-|ID          |
-|------------|
-|WSTG-CLNT-04|
+---
+id: WSTG-CLNT-04
+tag: TA
+---
 
 ## Summary
 

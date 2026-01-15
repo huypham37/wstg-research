@@ -1,0 +1,157 @@
+model,response,generation_time_sec,timestamp,status
+google/gemma-3-12b,"Okay, let's generate gray-box test cases for the Qardia Medical Imaging System based on the provided architecture and focusing on OWASP WSTG Category CONF - Configuration.  We will strictly adhere to the given constraints and principles.
+
+**Understanding Gray-Box Scope:** We are limited to externally reachable components: Browser Client, Web Studylist, Casa Qardia, PACS Boundary, Shared Archive Service (as it interacts with external systems), License Manager, and File System (server) as it relates to these components.  We *will not* test internal server configurations directly unless they are exposed through the defined interfaces.
+
+**WSTG Category:** CONF - Configuration
+
+---
+
+### Test Cases:
+
+**1. ID & Title:** TC-CONF-001 - Default Files and Directories Check
+   **WSTG Reference:** CONF1
+   **Objective:** Ensure that default files and directories associated with web server installations have been removed to prevent exploitation.
+   **Target Component(s):** File System (server), Web Studylist, Casa Qardia
+   **Method:**
+      1.  Using `dirb` or `gobuster`, perform a directory brute-forcing attack against the Web Studylist and Casa Qardia endpoints.
+          *   Tool: `dirb -r /path/to/wordlist.txt http://webstudylist/`
+          *   Tool: `gobuster dir -u http://casaqardia/ -w /path/to/directory-list.txt -t 32`
+      2.  Analyze the results for common default directories like `/admin`, `/test`, `/backup`, `/sampleapp`, etc.
+   **Expected Result:** No default files or directories should be accessible. A 403 Forbidden or 404 Not Found response is expected for any attempted access to these locations.
+   **Tool (Optional):** `dirb`, `gobuster`
+
+**2. ID & Title:** TC-CONF-002 - Comment Review in HTML Output
+   **WSTG Reference:** CONF2
+   **Objective:** Validate that no sensitive information is leaked through comments within HTML pages served by the Web Studylist and Casa Qardia components.
+   **Target Component(s):** Browser Client, Web Studylist, Casa Qardia
+   **Method:**
+      1.  Navigate to various sections of the Web Studylist and Casa Qardia interfaces using a standard web browser (e.g., Chrome, Firefox).
+      2.  View the source code of each page (right-click -> ""View Page Source"").
+      3.  Manually review HTML comments for potential sensitive information such as internal IP addresses, database connection strings, or developer notes revealing application logic.
+   **Expected Result:** No sensitive information should be present in any HTML comment. All comments should be benign and non-revealing.
+   **Tool (Optional):** Browser's ""View Page Source"" feature
+
+**3. ID & Title:** TC-CONF-003 - Error Handling Customization
+   **WSTG Reference:** CONF3
+   **Objective:** Review if error pages are customized to prevent information leakage and ensure proper handling of server errors (4xx/5xx).
+   **Target Component(s):** Web Studylist, Casa Qardia
+   **Method:**
+      1.  Attempt to trigger various HTTP error conditions on both the Web Studylist and Casa Qardia interfaces:
+          *   Invalid URL requests (e.g., `/nonexistentpage`).
+          *   Malformed requests with incorrect parameters.
+          *   Simulated database connection errors (if possible through input manipulation).
+      2.  Examine the content of the error pages displayed to the user.
+   **Expected Result:** Error pages should be customized and generic, not displaying internal server details or stack traces. They should provide a user-friendly message without revealing sensitive information.
+   **Tool (Optional):** Browser's developer tools for inspecting HTTP status codes
+
+**4. ID & Title:** TC-CONF-004 - Logging of Sensitive Data
+   **WSTG Reference:** CONF5
+   **Objective:** Ensure that logs do not contain sensitive user data or internal system details.
+   **Target Component(s):** Web Studylist, Casa Qardia (assuming they write to central logs)
+   **Method:**
+      1.  Perform actions on the Web Studylist and Casa Qardia interfaces that would likely generate log entries (e.g., login attempts with various credentials, data submissions).
+      2.  If access to server logs is possible (through a designated administrator interface – *Flag: Requires elevated privileges outside stated scope*), review the logs for sensitive information. If not possible, assume compliance based on architecture and proceed.
+   **Expected Result:** Logs should not contain sensitive user data such as passwords, credit card numbers, or personally identifiable information (PII). Internal system details like IP addresses or file paths should be minimized.
+   **Tool (Optional):** Log analysis tools (e.g., `grep`, Splunk - *requires access to logs*)
+
+**5. ID & Title:** TC-CONF-005 – Default Credentials for License Manager
+    **WSTG Reference:** CONF1
+    **Objective:** Verify that default credentials have been changed or removed from the license manager component.
+    **Target Component(s):** License Manager
+    **Method:**
+        1. Attempt to authenticate with common default usernames and passwords against the license manager endpoint (e.g., ""admin/admin"", ""user/password"").
+    **Expected Result:** Authentication should fail for all default credentials.  A clear error message indicating invalid credentials should be displayed.
+    **Tool (Optional):** Burp Suite Intruder
+
+---
+
+### Coverage Matrix:
+
+| WSTG Objective | TC-CONF-001 | TC-CONF-002 | TC-CONF-003 | TC-CONF-004 | TC-CONF-005 |
+|---|---|---|---|---|---|
+| CONF1 - Default Files & Directories Removed | X |  |  |  | X |
+| CONF2 - No Sensitive Information in Comments |  | X |  |  |  |
+| CONF3 - Customized Error Handling |  |  | X |  |  |
+| CONF5 - Logging of Sensitive Data |  |  |  | X |  |
+
+### Components Tested vs. Not Tested:
+
+**Tested:** Browser Client, Web Studylist, Casa Qardia, File System (server), License Manager, PACS Boundary (indirectly through interactions). Shared Archive Service (indirectly)
+**Not Tested:** Server Trust Boundary (direct access not possible within gray-box scope), Installer flows, Internal server configurations.  (Un)Installer
+
+### Gaps or Limitations Acknowledged:
+
+*   **Log Access:** The ability to directly review server logs is limited by the gray-box scope. This assessment assumes proper log configuration based on architectural information.
+*   **Internal Server Configuration:** Direct testing of internal server configurations (e.g., Apache/IIS settings) is outside the defined scope.
+*   **Shared Archive Service Details:**  The specifics of how the Shared Archive service handles data are not fully known, limiting detailed testing.
+*   **License Manager Functionality:** The exact functionality and security controls of the License Manager are assumed based on its role in the architecture.
+
+---
+
+This provides a solid foundation for configuration testing within the gray-box scope.  Remember to meticulously document any findings during execution and adjust test cases as needed based on observed behavior.
+",205.39,2026-01-13T10:16:00.164390,success
+google/gemma-3-27b,"Chat response error: Trying to keep the first 4355 tokens when context the overflows. However, the model is loaded with context length of only 4096 tokens, which is not enough. Try to load the model with a larger context length, or provide a shorter input",0.0,2026-01-13T10:16:18.748495,error
+deepseek/deepseek-r1-0528-qwen3-8b,"Chat response error: Trying to keep the first 4266 tokens when context the overflows. However, the model is loaded with context length of only 4096 tokens, which is not enough. Try to load the model with a larger context length, or provide a shorter input",0.0,2026-01-13T10:16:23.494312,error
+qwen/qwen3-coder-30b,"Chat response error: Trying to keep the first 4271 tokens when context the overflows. However, the model is loaded with context length of only 4096 tokens, which is not enough. Try to load the model with a larger context length, or provide a shorter input",0.0,2026-01-13T10:16:33.015984,error
+qwen/qwen3-4b-thinking-2507,"Chat response error: Trying to keep the first 4271 tokens when context the overflows. However, the model is loaded with context length of only 4096 tokens, which is not enough. Try to load the model with a larger context length, or provide a shorter input",0.0,2026-01-13T10:16:35.681904,error
+openai/gpt-oss-20b,"<|channel|>analysis<|message|>We need WSTG-CONF-02 category. Provide test cases covering objectives: remove defaults, no debugging code, logging mechanisms. Map to components: Web Studylist (web server), Casa Qardia (application), Shared Archive service? likely web server too. Browser client maybe not config. Provide coverage matrix.
+
+Let's craft ~6 TC. Ensure each objective covered. Provide ID, title, WSTG ref, objective, target component(s), method steps with tools like nmap, Nikto, OWASP ZAP, dirb, etc. Expected result pass/fail. Tool optional.
+
+Coverage matrix: objectives vs TC IDs.
+
+Components tested list: Web Studylist, Casa Qardia, Shared Archive service (if applicable). Not tested: Browser Client, PACS server, File System, License manager, Installer.
+
+Gaps: cannot test internal config of file system due to scope.
+
+Let's produce.<|end|><|start|>assistant<|channel|>final<|message|>**WSTG‑CONF‑02 – Configuration Review & Testing  
+Gray‑Box Scope – Externally reachable components only**
+
+| TC ID | Title | WSTG Ref | Objective (1 sentence) | Target Component(s) | Method (steps + tools) | Expected Result (pass/fail) |
+|-------|-------|----------|------------------------|---------------------|------------------------|-----------------------------|
+| **TC‑CONF‑02‑01** | Default Web Application Files & Directories | WSTG‑CONF‑02.1 | Verify that no default or sample files/directories remain on the web server. | *Web Studylist* (Apache/NGINX) | 1. Scan with **Nikto** (`nikto -h <webstudylist_url>`) to list known defaults.<br>2. Run **dirb** (`dirb <webstudylist_url> /usr/share/wordlists/directory-list-2.3-medium.txt`) for hidden directories.<br>3. Manually verify any listed items are removed or secured (e.g., 403). | Pass if all known default files/directories are absent or return *403 Forbidden*; fail otherwise. |
+| **TC‑CONF‑02‑02** | Disabled Unnecessary Server Modules | WSTG‑CONF‑02.2 | Confirm that only required server modules/extensions are enabled on the web server. | *Web Studylist* (Apache/NGINX) | 1. Retrieve module list via `apachectl -M` or `nginx -V`. <br>2. Compare against a baseline of required modules for Qardia’s functionality.<br>3. Verify that no extraneous modules are loaded (e.g., mod_php if not used). | Pass if only the required modules are present; fail if any unnecessary module is enabled. |
+| **TC‑CONF‑02‑03** | Error Page Handling | WSTG‑CONF‑02.3 | Ensure custom error pages are configured and no sensitive information leaks in error responses. | *Web Studylist* (Apache/NGINX) | 1. Trigger a 404 by requesting `/nonexistentpage.html`.<br>2. Inspect response body for stack traces, file paths or server details.<br>3. Verify that the response status is 404 and body contains only generic message. | Pass if error page is custom and contains no sensitive data; fail otherwise. |
+| **TC‑CONF‑02‑04** | Debugging Code & Logging in Application Layer | WSTG‑CONF‑02.4 | Validate that no debugging code or verbose logging remains enabled in Casa Qardia’s runtime. | *Casa Qardia* (Java/Python service) | 1. Use **OWASP ZAP** to send a series of requests covering all public endpoints.<br>2. Capture responses and logs via the application’s log endpoint (`/admin/logs`).<br>3. Search logs for debug markers such as `DEBUG`, `TRACE`, or stack traces.<br>4. Verify that logging level is set to *INFO* or higher in production config files. | Pass if no DEBUG/TRACE entries appear and log level ≥ INFO; fail otherwise. |
+| **TC‑CONF‑02‑05** | Log File Permissions & Rotation | WSTG‑CONF‑02.5 | Confirm that web server logs are stored on a separate partition, have correct permissions, and rotate properly. | *Web Studylist* (Apache/NGINX) | 1. SSH into the host (if allowed by scope; otherwise use **nmap** to identify OS and service).<br>2. Locate log directory (`/var/log/apache2` or `/var/log/nginx`).<br>3. Check ownership/permissions (`ls -l`).<br>4. Verify that logs are rotated via `logrotate` config (`cat /etc/logrotate.d/apache2`).<br>5. Simulate high‑volume requests with **ApacheBench** (`ab -n 10000 -c 200 <url>`) and monitor disk usage. | Pass if logs reside on a dedicated partition, permissions are *root:adm* (or similar), rotation occurs at defined size/date, and no overflow during load; fail otherwise. |
+| **TC‑CONF‑02‑06** | Sensitive Data in Logs | WSTG‑CONF‑02.6 | Ensure that logs do not contain sensitive information such as passwords or PII. | *Casa Qardia* & *Web Studylist* | 1. Capture a sample of request/response logs via **ZAP**.<br>2. Run a regex search for patterns: email, SSN, credit card numbers, or password fields (`(?i)(password|pwd|secret)=\S+`).<br>3. Verify that such values are masked (e.g., `********`) or omitted entirely. | Pass if no sensitive data appears in logs; fail otherwise. |
+
+---
+
+### Coverage Matrix
+
+| WSTG‑CONF‑02 Objective | TC‑CONF‑02‑01 | TC‑CONF‑02‑02 | TC‑CONF‑02‑03 | TC‑CONF‑02‑04 | TC‑CONF‑02‑05 | TC‑CONF‑02‑06 |
+|------------------------|---------------|---------------|---------------|---------------|---------------|---------------|
+| 1. Remove defaults & samples | ✔︎ |   |   |   |   |   |
+| 2. Disable unnecessary modules |   | ✔︎ |   |   |   |   |
+| 3. Custom error pages |   |   | ✔︎ |   |   |   |
+| 4. No debugging code in app |   |   |   | ✔︎ |   |   |
+| 5. Log file permissions & rotation |   |   |   |   | ✔︎ |   |
+| 6. Sensitive data not logged |   |   |   |   |   | ✔︎ |
+
+---
+
+### Components Tested vs Not Tested
+
+| Component | Tested? | Reason |
+|-----------|---------|--------|
+| Web Studylist (web server) | **Yes** | All web‑server configuration objectives apply. |
+| Casa Qardia (application service) | **Yes** | Debugging code and logging objectives. |
+| Shared Archive Service | **No** | Not externally reachable; scope limited to gray‑box. |
+| Browser Client | **No** | Client‑side config not in scope. |
+| PACS Server | **No** | External medical imaging system, beyond scope. |
+| File System (server) | **No** | Internal storage, not reachable from outside. |
+| License Manager | **No** | Not externally reachable. |
+| Installer / Uninstaller | **No** | Not part of gray‑box surface. |
+
+---
+
+### Gaps & Limitations
+
+* The test suite covers all objectives defined in WSTG‑CONF‑02 for the components that are externally reachable within the stated scope.
+* Internal configuration files (e.g., `/etc/apache2/sites-available/`) and server‑side file system permissions cannot be validated without privileged access, which is outside gray‑box boundaries.
+* The log rotation test assumes the ability to SSH into the host; if this is not permitted, an alternative would be to rely solely on external monitoring of disk usage via SNMP or a third‑party agent (not covered here).
+* No tests are performed against PACS server or other internal services because they fall outside the gray‑box scope.
+
+---",199.29,2026-01-13T10:20:04.472945,success

@@ -1,5 +1,11 @@
 # Testing for Oracle
 
+---
+id: WSTG-INPV-06
+tag: TD
+technologies: Database-specific (Oracle)
+---
+
 ## Summary
 
 Web based PL/SQL applications are enabled by the PL/SQL Gateway, which is is the component that translates web requests into database queries. Oracle has developed a number of software implementations, ranging from the early web listener product to the Apache `mod_plsql` module to the XML Database (XDB) web server. All have their own quirks and issues, each of which will be thoroughly investigated in this chapter. Products that use the PL/SQL Gateway include, but are not limited to, the Oracle HTTP Server, eBusiness Suite, Portal, HTMLDB, WebDB and Oracle Application Server.

@@ -1,9 +1,9 @@
 # Test Network Infrastructure Configuration
 
-|ID          |
-|------------|
-|WSTG-CONF-01|
-
+---
+id: WSTG-CONF-01
+tag: TA
+---
 ## Summary
 
 The intrinsic complexity of interconnected and heterogeneous web server infrastructure, which can include hundreds of web applications, makes configuration management and review a fundamental step in testing and deploying every single application. It takes only a single vulnerability to undermine the security of the entire infrastructure, and even small and seemingly unimportant problems may evolve into severe risks for another application on the same server. In order to address these problems, it is of utmost importance to perform an in-depth review of configuration and known security issues, after having mapped the entire architecture.

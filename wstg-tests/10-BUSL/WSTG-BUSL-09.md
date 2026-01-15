@@ -1,5 +1,10 @@
 # Test Upload of Unexpected File Types
 
+---
+id: WSTG-BUSL-09
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-BUSL-08|

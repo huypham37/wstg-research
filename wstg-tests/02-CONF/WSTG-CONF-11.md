@@ -1,8 +1,10 @@
 # Test Cloud Storage
 
-|ID          |
-|------------|
-|WSTG-CONF-11|
+---
+id: WSTG-CONF-11
+tag: TD
+technologies: Amazon S3
+---
 
 ## Summary
 

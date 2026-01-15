@@ -1,8 +1,10 @@
 # Test Business Logic Data Validation
 
-|ID          |
-|------------|
-|WSTG-BUSL-01|
+---
+id: WSTG-BUSL-02
+tag: TA
+---
+
 
 ## Summary
 

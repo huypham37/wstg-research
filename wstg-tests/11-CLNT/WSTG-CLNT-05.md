@@ -1,8 +1,9 @@
 # Testing for CSS Injection
 
-|ID          |
-|------------|
-|WSTG-CLNT-05|
+---
+id: WSTG-CLNT-05
+tag: TA
+---
 
 ## Summary
 

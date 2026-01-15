@@ -1,8 +1,10 @@
 # Testing for Weak Password Change or Reset Functionalities
 
-|ID          |
-|------------|
-|WSTG-ATHN-09|
+---
+id: WSTG-ATHN-09
+tag: TA
+---
+Applicability: Local-Auth
 
 ## Summary
 

@@ -1,8 +1,10 @@
 # Test Account Provisioning Process
 
-|ID          |
-|------------|
-|WSTG-IDNT-03|
+---
+id: WSTG-IDNT-03
+tag: TA
+---
+Applicability: Local-Auth
 
 ## Summary
 

@@ -1,8 +1,10 @@
 # Testing for Weak Security Question Answer
 
-|ID          |
-|------------|
-|WSTG-ATHN-08|
+---
+id: WSTG-ATHN-08
+tag: TA
+---
+Applicability: Local-Auth
 
 ## Summary
 

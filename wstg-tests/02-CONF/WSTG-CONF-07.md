@@ -1,8 +1,9 @@
 # Test HTTP Strict Transport Security
 
-|ID          |
-|------------|
-|WSTG-CONF-07|
+---
+id: WSTG-CONF-07
+tag: TA
+---
 
 ## Summary
 

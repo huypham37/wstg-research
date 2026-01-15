@@ -1,8 +1,9 @@
 # Testing for Insecure Direct Object References
 
-|ID          |
-|------------|
-|WSTG-ATHZ-04|
+---
+id: WSTG-ATHZ-04
+tag: TA
+---
 
 ## Summary
 

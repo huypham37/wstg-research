@@ -1,8 +1,9 @@
 # Testing for Sensitive Information Sent via Unencrypted Channels
 
-|ID          |
-|------------|
-|WSTG-CRYP-03|
+---
+id: WSTG-CRYP-03
+tag: TA
+---
 
 ## Summary
 

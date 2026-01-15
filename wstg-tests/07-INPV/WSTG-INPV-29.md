@@ -1,8 +1,9 @@
 # Testing for Server-Side Request Forgery
 
-|ID          |
-|------------|
-|WSTG-INPV-19|
+---
+id: WSTG-INPV-29
+tag: TA
+---
 
 ## Summary
 

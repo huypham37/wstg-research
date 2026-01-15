@@ -1,8 +1,9 @@
 # Map Execution Paths Through Application
 
-|ID          |
-|------------|
-|WSTG-INFO-07|
+---
+id: WSTG-INFO-07
+tag: TA
+---
 
 ## Summary
 

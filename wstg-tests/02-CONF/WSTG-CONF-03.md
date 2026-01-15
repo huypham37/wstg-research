@@ -1,8 +1,9 @@
 # Test File Extensions Handling for Sensitive Information
 
-|ID          |
-|------------|
-|WSTG-CONF-03|
+---
+id: WSTG-CONF-03
+tag: TA
+---
 
 ## Summary
 

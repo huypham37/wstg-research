@@ -1,0 +1,277 @@
+model,id_title,wstg_reference,objective,target_components,method,expected_result,tool
+google/gemma-3-12b,CONF-01 - Remove Default Files,WSTG-CONF-02,Ensure default files and directories are removed from the web server to prevent exploitation of known vulnerabilities.,"from provided architecture: Web Studylist, Casa Qardia, PACS Server","Step 1: Use a CGI scanner (e.g., Nikto) to scan each externally reachable component (Web Studylist, Casa Qardia, PACS Server).
+Step 2: Review the scan results for any default files or directories identified by the scanner (e.g., ""default.asp"", ""examples/"").
+Step 3: Manually verify the presence of these files and directories on each server using SSH/RDP and file system navigation.",(pass/fail criteria): No default files or directories are present on any externally reachable component.  A CGI scanner should return no positive findings for known default files.,"(Optional): Nikto, Nmap with NSE scripts"
+google/gemma-3-12b,CONF-02 - Review Commented Code,WSTG-CONF-02,Validate that no debugging code or extensions are left in the production environment by reviewing HTML content for comments.,"from provided architecture: Web Studylist, Casa Qardia, Browser Client","Step 1: Use a web proxy (e.g., Burp Suite) to intercept all HTTP responses from each component (Web Studylist, Casa Qardia).
+Step 2: Save the intercepted HTML content to files.
+Step 3:  Use a text editor with search capabilities (e.g., Notepad++, VS Code) to search for HTML comments (`<!-- ... -->`).
+Step 4: Review all found comments for sensitive information or debugging code remnants.","(pass/fail criteria): No HTML comments contain sensitive information, internal paths, or debugging code.","(Optional): Burp Suite, Notepad++"
+google/gemma-3-12b,CONF-03 - Verify Logging Configuration,WSTG-CONF-02,Review the logging mechanisms in place for the application to ensure they are secure and appropriate.,"from provided architecture: Casa Qardia, Shared Archive service, PACS Server","Step 1: Access server configuration files (e.g., Apache httpd.conf, IIS web.config) via SSH/RDP or other authorized access methods.
+Step 2: Examine the logging configurations for each component to identify log file locations, rotation policies, and data being logged.
+Step 3: Attempt to trigger various application events (e.g., error conditions, invalid input) to generate log entries.
+Step 4: Verify that sensitive information is not included in logs by analyzing the generated log files.","(pass/fail criteria): Logs are stored securely, rotated regularly, and do not contain sensitive information such as passwords or API keys.  Access to log files is restricted to authorized personnel only.","(Optional): grep, less"
+google/gemma-3-12b,CONF-04 - Check Server Error Handling,WSTG-CONF-02,Validate that server error pages do not leak sensitive information and are customized.,"from provided architecture: Web Studylist, Casa Qardia, PACS Server","Step 1: Intentionally trigger various error conditions on each component (e.g., invalid URLs, missing files, database connection errors).
+Step 2: Observe the displayed error pages for any sensitive information such as internal paths, server versions, or debugging details.
+Step 3: Verify that custom error pages are in place instead of default server error pages.",(pass/fail criteria): Error pages do not reveal sensitive information and use customized error pages. Default server error pages should be replaced.,(Optional): Web Browser Developer Tools
+google/gemma-3-12b,CONF-05 - Review Installed Modules (IIS),WSTG-CONF-02,Ensure that only necessary modules are enabled on the IIS servers to minimize the attack surface.,"from provided architecture: Casa Qardia, PACS Server","Step 1: Access the IIS Manager via RDP or other authorized access methods.
+Step 2: List all installed ISAPI extensions and modules.
+Step 3: Verify that each module is required for application functionality. If not needed disable it.",(pass/fail criteria): Only necessary modules are enabled on the IIS servers. Unused modules are disabled.,(Optional): IIS Manager
+google/gemma-3-27b,TC_CONF_01 - Default Files and Directories Check,WSTG-CONF-02,Ensure that default files and directories provided by web/application servers have been removed from the deployed system to prevent exploitation of known vulnerabilities.,"Web Studylist, Casa Qardia (as they serve static content)","Step 1: Use `curl` or a similar tool to attempt access to common default file locations for web servers (e.g., `/index.html`, `/test.php`, `/server-status`, `/admin/`).  Specifically check for files mentioned in CGI scanners' known lists.
+Step 2: Analyze the responses from each request. Look for any indication of default server content or error messages that reveal file existence.
+Step 3: Repeat Step 1 and 2, focusing on directories commonly containing sample applications (e.g., `/examples`, `/demo`).",All requests to default files/directories should return a 404 Not Found or equivalent error code. No default server content should be accessible.  Pass if no default files are found; fail otherwise.,`curl`
+google/gemma-3-27b,TC_CONF_02 - Comment Review for Sensitive Information,WSTG-CONF-02,Validate that no debugging code or sensitive information is present in HTML comments within the application's static and dynamic content.,"Web Studylist, Casa Qardia (as they serve static content)","Step 1: Use a web crawler (e.g., `wget -r`) to recursively download all accessible pages from the Web Studylist and Casa Qardia components.
+Step 2: Utilize `grep` or similar text search tool to scan downloaded HTML files for comments containing keywords like ""password"", ""debug"", ""API key"", ""secret"", ""internal"", or database connection strings.
+Step 3: Manually review any identified comments for potentially sensitive information.","No HTML comments should contain sensitive information such as passwords, API keys, internal IP addresses, debugging code, or other confidential data. Pass if no sensitive information is found; fail otherwise.","`wget`, `grep`"
+google/gemma-3-27b,TC_CONF_03 - Logging Mechanism Review - Sensitive Data,WSTG-CONF-02,"Review the logging mechanisms to ensure they do not store sensitive information like PII, credentials, or internal system details.","Web Studylist, Casa Qardia (as they are likely to generate logs)","Step 1: Attempt actions that would trigger log entries (e.g., login attempts with invalid credentials, accessing restricted pages).
+Step 2: Access the server's log files directly (assuming gray-box access - *requires beyond stated scope*). If direct access is not possible, request logs from system administrators or review documentation describing log content.
+Step 3: Analyze the log entries for sensitive information such as usernames, passwords, API keys, session IDs, full URLs with query parameters, or internal IP addresses.","Log files should *not* contain any sensitive information. Pass if no sensitive data is found; fail otherwise.  If direct access to logs is required, flag this test case as requiring scope expansion.","`grep`, text editor (for log analysis)"
+google/gemma-3-27b,TC_CONF_04 - Logging Mechanism Review - Log Rotation,WSTG-CONF-02,"Validate that logs are rotated according to a defined policy, preventing excessive disk usage and potential information leakage from old logs.","Web Studylist, Casa Qardia (as they are likely to generate logs)","Step 1: Monitor the size of log files over time (e.g., using `du -h` or similar).
+Step 2: Trigger a large number of events to accelerate log growth.
+Step 3: Verify that logs rotate as expected based on configured size or time intervals. Check for compressed rotated logs.","Logs should be rotated according to the defined policy (e.g., daily, weekly, when reaching a specific size). Rotated logs should exist and be compressed. Pass if rotation is confirmed; fail otherwise.","`du -h`, text editor (for configuration review)"
+google/gemma-3-27b,TC_CONF_05 - Logging Mechanism Review - Log Access Control,WSTG-CONF-02.3,"Ensure that access to log files is restricted to authorized personnel only, preventing unauthorized viewing of sensitive information.","Web Studylist, Casa Qardia (as they are likely to generate logs)","Step 1: Attempt to access log files directly using a non-administrative user account (assuming gray-box access - *requires beyond stated scope*).
+Step 2: Verify that unauthorized users are denied access.","Non-administrative users should be unable to access log files. Pass if access is restricted; fail otherwise. If direct access to logs is required, flag this test case as requiring scope expansion.",`ls -l` (to check file permissions)
+google/gemma-3-27b,TC_CONF_06 - Web Server Configuration Review – Modules,WSTG-CONF-02.4,"Validate that only necessary web server modules are enabled, reducing the attack surface.","Web Studylist, Casa Qardia (as they serve static content)","Step 1: Access the web server configuration file (e.g., `httpd.conf` for Apache, `web.config` for IIS - *requires beyond stated scope*).
+Step 2: Review the enabled modules and compare them to a list of required modules based on application functionality.
+Step 3: Identify any unnecessary or potentially vulnerable modules that are enabled.","Only necessary web server modules should be enabled. Pass if no unnecessary modules are found; fail otherwise. If direct access to configuration is required, flag this test case as requiring scope expansion.",Text editor (for configuration review)
+qwen/qwen3-coder-30b,TC001 - Validate Removal of Default Files and Directories,WSTG-CONF-02,Ensure that default files and directories provided by web or application servers have been removed from the production environment.,"Casa Qardia, Shared Archive service, Web Studylist","1. Identify default installation paths for the technologies used (e.g., Apache, IIS).
+2. Use directory listing tools like `nikto`, `gobuster` or `dirb` to scan for known default directories and files.
+3. Review server configuration files to confirm that sample applications are disabled or removed.",No default files or directories should be accessible via HTTP requests; any found must be removed or secured.,"`nikto`, `gobuster`"
+qwen/qwen3-coder-30b,TC002 - Review Comments in Static Content,WSTG-CONF-02,Identify and remove comments in static content that may leak sensitive information.,"Web Studylist, Browser Client","1. Download all HTML, CSS, JS files from the web application using browser automation or `wget`.
+2. Perform a regex search for HTML comment patterns (`<!-- ... -->`) and inline comments in JavaScript/CSS.
+3. Analyze extracted content to identify any leaked internal data.",No comments containing sensitive information should be present in delivered content.,"`grep`, `ripgrep`, custom Python script"
+qwen/qwen3-coder-30b,TC003 - Validate Server Configuration Security,WSTG-CONF-02,Confirm that server configurations are hardened and aligned with security best practices.,"Casa Qardia, Shared Archive service","1. Review IIS or Apache configuration files (e.g., `applicationHost.config`, `httpd.conf`) for enabled modules and settings.
+2. Check if error pages are customized and not default ones.
+3. Verify that the server runs with minimal privileges.","Server should be configured to disable unnecessary modules, use custom error pages, and operate under least privilege accounts.",Manual review of config files
+qwen/qwen3-coder-30b,TC004 - Assess Logging Mechanism for Sensitive Data Exposure,WSTG-CONF-02,Ensure that logs do not contain sensitive information such as passwords or session tokens.,"Casa Qardia, File System (server)","1. Access log files on the server via file system or network shares.
+2. Search for sensitive patterns using tools like `grep`, `ripgrep`.
+3. Validate that logs are stored separately from application code and not exposed to users.",No sensitive data should appear in log files; logs must be secured and isolated.,"`grep`, `ripgrep`"
+qwen/qwen3-coder-30b,TC005 - Evaluate Log Storage and Rotation Policies,WSTG-CONF-02,Confirm that logs are stored securely and rotated appropriately to prevent DoS conditions.,"Casa Qardia, File System (server)","1. Check log directory permissions and ensure logs are stored on a separate partition.
+2. Verify log rotation settings in server configuration.
+3. Simulate high-volume logging to test disk space handling.","Logs must be stored securely, rotated regularly, and not cause system resource exhaustion.","`df`, `ls -l`, manual simulation"
+qwen/qwen3-coder-30b,TC006 - Validate Log Access Controls,WSTG-CONF-02,Ensure that access to raw logs is restricted and not available to end users or unauthorized roles.,"Casa Qardia, File System (server)","1. Attempt to access log files directly through HTTP requests.
+2. Verify file permissions using `ls -l` or equivalent OS commands.
+3. Confirm that log viewing is restricted to administrators only.",Raw logs should not be accessible via web interface and must have strict access controls enforced.,"`curl`, `wget`, `ls -l`"
+qwen/qwen3-4b-thinking-2507,"WSTG-CONF-02-TC01
+Title: Verify absence of default sample files",WSTG-CONF-02,Ensure that default sample files and directories provided by the server software are not present in the production environment.,Web Studylist,"Step 1: Use `curl` to fetch the root directory listing with `curl -sI http://<target>/`
+Step 2: Check for known default files using `grep -i -E 'index\.html|default\.html|sample\.html|test\.php|install\.php|setup\.php|web\.config|applicationHost\.config|redirection\.config|administration\.config|machine\.config'`
+Step 3: Verify file paths are not in the production environment by checking HTTP response headers for `Content-Type: text/html` and `Content-Length`",Pass if no known default files are found in HTTP responses; Fail if any known default files are present in HTTP responses.,curl
+qwen/qwen3-4b-thinking-2507,"WSTG-CONF-02-TC02
+Title: Check for debugging comments in HTML",WSTG-CONF-02,Identify if any debugging comments or sensitive information are leaked through HTML comments in the application.,Web Studylist,"Step 1: Use `curl` to fetch the main application page with `curl -s http://<target>/`
+Step 2: Pipe output to `grep` to search for HTML comments containing debugging information using `grep -i -E '<!--.*debug.*-->'`
+Step 3: Verify comment content by checking for patterns like `<!-- debug -->`, `<!-- source code -->`, or `<!-- stack trace -->`",Pass if no debugging comments are found in HTML; Fail if any debugging comments containing sensitive information are present.,"curl, grep"
+openai/gpt-oss-20b,TC-CONF-02-01 – “Default/Sample File Discovery”,WSTG-CONF-02,Verify that no default or sample files remain on externally reachable components.,"Shared Archive Service (HTTP endpoint), Web Studylist (HTTP endpoint), Casa Qardia (HTTP/HTTPS endpoint).","- *Step 1:* Enumerate publicly exposed URLs for each component using a browser and network mapping tools (e.g., `nmap -sV -p80,443 <host>`).
+- *Step 2:* Run directory brute‑force with `gobuster dir -u <url> -w /usr/share/wordlists/common.txt -x php,html,txt` for each endpoint.
+- *Step 3:* Review the output for any files that match known default or sample file names (e.g., `index.html`, `setup.php`, `README.md`).",No unexpected default or sample files are returned; all discovered files belong to the application’s legitimate assets.,(Optional): `gobuster` with `/usr/share/wordlists/common.txt`.
+openai/gpt-oss-20b,TC-CONF-02-02 – “Debugging Code / Extension Check”,WSTG-CONF-02,Confirm that no debugging code or unnecessary extensions are present in the application binaries or configuration files.,"Casa Qardia (application server), Shared Archive Service (application runtime).","- *Step 1:* SSH into each server host and locate main configuration directories (`/etc/casa_qardia`, `/opt/shared_archive/config`).
+- *Step 2:* Use `grep -R ""debug=true\|DEBUG"" <config_dir>` to search for debug flags.
+- *Step 3:* Run `find /opt/shared_archive -name ""*.py"" -o -name ""*.js""` and pipe through `grep -iE ""(print\s*\(|console\.log\()""` to detect debugging statements in code files.",No configuration entries or source‑code lines indicate that debugging is enabled; all debug flags are commented out or removed.,"(Optional): `grep`, `find`."
+mistralai/ministral-3-14b-reasoning,Test Case 1: Check for Default and Known Files in Web Studylist,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-01
+- Title: Verify Absence of Default/Known Files in Web Studylist",- WSTG-CONF-02 (Configuration Testing),- Ensure that no default or known vulnerable files are present in the Web Studylist component.,- Web Studylist,"1. Identify Known Files: Compile a list of known default files and directories commonly left in web applications (e.g., `robots.txt`, `README.html`, `.git/`, `web.config`, `application.yml`).
+2. Directory Brute-Forcing: Use directory brute-forcing tools to scan the Web Studylist for these files.","- No default or known vulnerable files should be found in the Web Studylist directory structure.
+- Any found files should be flagged as vulnerabilities.","DirBuster, FFUF
+- Command: `ffuf -u http://<WebStudylist_URL>/FUZZ -w /path/to/wordlist.txt`
+3. Manual Review: Manually inspect common paths (e.g., `/admin`, `/backup`, `/config`).
+4. Check for Sample Applications: Look for directories or files indicating sample applications (e.g., `example`, `demo`)."
+mistralai/ministral-3-14b-reasoning,Test Case 2: Check for Default and Known Files in Casa Qardia,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-02
+- Title: Verify Absence of Default/Known Files in Casa Qardia",- WSTG-CONF-02 (Configuration Testing),- Ensure that no default or known vulnerable files are present in the Casa Qardia component.,- Casa Qardia,"1. Identify Known Files: Compile a list of known default files and directories for web applications.
+2. Directory Brute-Forcing: Use directory brute-forcing tools to scan the Casa Qardia API or web interface.","- No default or known vulnerable files should be found in the Casa Qardia directory structure.
+- Any found files should be flagged as vulnerabilities.","DirBuster, FFUF
+- Command: `ffuf -u http://<CasaQardia_URL>/FUZZ -w /path/to/wordlist.txt`
+3. Manual Review: Manually inspect common paths (e.g., `/admin`, `/backup`, `/config`).
+4. Check for Sample Applications: Look for directories or files indicating sample applications."
+mistralai/ministral-3-14b-reasoning,Test Case 3: Verify Absence of Debugging Code in Web Studylist,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-03
+- Title: Check for Debugging Code or Extensions in Web Studylist",- WSTG-CONF-02 (Configuration Testing),"- Validate that no debugging code, extensions, or sensitive information is left in the production environment of Web Studylist.",- Web Studylist,"1. Review Source Code (if accessible): If source code is accessible via misconfigurations (e.g., `.php` files revealing source), inspect for debugging statements.
+2. Check HTTP Headers: Use tools like `curl` or Burp Suite to check for debug headers (e.g., `X-Powered-By`, `X-Debug`).
+- Command: `curl -I http://<WebStudylist_URL>`
+3. Review Error Pages: Trigger controlled errors (e.g., 404, 500) and inspect responses for stack traces or sensitive data.
+4. Search for Debug Endpoints: Look for endpoints like `/debug`, `/stacktrace`, or `/error` using directory brute-forcing.","- No debugging code, extensions, or sensitive information should be exposed in the Web Studylist environment.
+- Error pages should not leak stack traces or internal paths.","- Burp Suite, `curl`"
+mistralai/ministral-3-14b-reasoning,Test Case 4: Verify Absence of Debugging Code in Casa Qardia,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-04
+- Title: Check for Debugging Code or Extensions in Casa Qardia",- WSTG-CONF-02 (Configuration Testing),"- Validate that no debugging code, extensions, or sensitive information is left in the production environment of Casa Qardia.",- Casa Qardia,"1. Review Source Code (if accessible): If source code is accessible via misconfigurations, inspect for debugging statements.
+2. Check HTTP Headers: Use tools like `curl` or Burp Suite to check for debug headers.
+- Command: `curl -I http://<CasaQardia_URL>`
+3. Review Error Pages: Trigger controlled errors and inspect responses for stack traces or sensitive data.
+4. Search for Debug Endpoints: Look for endpoints like `/debug`, `/stacktrace`, or `/error` using directory brute-forcing.","- No debugging code, extensions, or sensitive information should be exposed in the Casa Qardia environment.
+- Error pages should not leak stack traces or internal paths.","- Burp Suite, `curl`"
+mistralai/ministral-3-14b-reasoning,Test Case 5: Review Logging Mechanisms for Web Studylist,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-05
+- Title: Validate Logging Configuration in Web Studylist",- WSTG-CONF-02 (Configuration Testing),- Review the logging mechanisms to ensure they are secure and compliant with security policies.,- Web Studylist,"1. Check Log Location: Verify that logs are stored in a separate, secure location (not on the web server itself).
+2. Review Log Content: Inspect log files for sensitive information (e.g., passwords, tokens, PII).","- Logs should not contain sensitive information.
+- Logs should be stored in a secure, separate location.
+- Log rotation should function correctly without manual intervention.
+- Log access should be restricted to authorized personnel only.","`grep`, custom scripts to search for sensitive data.
+3. Test Log Rotation: Simulate high-volume requests to check if logs rotate properly and are compressed.
+4. Check Log Access Control: Ensure logs are not accessible to unauthenticated users or unauthorized roles.
+5. Review Log Retention Policy: Verify that logs are retained for the required duration and not excessively long."
+mistralai/ministral-3-14b-reasoning,Test Case 6: Review Logging Mechanisms for Casa Qardia,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-06
+- Title: Validate Logging Configuration in Casa Qardia",- WSTG-CONF-02 (Configuration Testing),- Review the logging mechanisms to ensure they are secure and compliant with security policies.,- Casa Qardia,"1. Check Log Location: Verify that logs are stored in a separate, secure location.
+2. Review Log Content: Inspect log files for sensitive information (e.g., passwords, tokens, PII).","- Logs should not contain sensitive information.
+- Logs should be stored in a secure, separate location.
+- Log rotation should function correctly without manual intervention.
+- Log access should be restricted to authorized personnel only.","`grep`, custom scripts to search for sensitive data.
+3. Test Log Rotation: Simulate high-volume requests to check if logs rotate properly and are compressed.
+4. Check Log Access Control: Ensure logs are not accessible to unauthenticated users or unauthorized roles.
+5. Review Log Retention Policy: Verify that logs are retained for the required duration and not excessively long."
+mistralai/ministral-3-14b-reasoning,Test Case 7: Validate Server Configuration for Web Studylist,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-07
+- Title: Review Server Configuration for Web Studylist",- WSTG-CONF-02 (Configuration Testing),- Ensure the server configuration adheres to security best practices and reduces attack surface.,- Web Studylist,1. Check Enabled Modules: Verify that only necessary modules are enabled.,"- Only necessary modules should be enabled.
+- Custom error pages should be in place, and no sensitive data should be leaked.
+- Server should run with minimized privileges.
+- Logs should be properly configured for security and compliance.
+- The server should handle overloads gracefully without crashing or leaking information.","`iislist` (for IIS), `apachectl -M` (for Apache).
+2. Review Error Handling: Ensure custom error pages are used and no sensitive data is leaked in errors.
+3. Check Privileges: Validate that the server runs with minimized privileges.
+4. Review Logging Configuration: Ensure logs are properly configured for security and compliance.
+5. Test Overload Handling: Simulate high-volume requests to check for DoS vulnerabilities."
+mistralai/ministral-3-14b-reasoning,Test Case 8: Validate Server Configuration for Casa Qardia,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-07
+- Title: Review Server Configuration for Casa Qardia",- WSTG-CONF-02,- Ensure the server configuration adheres to security best practices and reduces attack surface.,- Casa Qardia,1. Check Enabled Modules: Verify that only necessary modules are enabled.,"- Only necessary modules should be enabled.
+- Custom error pages should be in place, and no sensitive data should be leaked.
+- Server should run with minimized privileges.
+- Logs should be properly configured for security and compliance.
+- The server should handle overloads gracefully without crashing or leaking information.","`iislist` (for IIS), `apachectl -M` (for Apache).
+2. Review Error Handling: Ensure custom error pages are used and no sensitive data is leaked in errors.
+3. Check Privileges: Validate that the server runs with minimized privileges.
+4. Review Logging Configuration: Ensure logs are properly configured for security and compliance.
+5. Test Overload Handling: Simulate high-volume requests to check for DoS vulnerabilities."
+mistralai/ministral-3-14b-reasoning,"CONF-GB-09
+- Title: Check for Default and Known Files in Web Studylist and Casa Qardia",- WSTG-CONF-02,"(one sentence):
+Ensure that default and known files (e.g., sample applications, documentation) are removed from the production environment to prevent post-install exploitation.","from provided architecture:
+- Web Studylist
+- Casa Qardia","(specific numbered steps with specific tools):
+1. Identify Default Files:
+- Use a CGI scanner or directory brute-forcing tool like `dirb` or `gobuster` to scan for known default files and directories.","(pass/fail criteria):
+- Pass: No default or known vulnerable files are found. No evidence of debugging extensions or sample applications.
+- Fail: Default files, sample applications, or debugging-related files/extensions are present.",`gobuster dir -u http://<Web_Studylist_URL> -w /path/to/wordlist.txt`
+mistralai/ministral-3-14b-reasoning,Test Case 1: Check for Default and Known Files,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-01
+- Title: Verify Removal of Default and Known Files",- WSTG-CONF-02,"(one sentence):
+Ensure that default installation files, sample applications, and known vulnerable files are removed from the web server to prevent post-install exploitation.","from provided architecture:
+- Web Studylist
+- Casa Qardia","(specific numbered steps with specific tools):
+1. Directory Brute-forcing:
+- Use `gobuster` to scan for default files and directories on the target components.
+- Command: `gobuster dir -u http://<Web_Studylist_URL> -w /usr/share/wordlists/dirb/common.txt`
+- Command: `gobuster dir -u http://<Casa_Qardia_URL> -w /usr/share/wordlists/dirb/common.txt`
+- Focus on paths containing terms like `/example`, `/sample`, `/test`, or files like `readme.html`, `license.txt`.","(pass/fail criteria):
+- Pass: No default files, sample applications, or debugging-related files are found. No evidence of enabled debugging features.
+- Fail: Default files, sample applications, or debugging-related files/extensions are present or enabled.","- `gobuster` for directory brute-forcing.
+- `tree` and `grep` for manual file system review (if access is granted).
+- Text editors (e.g., `vim`, `nano`) for reviewing configuration files."
+mistralai/ministral-3-14b-reasoning,Test Case 2: Review Comments for Sensitive Information Leakage,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-02
+- Title: Check for Sensitive Information in HTML Comments",- WSTG-CONF-02,"(one sentence):
+Verify that no sensitive information or source code is leaked through HTML comments or inline comments in dynamic content.","from provided architecture:
+- Web Studylist
+- Casa Qardia","(specific numbered steps with specific tools):
+1. Automated Comment Detection:
+- Use a tool like `w3m` or `curl` to fetch all static and dynamic pages, then search for HTML comments (`<!-- ... -->`).
+- Command: `curl -s http://<Web_Studylist_URL> | grep -o '<!--.*?-->' > comments.txt`
+- Alternatively, use a web scraper like `scrapy` to crawl the site and extract all HTML content for comment analysis.","(pass/fail criteria):
+- Pass: No sensitive information or source code is found in HTML comments or dynamic content.
+- Fail: Comments contain sensitive data, internal paths, or source code snippets.","- `curl` and `grep` for automated comment extraction.
+- Burp Suite for dynamic content analysis.
+- Text editors (e.g., `vim`, `notepad++`) for manual review."
+mistralai/ministral-3-14b-reasoning,Test Case 3: Validate Server Configuration Hardening,,,,,,
+mistralai/ministral-3-14b-reasoning,"CONF-GB-03
+- Title: Verify Server Configuration Against Security Baselines",- WSTG-CONF-02,"(one sentence):
+Ensure that the server is configured according to security best practices, with unnecessary modules disabled and sensitive configurations protected.","from provided architecture:
+- Shared Archive service
+- Casa Qardia (server-side components)","(specific numbered steps with specific tools):
+1. Configuration Baseline Check:
+- Use `CIS-CAT Lite` to scan the server configuration against CIS benchmarks for the specific server software (e.g., IIS, Apache).
+- Command: `cis-cat-lite -u <target_IP> -c cis-microsoft_iis_benchmarks`
+- Alternatively, use `Microsoft's Attack Surface Analyzer` to compare the current configuration against a secure baseline.
+- Run the tool and analyze the generated report for findings.","(pass/fail criteria):
+- Pass: No critical misconfigurations are found. All unnecessary modules are disabled, and sensitive configurations are secured.
+- Fail: Misconfigurations exist (e.g., debug mode enabled, unnecessary modules active, or sensitive data in config files).","- `CIS-CAT Lite` for baseline scanning.
+- `Microsoft Attack Surface Analyzer` for configuration comparison.
+- Server-specific commands (`appcmd`, `apachectl`) and text editors."
+mistralai/ministral-3-14b-reasoning,"CONF-GB-04
+- Title: Review Logging Configuration for Security and Compliance",- WSTG-CONF-02,"(one sentence):
+Ensure that logging mechanisms are properly configured to prevent sensitive data leakage, log tampering, and denial-of-service conditions.","from provided architecture:
+- Shared Archive service
+- Casa Qardia (server-side components)","(specific numbered steps with specific tools):
+1. Log Configuration Review:
+- Check server logs for the following:
+- Sensitive data (e.g., passwords, tokens) in log entries.
+- Use `grep` to search for patterns like `password=`, `token=`, or `secret`.
+- Command: `grep -r ""password="" /var/log/`
+- Verify that logs are not storing sensitive personal information or business-critical data.","(pass/fail criteria):
+- Pass: Logs do not contain sensitive data, are stored securely, and are properly rotated and protected.
+- Fail: Sensitive data is logged, logs are accessible to unauthorized users, or log rotation is misconfigured.","- `grep` for sensitive data in logs.
+- `df -h` and `ls -la` for storage and permission checks.
+- `curl` for testing direct log access.
+- Log review tools (e.g., ELK Stack, Splunk)."
+mistralai/ministral-3-14b-reasoning,"CONF-GB-05
+- Title: Test Custom Error Pages and Debug Information Leakage",- WSTG-CONF-02,"(one sentence):
+Ensure that error pages are custom and do not leak sensitive debugging information or application internals.","from provided architecture:
+- Web Studylist
+- Browser Client (server responses)","(specific numbered steps with specific tools):
+1. Trigger Application Errors:
+- Use `curl` to send malformed requests to the web application and observe error responses.
+- Example: `curl -X POST http://target/api/endpoint --data 'invalid_data'`
+- Look for stack traces, internal paths, or debugging information in error pages.","(pass/fail criteria):
+- Pass: Custom error pages are displayed, and no sensitive information is leaked.
+- Fail: Error pages contain debugging info, stack traces, or internal paths.","- `curl` for triggering errors.
+- Burp Suite for request modification.
+- Browser for manual inspection of error pages."
+mistralai/ministral-3-14b-reasoning,"CONF-GB-06
+- Title: Assess Log Review Capabilities for Attack Detection","- WSTG-CG-LOG (if applicable, but since this is CONF, we'll stick to CONF)","(one sentence):
+Ensure that log review processes can effectively detect and alert on suspicious activities or attacks.","from provided architecture:
+- Shared Archive service
+- Casa Qardia (server-side components)","(specific numbered steps with specific tools):
+1. Simulate Attack Patterns:
+- Use `Metasploit` to simulate common attacks (e.g., SQL injection, path traversal) and verify if these are logged.
+- Example: `msfconsole` > `use exploit/multi/http/sql_injection`
+- Check logs for entries indicating the attack attempts.","(pass/fail criteria):
+- Pass: Logs capture attack attempts, and alerts are generated for suspicious activities.
+- Fail: Attack attempts are not logged or alerts are not triggered.","- Metasploit for simulating attacks.
+- Splunk/ELK Stack for log analysis.
+- SIEM tools (e.g., QRadar) for alerting.[/THINK]```markdown
+Test Application Platform Configuration"
+mistralai/ministral-3-14b-reasoning,TC-CONF-01 - Verify Removal of Default and Known Files,WSTG-CONF-02,"Ensure that default and known files/directories, which may pose security risks, are removed from the application server.","- File System (server)
+- Shared Archive service
+- Web Studylist","1. Identify Known Files and Directories:
+- Use a CGI scanner or directory brute-forcing tool to scan for default and known files/directories.","- Pass: No default or known files/directories are found. No sensitive information is leaked through configuration files.
+- Fail: Default files, documentation, or test pages are present. Sensitive information is exposed in configuration files.","`dirb` with a predefined wordlist of common default files (e.g., `common.txt` from SecLists).
+- Command: `dirb http://target/server/ /path/to/wordlist.txt`
+- Manually review the file system for any remaining sample applications, documentation, or test pages."
+mistralai/ministral-3-14b-reasoning,TC-CONF-02 - Review for Debugging Code and Extensions,WSTG-CONF-02,"Validate that no debugging code, extensions, or commented-out source code is left in the production environment.","- File System (server)
+- Web Studylist
+- Browser Client","1. Search for Debugging Code and Comments:
+- Use `grep` to search for common debugging patterns in HTML, JavaScript, or server-side code files.
+- Command: `grep -r --include=""*.html"" --include=""*.js"" ""console.log"" /path/to/webroot/`
+- Search for commented-out source code (e.g., `<!-- Old code: ... -->`).
+- Command: `grep -r --include=""*.html"" ""//.*Old.*code"" /path/to/webroot/`","- Pass: No debugging code, extensions, or commented-out source code is found in the production environment.
+- Fail: Debugging code, extensions, or commented-out source code is present and may leak sensitive information.",
+mistralai/ministral-3-14b-reasoning,TC-CONF-03 - Validate Logging Mechanisms,WSTG-CONF-02,Review the logging mechanisms set in place for the application to ensure they are secure and effective.,"- File System (server)
+- Shared Archive service
+- Casa Qardia",,,
+deephat-v1-7b,"TC-CONF-01
+Title: Remove Default Sample Applications and Files",N/A,"Ensure default sample applications, documentation, or test pages are removed.","Web server directories (e.g., /examples/, /test/)","1. Navigate to each web application directory using a browser
+2. Check for presence of known vulnerable samples from the data flow analysis
+3. Verify removal of any unnecessary files that could be exploited",No default applications or documentation should exist in production.,
+deephat-v1-7b,"TC-CONF-02
+Title: Comment Review and Analysis",N/A,Identify leaked information through HTML comments.,All web application pages,"1. Browse the entire site using automated tools that retrieve all content
+2. Search for HTML comments in retrieved content
+3. Analyze comments for internal architecture, technology stack or vulnerabilities",No sensitive information should be exposed via comments.,
+deephat-v1-7b,"TC-CONF-03
+Title: Configuration Review Against Benchmarks",N/A,Validate configuration against security baselines.,Web server and application server configurations,"1. Apply CIS-CAT Lite or similar tools to scan configurations
+2. Compare findings against known vulnerable configurations from data flow analysis",Configurations should match recommended benchmarks.,
+deephat-v1-7b,"TC-CONF-04
+Title: Logging Mechanisms Review",N/A,Assess logging mechanisms for sensitive information leakage.,All log files and directories,"1. Examine logs for presence of PII, credentials or internal IP addresses
+2. Check if logs are stored in separate partition from OS/application
+3. Verify proper rotation mechanism is implemented",Logs should contain only necessary operational data without sensitive information.,
+deephat-v1-7b,"TC-CONF-05
+Title: Log Rotation Testing",N/A,Confirm log rotation mechanisms work properly.,All log files and directories,"1. Generate test traffic to trigger normal log growth
+2. Monitor disk usage during generation period
+3. Verify logs are rotated when expected",Logs should rotate according to policy without filling disk.,
+deephat-v1-7b,"TC-CONF-06
+Title: Log Access Control Verification",N/A,Confirm proper access controls for log files.,All log directories and files,"1. Check permissions on all log directories
+2. Verify web server process has only necessary write access",Properly configured permission model should prevent unauthorized modifications.,Recommendations

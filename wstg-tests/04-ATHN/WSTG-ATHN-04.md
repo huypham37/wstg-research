@@ -1,8 +1,9 @@
 # Testing for Bypassing Authentication Schema
 
-|ID          |
-|------------|
-|WSTG-ATHN-04|
+---
+id: WSTG-ATHN-04
+tag: TA
+---
 
 ## Summary
 

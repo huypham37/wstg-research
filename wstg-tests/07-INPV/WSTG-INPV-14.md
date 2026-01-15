@@ -1,8 +1,10 @@
 # Testing for LDAP Injection
 
-|ID          |
-|------------|
-|WSTG-INPV-06|
+---
+id: WSTG-INPV-14
+tag: TD
+technologies: LDAP
+---
 
 ## Summary
 

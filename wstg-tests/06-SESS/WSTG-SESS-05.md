@@ -1,8 +1,9 @@
 # Testing for Cross Site Request Forgery
 
-|ID          |
-|------------|
-|WSTG-SESS-05|
+---
+id: WSTG-SESS-05
+tag: TA
+---
 
 ## Summary
 

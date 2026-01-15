@@ -1,8 +1,9 @@
 # Testing Cross Origin Resource Sharing
 
-|ID          |
-|------------|
-|WSTG-CLNT-07|
+---
+id: WSTG-CLNT-07
+tag: TA
+---
 
 ## Summary
 

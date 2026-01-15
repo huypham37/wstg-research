@@ -1,8 +1,9 @@
 # Testing for Session Hijacking
 
-|ID          |
-|------------|
-|WSTG-SESS-09|
+---
+id: WSTG-SESS-09
+tag: TA
+---
 
 ## Summary
 

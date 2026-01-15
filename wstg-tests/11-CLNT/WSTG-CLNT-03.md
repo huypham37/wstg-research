@@ -1,8 +1,9 @@
 # Testing for HTML Injection
 
-|ID          |
-|------------|
-|WSTG-CLNT-03|
+---
+id: WSTG-CLNT-03
+tag: TA
+---
 
 ## Summary
 

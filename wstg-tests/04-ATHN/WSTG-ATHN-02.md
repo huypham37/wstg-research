@@ -1,8 +1,10 @@
 # Testing for Default Credentials
 
-|ID          |
-|------------|
-|WSTG-ATHN-02|
+---
+id: WSTG-ATHN-02
+tag: TA
+---
+Applicability: Local-Auth
 
 ## Summary
 

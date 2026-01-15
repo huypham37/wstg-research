@@ -1,8 +1,10 @@
 # Testing for Cross Site Flashing
 
-|ID          |
-|------------|
-|WSTG-CLNT-08|
+---
+id: WSTG-CLNT-08
+tag: TD
+technologies: Flash
+---
 
 ## Summary
 

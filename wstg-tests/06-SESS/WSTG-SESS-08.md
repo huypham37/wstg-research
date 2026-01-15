@@ -1,8 +1,9 @@
 # Testing for Session Puzzling
 
-|ID          |
-|------------|
-|WSTG-SESS-08|
+---
+id: WSTG-SESS-08
+tag: TA
+---
 
 ## Summary
 

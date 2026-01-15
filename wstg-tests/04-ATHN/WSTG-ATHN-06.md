@@ -1,8 +1,9 @@
 # Testing for Browser Cache Weaknesses
 
-|ID          |
-|------------|
-|WSTG-ATHN-06|
+---
+id: WSTG-ATHN-06
+tag: TA
+---
 
 ## Summary
 

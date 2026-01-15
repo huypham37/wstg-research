@@ -1,8 +1,9 @@
 # Testing for Exposed Session Variables
 
-|ID          |
-|------------|
-|WSTG-SESS-04|
+---
+id: WSTG-SESS-04
+tag: TA
+---
 
 ## Summary
 

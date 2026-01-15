@@ -1,8 +1,9 @@
 # Fingerprint Web Server
 
-|ID          |
-|------------|
-|WSTG-INFO-02|
+---
+id: WSTG-INFO-02
+tag: TA
+---
 
 ## Summary
 

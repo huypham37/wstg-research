@@ -1,8 +1,11 @@
 # Testing for IMAP SMTP Injection
 
-|ID          |
-|------------|
-|WSTG-INPV-10|
+---
+id: WSTG-INPV-18
+tag: TD
+technologies: IMAP, SMTP
+---
+
 
 ## Summary
 

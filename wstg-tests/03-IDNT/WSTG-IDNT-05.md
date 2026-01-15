@@ -1,8 +1,9 @@
 # Testing for Weak or Unenforced Username Policy
 
-|ID          |
-|------------|
-|WSTG-IDNT-05|
+---
+id: WSTG-IDNT-05
+tag: TA
+---
 
 ## Summary
 

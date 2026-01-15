@@ -1,5 +1,10 @@
 # Testing for Format String Injection
 
+---
+id: WSTG-INPV-23
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-INPV-13|

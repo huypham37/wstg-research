@@ -1,8 +1,11 @@
 # Testing for XML Injection
 
-|ID          |
-|------------|
-|WSTG-INPV-07|
+---
+id: WSTG-INPV-15
+tag: TA
+---
+
+Test type: Whitebox
 
 ## Summary
 

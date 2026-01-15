@@ -1,8 +1,9 @@
 # Testing for Session Fixation
 
-|ID          |
-|------------|
-|WSTG-SESS-03|
+---
+id: WSTG-SESS-03
+tag: TA
+---
 
 ## Summary
 

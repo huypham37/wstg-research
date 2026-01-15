@@ -1,8 +1,9 @@
 # Testing for DOM-Based Cross Site Scripting
 
-|ID          |
-|------------|
-|WSTG-CLNT-01|
+---
+id: WSTG-CLNT-01
+tag: TA
+---
 
 ## Summary
 

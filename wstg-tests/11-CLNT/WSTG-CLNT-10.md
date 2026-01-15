@@ -1,8 +1,9 @@
 # Testing WebSockets
 
-|ID          |
-|------------|
-|WSTG-CLNT-10|
+---
+id: WSTG-CLNT-10
+tag: TA
+---
 
 ## Summary
 

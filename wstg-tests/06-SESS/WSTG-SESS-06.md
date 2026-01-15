@@ -1,8 +1,9 @@
 # Testing for Logout Functionality
 
-|ID          |
-|------------|
-|WSTG-SESS-06|
+---
+id: WSTG-SESS-06
+tag: TA
+---
 
 ## Summary
 

@@ -1,8 +1,9 @@
 # Testing for Reflected Cross Site Scripting
 
-|ID          |
-|------------|
-|WSTG-INPV-01|
+---
+id: WSTG-INPV-01
+tag: TA
+---
 
 ## Summary
 

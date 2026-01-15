@@ -1,5 +1,10 @@
 # Testing for Host Header Injection
 
+---
+id: WSTG-INPV-27
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-INPV-17|

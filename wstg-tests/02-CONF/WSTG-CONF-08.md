@@ -1,8 +1,10 @@
 # Test RIA Cross Domain Policy
 
-|ID          |
-|------------|
-|WSTG-CONF-08|
+---
+id: WSTG-CONF-08
+tag: TD
+technologies: Adobe Flash, Silverlight, Java
+---
 
 ## Summary
 

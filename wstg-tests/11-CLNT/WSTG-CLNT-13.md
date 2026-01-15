@@ -1,8 +1,9 @@
 # Testing for Cross Site Script Inclusion
 
-|ID          |
-|------------|
-|WSTG-CLNT-13|
+---
+id: WSTG-CLNT-13
+tag: TA
+---
 
 ## Summary
 

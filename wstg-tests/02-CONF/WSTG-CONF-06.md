@@ -1,8 +1,9 @@
 # Test HTTP Methods
 
-|ID          |
-|------------|
-|WSTG-CONF-06|
+---
+id: WSTG-CONF-06
+tag: TA
+---
 
 ## Summary
 

@@ -1,8 +1,9 @@
 # Testing for Session Management Schema
 
-|ID          |
-|------------|
-|WSTG-SESS-01|
+---
+id: WSTG-SESS-01
+tag: TA
+---
 
 ## Summary
 

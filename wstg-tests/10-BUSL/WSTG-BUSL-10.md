@@ -1,5 +1,10 @@
 # Test Upload of Malicious Files
 
+---
+id: WSTG-BUSL-10
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-BUSL-09|

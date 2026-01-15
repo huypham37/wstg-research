@@ -1,8 +1,10 @@
 # Testing Web Messaging
 
-|ID          |
-|------------|
-|WSTG-CLNT-11|
+---
+id: WSTG-CLNT-11
+tag: TD
+technologies: HTML5 Web Messaging (postMessage API)
+---
 
 ## Summary
 

@@ -1,8 +1,10 @@
 # Testing for Server-side Template Injection
 
-|ID          |
-|------------|
-|WSTG-INPV-18|
+---
+id: WSTG-INPV-28
+tag: TD
+technologies: Template Engines (Jinja2, Twig, FreeMarker, Thymeleaf, etc.)
+---
 
 ## Summary
 

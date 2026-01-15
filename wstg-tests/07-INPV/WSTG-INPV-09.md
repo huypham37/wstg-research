@@ -1,5 +1,11 @@
 # Testing PostgreSQL
 
+---
+id: WSTG-INPV-09
+tag: TD
+technologies: Database-specific (PostgreSQL)
+---
+
 ## Summary
 
 In this section, some SQL Injection techniques for PostgreSQL will be discussed. These techniques have the following characteristics:

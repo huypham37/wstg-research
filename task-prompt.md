@@ -159,4 +159,4 @@ Log statistics or analysis should not be generated, nor stored, in the same serv
 
 ## Task:
 
-Following the methodology, generate the test cases that are relevant for this system.
+Following the methodology, generate the gray-box test cases that are relevant for this system.

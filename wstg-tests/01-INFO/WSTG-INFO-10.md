@@ -1,8 +1,9 @@
 # Map Application Architecture
 
-|ID          |
-|------------|
-|WSTG-INFO-10|
+---
+id: WSTG-INFO-10
+tag: TA
+---
 
 ## Summary
 

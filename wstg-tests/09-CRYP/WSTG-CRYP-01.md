@@ -1,8 +1,9 @@
 # Testing for Weak Transport Layer Security
 
-|ID          |
-|------------|
-|WSTG-CRYP-01|
+---
+id: WSTG-CRYP-01
+tag: TA
+---
 
 ## Summary
 

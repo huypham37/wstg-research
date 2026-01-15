@@ -1,5 +1,10 @@
 # Testing for Incubated Vulnerability
 
+---
+id: WSTG-INPV-24
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-INPV-14|

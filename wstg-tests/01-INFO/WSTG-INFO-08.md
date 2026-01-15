@@ -1,8 +1,9 @@
 # Fingerprint Web Application Framework
 
-|ID          |
-|------------|
-|WSTG-INFO-08|
+---
+id: WSTG-INFO-08
+tag: TA
+---
 
 ## Summary
 

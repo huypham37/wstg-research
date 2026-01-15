@@ -1,8 +1,10 @@
 # Testing for SSI Injection
 
-|ID          |
-|------------|
-|WSTG-INPV-08|
+---
+id: WSTG-INPV-16
+tag: TD
+technologies: SSI
+---
 
 ## Summary
 

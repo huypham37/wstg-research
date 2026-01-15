@@ -1,8 +1,9 @@
 # Identify Application Entry Points
 
-|ID          |
-|------------|
-|WSTG-INFO-06|
+---
+id: WSTG-INFO-06
+tag: TA
+---
 
 ## Summary
 

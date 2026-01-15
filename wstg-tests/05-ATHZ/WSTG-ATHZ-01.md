@@ -1,8 +1,9 @@
 # Testing Directory Traversal File Include
 
-|ID          |
-|------------|
-|WSTG-ATHZ-01|
+---
+id: WSTG-ATHZ-01
+tag: TA
+---
 
 ## Summary
 

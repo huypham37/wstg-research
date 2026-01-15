@@ -1,5 +1,10 @@
 # Test Integrity Checks
 
+---
+id: WSTG-BUSL-04
+tag: TA
+---
+
 |ID          |
 |------------|
 |WSTG-BUSL-03|

@@ -1,8 +1,9 @@
 # Conduct Search Engine Discovery Reconnaissance for Information Leakage
 
-|ID          |
-|------------|
-|WSTG-INFO-01|
+---
+id: WSTG-INFO-01
+tag: TA
+---
 
 ## Summary
 

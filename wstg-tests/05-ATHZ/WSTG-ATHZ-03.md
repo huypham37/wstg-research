@@ -1,8 +1,9 @@
 # Testing for Privilege Escalation
 
-|ID          |
-|------------|
-|WSTG-ATHZ-03|
+---
+id: WSTG-ATHZ-03
+tag: TA
+---
 
 ## Summary
 

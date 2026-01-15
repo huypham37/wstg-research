@@ -1,8 +1,9 @@
 # Testing for Weaker Authentication in Alternative Channel
 
-|ID          |
-|------------|
-|WSTG-ATHN-10|
+---
+id: WSTG-ATHN-10
+tag: TA
+---
 
 ## Summary
 

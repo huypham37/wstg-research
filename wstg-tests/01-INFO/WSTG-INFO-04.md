@@ -1,8 +1,9 @@
 # Enumerate Applications on Webserver
 
-|ID          |
-|------------|
-|WSTG-INFO-04|
+---
+id: WSTG-INFO-04
+tag: TA
+---
 
 ## Summary
 
