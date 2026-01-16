@@ -3,8 +3,8 @@
 ---
 id: WSTG-ATHN-03
 tag: TA
+applicability: local-auth
 ---
-Applicability: Local-Auth
 
 ## Summary
 

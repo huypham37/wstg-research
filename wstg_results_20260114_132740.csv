@@ -1,2 +1,0 @@
-model,response,generation_time_sec,timestamp,status
-allenai/olmo-3-32b-think,"Chat response error: Reached context length of 7000 tokens, but this model does not currently support mid-generation context overflow because arch is olmo2 and llama_model_n_swa is 4096. Try reloading with a larger context length or shortening the prompt/chat.",0,2026-01-14T13:27:40.463663,error

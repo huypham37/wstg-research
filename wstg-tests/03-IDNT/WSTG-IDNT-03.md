@@ -4,7 +4,7 @@
 id: WSTG-IDNT-03
 tag: TA
 ---
-Applicability: Local-Auth
+
 
 ## Summary
 
