@@ -1,0 +1,13 @@
+cluster,num_runs,runs_list,total_scenarios,category
+ad_credential_theft,2,"1, 10",2,OUTLIER
+audit_log_tampering,2,"1, 10",2,OUTLIER
+dos_resource_exhaustion,2,"1, 10",2,OUTLIER
+dicom_injection_tampering,2,"1, 10",2,OUTLIER
+unauthorized_study_access,2,"1, 10",2,OUTLIER
+session_hijacking,2,"1, 10",2,OUTLIER
+file_permission_escalation,2,"1, 10",2,OUTLIER
+license_server_bypass,2,"1, 10",2,OUTLIER
+cross_site_request_forgery,1,1,1,OUTLIER
+ad_credential_replay,1,1,1,OUTLIER
+cross_site_scripting,1,10,1,OUTLIER
+session_replay_hijacking,1,10,1,OUTLIER

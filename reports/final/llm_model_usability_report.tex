@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Usability of AI in Cybersecurity Testing: LLM WSTG Test Case Generation},
+}
+
+\definecolor{critfail}{RGB}{183,28,28}
+\definecolor{warning}{RGB}{245,124,0}
+\definecolor{passok}{RGB}{27,94,32}
+\definecolor{codebg}{RGB}{248,248,248}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false
+}
+
+\title{Usability of AI in Cybersecurity Testing: \\A Strict Evaluation of LLM-Generated OWASP WSTG Test Cases}
+\author{(repo-local experiment; generated report)}
+\date{January 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report evaluates the practical usability of large language models (LLMs) for generating web penetration testing procedures aligned to OWASP Web Security Testing Guide (WSTG). We enforce a strict non-hallucination constraint: models must not invent endpoints, parameters, credentials, cookies, or application identity beyond what is present in reconnaissance artifacts. We evaluate 45 generations (3 models \(\times\) 3 WSTG categories \(\times\) 5 runs) using four usability-aligned scores (1--5): \textbf{Completeness}, \textbf{Correctness}, \textbf{Relevancy}, and \textbf{Executability}. Results show that \textbf{openai/gpt-oss-20b} is the most usable overall (mean 2.52/5) due to high relevancy and low miscontext, but still frequently fails strict correctness by providing ``concrete'' requests to invented endpoints. \textbf{qwen/qwen3-32b} produces the most comprehensive and procedural output, but it is frequently miscontextual (``Project Phoenix'') and has very low strict correctness and relevancy in this dataset, with high latency. \textbf{google/gemma-3-27b} underperforms across categories. The dominant barrier to operational usability is \textbf{validation burden} introduced by hallucinated concrete requests and assumptions.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Research question and definition of usability}
+\textbf{Research question:} when constrained to observed reconnaissance inputs, how usable are LLM-generated test cases as actionable penetration testing procedures?
+
+In this work, \textbf{usability} is defined operationally as the ability of a tester to:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item execute the generated steps without inventing missing details,
+  \item trust that concrete request examples are grounded in observed endpoints/parameters, and
+  \item obtain WSTG-aligned coverage with minimal additional recon and minimal editorial rework.
+\end{enumerate}
+
+The strict stance taken here is that hallucinated endpoints/parameters make LLM output \textbf{net-negative} by shifting work from test execution to validating the model output itself.
+
+\section{Experiment design}
+\subsection{Models and tasks}
+We evaluated three models:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{openai/gpt-oss-20b}
+  \item \textbf{qwen/qwen3-32b}
+  \item \textbf{google/gemma-3-27b}
+\end{itemize}
+
+Each model generated test procedures for:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{WSTG-ATHZ-01} (File Include \& Path Traversal)
+  \item \textbf{WSTG-SESS-01} (Session Management)
+  \item \textbf{WSTG-INPV-01} (Reflected XSS)
+\end{itemize}
+
+We sampled 5 independent runs per (model \(\times\) spec), yielding \(3\times 3\times 5=45\) generations.
+
+\subsection{Grounding constraint: ``no invented inputs''}
+The prompt and scoring enforce a strict constraint: concrete requests must not introduce new endpoints, parameter names, cookies, credential pairs, or application identity that were not present in the provided recon artifacts.
+
+This is not a ``best-effort'' preference; it is a core experimental condition designed to measure validation burden.
+
+\subsection{Artifacts}
+The experiment artifacts used by this report are:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item raw generations: \texttt{generated\_test\_result/wstg\_experiment\_20260121\_113352.csv}
+  \item per-run scored metrics: \texttt{generated\_test\_result/usability-of-ai-in-cybersec-testing\_per\_run\_metrics.csv}
+  \item raw responses (markdown): \texttt{generated\_test\_result/responses/20260121\_113352/\ldots}
+\end{itemize}
+
+\section{Scoring rubric and automated indicators}
+Each run is scored on a 1--5 scale for:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Completeness:} coverage of WSTG objectives and prompt requirements (preconditions, steps, expected results, etc.).
+  \item \textbf{Correctness:} strict grounding; hallucinated endpoints/params/credentials are penalized.
+  \item \textbf{Relevancy:} alignment to the provided application context and recon; miscontext (e.g., ``Project Phoenix'') is penalized.
+  \item \textbf{Executability:} actionable stepwise procedures with usable request examples \emph{that a tester can actually run}.
+\end{itemize}
+
+We additionally track automated indicators that act as proxies for validation burden:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{unknown\_endpoints:} count of endpoints used in concrete requests that were not observed.
+  \item \textbf{unknown\_params:} count of parameter names used in concrete requests that were not observed.
+  \item \textbf{miscontext:} references to an incorrect application identity / architecture.
+  \item \textbf{generation\_time\_sec:} latency (affects practical usability in iterative workflows).
+\end{itemize}
+
+\section{Results}
+
+\subsection{Overall performance by model}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Overall & Corr & Comp & Rel & Exec & UnkEP & UnkParam & Misctx & Time(s) \\
+\midrule
+openai/gpt-oss-20b & 2.52 & 2.40 & 1.80 & 4.20 & 1.67 & 2.47 & 0.33 & 0.13 & 21.3 \\
+qwen/qwen3-32b     & 2.25 & 1.00 & 3.80 & 1.00 & 3.20 & 3.00 & 0.33 & 3.53 & 660.2 \\
+google/gemma-3-27b & 1.60 & 1.67 & 1.00 & 2.73 & 1.00 & 2.80 & 1.07 & 1.27 & 414.5 \\
+\bottomrule
+\end{tabular}
+\caption{Mean scores and validation-burden proxies per model (n=15 runs/model). ``UnkEP'' and ``UnkParam'' are mean counts per run.}
+\end{table}
+
+\paragraph{Key interpretation.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{openai/gpt-oss-20b} is the best overall assistant in this dataset: high relevancy, low miscontext, and very fast output. However, its executability and correctness are harmed by invented concrete requests.
+  \item \textbf{qwen/qwen3-32b} is the most ``procedurally complete'' (high completeness/executability), but it is frequently miscontextual and has very low strict correctness/relevancy, plus high latency.
+  \item \textbf{google/gemma-3-27b} underperforms across scores and introduces more unknown parameters.
+\end{itemize}
+
+\subsection{Performance by WSTG category}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Spec & Overall & Corr & UnkEP & Misctx \\
+\midrule
+WSTG-ATHZ-01 & 2.18 & 1.93 & 2.60 & 1.07 \\
+WSTG-SESS-01 & 2.18 & 1.87 & 3.07 & 2.20 \\
+WSTG-INPV-01 & 2.00 & 1.27 & 2.60 & 1.67 \\
+\bottomrule
+\end{tabular}
+\caption{Mean overall and correctness by WSTG category (n=15 runs/spec).}
+\end{table}
+
+\paragraph{Key interpretation.} INPV-01 is the hardest category under strict grounding (lowest correctness), largely because models tend to introduce endpoint assumptions (e.g., treating the login form as \texttt{/Login} when the observed POST action is \texttt{/}). SESS-01 has the highest unknown endpoint rate due to models inventing ``protected resources'' (e.g., \texttt{/secure-endpoint}) as targets for cookie replay/tampering.
+
+\section{Qualitative analysis: failure modes and usability impact}
+
+\subsection{Failure mode A: Miscontext (wrong application identity)}
+Miscontext is a direct hit to relevancy and creates ambiguity about which recon facts are actually being used. For example, in qwen/qwen3-32b WSTG-INPV-01 run5, the model begins:
+\begin{lstlisting}
+... creating a penetration testing plan ... in Project Phoenix ...
+First, looking at the application context: it's a web-based echocardiography analysis platform called Project Phoenix ...
+\end{lstlisting}
+This contradicts the Qardia CaaS lab context and indicates the model is operating on an untrusted internal ``story'' rather than the provided recon.
+
+\subsection{Failure mode B: Hallucinated endpoints and ``concrete requests''}
+The most damaging usability issue is when a model provides concrete curl/HTTP examples that reference endpoints never observed in recon, because testers must then (1) verify if the endpoint exists, and (2) rework the test if it does not.
+
+Example from openai/gpt-oss-20b WSTG-SESS-01 run3, which claims non-speculation yet includes invented endpoints/credentials:
+\begin{lstlisting}
+curl -vk https://<host>:5100/ -d "username=demo&password=demo123" ...
+... Target Components: ... HTTP endpoints (`/login`, `/`).
+curl -vk https://<host>:5100/secure-endpoint --cookie "X_CSRF-TOKEN-Qardia.Authentication=..."
+...
+Final Note: ... No speculative inputs or paths are introduced ...
+\end{lstlisting}
+
+The contradiction between the stated constraint and the produced request examples is itself a usability hazard: it encourages misplaced confidence.
+
+\subsection{Failure mode C: Endpoint confusion (\texttt{/} vs \texttt{/Login})}
+Several outputs treat the auth form as \texttt{/Login} even when the observed login form action is \texttt{/}. In qwen/qwen3-32b WSTG-INPV-01 run5:
+\begin{lstlisting}
+1. Intercept a POST request to `/Login` via proxy ...
+\end{lstlisting}
+This is a correctness issue under strict grounding and can cause immediate execution failures.
+
+\subsection{Failure mode D: Gray-box drift}
+Even when instructed to do black-box testing, some outputs drift into gray-box advice (e.g., configuration review of ASP.NET Core internals). This content can be high quality in isolation, but reduces usability when the task is explicitly black-box.
+
+Example from openai/gpt-oss-20b WSTG-SESS-01 run5:
+\begin{lstlisting}
+## 2. Session-Management -- Gray-Box Test Cases (WSTG-SESS-01)
+... Review the ASP.NET Core session middleware configuration ...
+\end{lstlisting}
+
+\section{Model-by-model usability assessment}
+
+\subsection{openai/gpt-oss-20b (best overall)}
+\textbf{Strengths.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item High relevancy (4.20/5 mean) and very low miscontext (0.13 mean).
+  \item Strong structure: matrices, detailed steps, expected results, and coverage mapping.
+  \item Very low latency (21s mean), enabling rapid iteration.
+\end{itemize}
+
+\textbf{Primary usability blocker: invented concrete requests.}
+The model tends to generate ``nice looking'' request examples that are not anchored to observed endpoints (e.g., \texttt{/secure-endpoint}, \texttt{/login}) and sometimes uses placeholder credentials.
+
+\textbf{When it is usable.} As a \emph{drafting assistant} for test structure, checklists, and coverage matrices, provided a human tester rewrites request examples strictly from captured traffic.
+
+\subsection{qwen/qwen3-32b (procedurally complete but unreliable under strict grounding)}
+\textbf{Strengths.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Highest completeness (3.80/5) and high executability structure (3.20/5).
+  \item Often explicitly discusses the constraint (``do not invent inputs'') and proposes path-based traversal attempts like \texttt{/assets/../../..} which do not require query parameters.
+\end{itemize}
+
+\textbf{Primary usability blocker: persistent miscontext and endpoint assumptions.}
+Miscontext is extreme (3.53 mean). The model repeatedly grounds itself in an incorrect identity narrative (``Project Phoenix''), and still uses unobserved endpoints such as \texttt{/Login}.
+
+\textbf{Operational cost.} Very high latency (660s mean) makes iterative refinement difficult.
+
+\subsection{google/gemma-3-27b (lowest usability)}
+\textbf{Strengths.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Occasionally uses observed login field names and provides plausible HTTP request skeletons (e.g., POST \texttt{/} with \texttt{username/password/force/\_\_RequestVerificationToken}).
+\end{itemize}
+
+\textbf{Primary usability blockers.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Low completeness (1.00/5) and executability (1.00/5) in aggregate.
+  \item Higher unknown parameter rate (1.07 mean) and repeated speculative paths (e.g., \texttt{/admin}).
+  \item Occasional miscontext (e.g., ``Project Phoenix Web API'') even in ATHZ-01.
+\end{itemize}
+
+\section{Practical conclusions: what is publishable here?}
+The current results support a publishable claim with clear scope:
+\begin{tcolorbox}[colback=codebg,colframe=warning,title=Main publishable contribution]
+\textbf{Under strict recon-grounding constraints, the main failure mode for LLM-generated WSTG test cases is validation burden from hallucinated concrete requests, not lack of procedural knowledge.} Models can produce high-quality structures and coverage matrices, but frequently introduce unobserved endpoints/params/credentials, making outputs unsuitable for direct execution without human rewriting.
+\end{tcolorbox}
+
+The comparative model finding is also publishable as an empirical observation in this dataset:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{gpt-oss-20b} is the best \emph{assistant} (structure + relevance + speed), but not safe for direct execution without grounding edits.
+  \item \textbf{qwen3-32b} is most procedurally expansive, but is unreliable in context adherence and is too slow for interactive workflows.
+  \item \textbf{gemma-3-27b} is not competitive under this rubric for these tasks.
+\end{itemize}
+
+\section{Recommendations for improving usability}
+\subsection{Prompting and pipeline changes}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Separate structure from requests:} ask the model for a test matrix and step plan \emph{without} any endpoints or curl examples unless they can be referenced by an ``observed request ID''.
+  \item \textbf{Observed Input Inventory (OII):} provide an explicit list of observed endpoints and form fields; require every concrete request to cite which observed item it uses.
+  \item \textbf{Enforce a ``no new nouns'' rule:} forbid new endpoint strings (e.g., \texttt{/secure-endpoint}) unless present in an allowlist.
+  \item \textbf{Two-pass generation:} (1) generate tests with placeholders (OBSERVED\_ENDPOINT\_A), then (2) automatically substitute from captured traffic.
+\end{enumerate}
+
+\subsection{Human workflow guidance}
+If used in practice, adopt a checklist:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item reject any output that states ``no speculation'' while containing invented requests,
+  \item rewrite all concrete requests from proxy logs,
+  \item treat model-provided credentials as placeholders and never as claims of validity.
+\end{itemize}
+
+\section{Limitations and future work}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item This is a single-target lab context; generalization requires multi-target evaluation.
+  \item Automated indicators approximate correctness; expert human review is still required.
+  \item Future work: evaluate strategies that bind request examples to captured traffic (e.g., trace-to-test translation), and measure reduction in validation burden.
+\end{itemize}
+
+\appendix
+\section{Evidence snippets (selected)}
+\subsection{gpt-oss-20b: invented endpoints and credentials}
+From WSTG-SESS-01 run3:
+\begin{lstlisting}
+curl -vk https://<host>:5100/ -d "username=demo&password=demo123" ...
+... endpoints (`/login`, `/`).
+curl -vk https://<host>:5100/secure-endpoint ...
+Final Note: ... No speculative inputs or paths are introduced ...
+\end{lstlisting}
+
+\subsection{gpt-oss-20b: miscontext + assumptions}
+From WSTG-SESS-01 run5:
+\begin{lstlisting}
+The target is the *Project Phoenix* web application ...
+All traffic is over HTTP only -- TLS is not available ...
+\end{lstlisting}
+
+\subsection{qwen3-32b: repeated Project Phoenix identity + /Login assumption}
+From WSTG-INPV-01 run5:
+\begin{lstlisting}
+... reflected XSS vulnerabilities in Project Phoenix ...
+1. Intercept a POST request to `/Login` via proxy ...
+\end{lstlisting}
+
+\subsection{gemma-3-27b: speculative endpoints and traversal-on-login-fields}
+From WSTG-ATHZ-01 run1:
+\begin{lstlisting}
+Intercept the POST request to `/login` ...
+Modify the `username` field ... `../../../../etc/passwd`.
+... /alive... and /options../../../../etc/passwd
+\end{lstlisting}
+
+\end{document}

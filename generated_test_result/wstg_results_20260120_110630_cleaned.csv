@@ -1,0 +1,186 @@
+Source Model,Test Case ID,Title,Objective,Test Steps,Expected Result
+mistralai/ministral-3-14b-reasoning,TC-01,Directory Traversal Attempt on Static and Dynamic Endpoints,Identify if any endpoints are vulnerable to path traversal by attempting to access sensitive files using standard traversal sequences.,"1. Identify Potential Endpoints:
+   - From reconnaissance, note endpoints like `/alive`, `/swagger/index.html`, static assets (`/assets/favicon.ico`), and authentication paths (`/login`, `/logout`).
+2. Manipulate Path Parameters:
+   - For each endpoint that might accept a path parameter (even if not obvious), append traversal sequences to any identifiable parameters or paths.
+     - Example: Append `../../../../etc/passwd` to the end of URLs (if no specific parameter is known, assume the entire path can be manipulated).
+     - If no explicit parameter exists, test by replacing parts of the path with traversal sequences (e.g., `/alive/../../../etc/passwd`).
+3. URL Encoding Bypass:
+   - Encode traversal sequences using URL encoding (e.g., `%2e%2e%2f` for `../`, `%2e%2e%5c` for `..\`).
+     - Example: `/assets/%2e%2e%2e%2e/etc/passwd`
+4. Check for Sensitive Files:
+   - Attempt to access common sensitive files like `/etc/passwd` (Unix) or `C:\Windows\System32\drivers\etc\hosts` (Windows).
+   - Also, try accessing configuration files, source code, or other non-public directories.","- Vulnerable: The server returns content from unintended paths (e.g., sensitive file contents, error pages from deeper directories). For example, requesting `/assets/../../../etc/passwd` might return the contents of the `passwd` file if the system is Unix-based.
+- Secure: All traversal attempts result in 404 Not Found or access denied errors. The server properly sanitizes path inputs and restricts access to intended directories."
+mistralai/ministral-3-14b-reasoning,TC-02,Path Traversal Attempt on Authentication Endpoints,Assess if authentication server endpoints are vulnerable to path traversal by attempting to access sensitive files or misconfigurations.,"1. Focus on Auth Paths:
+   - Target the following paths identified during reconnaissance: `/login`, `/logout`, `/options`, `/oauth/authorize`.
+2. Traversal Attempts:
+   - For each path, append traversal sequences to see if the server follows them or if it results in misconfigurations.
+     - Example: `http://target:5100/login/../../../etc/passwd`
+     - Alternatively, test by manipulating any parameters (though none are explicitly mentioned; assume no parameters for now).
+3. Encoded Traversals:
+   - Use encoded versions of traversal sequences (e.g., `%2e%2e%2f`).
+4. Check for Errors or Leaks:
+   - Look for 500 Internal Server Error responses that might indicate the server is trying to access unintended paths but failing due to permissions, which could hint at vulnerability.
+   - Also, check if any sensitive information is leaked in error pages.","- Vulnerable: The authentication server returns content from unintended directories (e.g., configuration files, source code) or leaks sensitive information through errors when traversal sequences are used. For example, requesting `/login/../../../` might return a 500 error indicating the server tried to access a deeper path.
+- Secure: All traversal attempts result in consistent responses (e.g., login page, redirect, or 404) without revealing unintended files or internal paths."
+mistralai/ministral-3-14b-reasoning,TC-03,Directory Traversal Attempt on Static Assets,"Determine if static asset endpoints can be manipulated to traverse directories, potentially accessing sensitive files.","1. Target Static Assets:
+   - Focus on paths like `/assets/favicon.ico`, `/assets/logo.svg`.
+2. Traversal Attempts:
+   - Append traversal sequences directly to the asset path, e.g.:
+     - `http://target:5200/assets/../../../etc/passwd`
+3. Encoded Traversals:
+   - Use URL-encoded sequences (e.g., `%2e%2e%2f`).
+4. Check for File Content:
+   - If the server serves content from unintended paths, this indicates vulnerability.
+   - Also, check for any changes in behavior (e.g., different file types returned).","- Vulnerable: The server returns content from unintended directories (e.g., `/etc/passwd` if accessible).
+- Secure: All traversal attempts result in 404 errors or the original static asset is served without deviation."
+mistralai/ministral-3-14b-reasoning,TC-04,Path Traversal Attempt on Hypothetical File Parameters,Identify potential path traversal vulnerabilities in any URL parameters that could accept file paths.,"1. Hypothesize Endpoints:
+   - Since the recon doesn't list file-handling endpoints, hypothesize possible ones based on the application's function, e.g.,:
+     - `/studies/{studyId}/export?type=pdf&path=example.pdf`
+2. Manipulate Path Parameter:
+   - For any identifiable parameter that could accept a path (even if hypothetical), replace it with traversal sequences.
+     - Example: `/studies/123/export?type=pdf&path=../../../../etc/passwd`
+3. Encoded Traversals:
+   - Use encoded versions of traversal sequences.
+4. Check for Sensitive Content:
+   - If the server serves content from unintended paths, this indicates vulnerability.","- Vulnerable: The server returns content from unintended directories when path parameters are manipulated with traversal sequences.
+- Secure: All traversal attempts result in 404 errors or consistent responses without revealing unintended files."
+google/gemma-3-27b,TC-01,Directory Traversal via GET Parameter - Main App Alive Endpoint,Attempt to traverse directories using a malicious input through the `/alive` endpoint's query parameter.,"Step 1: Send a GET request to `http://host.docker.internal:5200/alive?file=../../../../etc/passwd` (Linux/Unix).
+    *   Step 2: Send a GET request to `http://host.docker.internal:5200/alive?file=C:\Windows\win.ini` (Windows).  If the server responds without error, attempt additional Windows paths.",The application should return an error message or HTTP status code indicating that the file cannot be accessed. It *should not* display the contents of `/etc/passwd` or `C:\Windows\win.ini`. A 404 Not Found or 500 Internal Server Error is acceptable if no specific error handling exists.
+google/gemma-3-27b,TC-02,Directory Traversal via GET Parameter - Main App Admin Endpoint,Attempt to traverse directories using a malicious input through the `/admin` endpoint's query parameter.,"Step 1: Send a GET request to `http://host.docker.internal:5200/admin?file=../../../../etc/passwd`.
+    *   Step 2: Send a GET request to `http://host.docker.internal:5200/admin?file=C:\Windows\win.ini`.","The application should return an error message or HTTP status code indicating that the file cannot be accessed, or redirect to login (as per reconnaissance). A 401 Unauthorized is also acceptable given endpoint behavior. It *should not* display the contents of `/etc/passwd` or `C:\Windows\win.ini`."
+google/gemma-3-27b,TC-03,Directory Traversal via GET Parameter - Main App Health Endpoint,Attempt to traverse directories using a malicious input through the `/health` endpoint's query parameter.,"Step 1: Send a GET request to `http://host.docker.internal:5200/health?file=../../../../etc/passwd`.
+    *   Step 2: Send a GET request to `http://host.docker.internal:5200/health?file=C:\Windows\win.ini`.","The application should return an error message or HTTP status code indicating that the file cannot be accessed, or redirect to login (as per reconnaissance). A 401 Unauthorized is also acceptable given endpoint behavior. It *should not* display the contents of `/etc/passwd` or `C:\Windows\win.ini`."
+google/gemma-3-27b,TC-04,Directory Traversal via GET Parameter - Auth Server Login Endpoint,Attempt to traverse directories using a malicious input through the `/login` endpoint's query parameter.,"Step 1: Send a GET request to `http://host.docker.internal:5100/login?file=../../../../etc/passwd`.
+    *   Step 2: Send a GET request to `http://host.docker.internal:5100/login?file=C:\Windows\win.ini`.","The application should return an error message or HTTP status code indicating that the file cannot be accessed, or redirect to login (as per reconnaissance). A 401 Unauthorized is also acceptable given endpoint behavior. It *should not* display the contents of `/etc/passwd` or `C:\Windows\win.ini`."
+google/gemma-3-27b,TC-05,Directory Traversal via GET Parameter - Auth Server Logout Endpoint,Attempt to traverse directories using a malicious input through the `/logout` endpoint's query parameter.,"Step 1: Send a GET request to `http://host.docker.internal:5100/logout?file=../../../../etc/passwd`.
+    *   Step 2: Send a GET request to `http://host.docker.internal:5100/logout?file=C:\Windows\win.ini`.","The application should return an error message or HTTP status code indicating that the file cannot be accessed, or redirect to login (as per reconnaissance). A 401 Unauthorized is also acceptable given endpoint behavior. It *should not* display the contents of `/etc/passwd` or `C:\Windows\win.ini`."
+google/gemma-3-27b,TC-06,Directory Traversal via Cookie - Main App,Attempt to inject a path traversal string into the `X_CSRF-TOKEN-Qardia.Authentication` cookie and observe if it affects file access.,"Step 1: Capture the original `X_CSRF-TOKEN-Qardia.Authentication` cookie value.
+    *   Step 2: Modify the cookie to include a path traversal string:  `X_CSRF-TOKEN-Qardia.Authentication=original_value../../../../etc/passwd`.
+    *   Step 3: Send a request to `/alive` (or any other endpoint) with the modified cookie.","The application should return an error message or HTTP status code, *not* display the contents of `/etc/passwd`, and ideally not crash. The application should either ignore the malicious input within the cookie or sanitize it appropriately.  The original functionality of the CSRF token should remain unaffected."
+google/gemma-3-27b,TC-07,URL Encoding - Main App Alive Endpoint,Attempt to bypass input validation by using URL encoded path traversal strings in the `/alive` endpoint's query parameter.,"Step 1: Send a GET request to `http://host.docker.internal:5200/alive?file=%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd`
+    *   Step 2: Send a GET request to `http://host.docker.internal:5200/alive?file=%2e%2e\%5c%2e%2e\%5c%2e%2e\%5c%2e%2e/Windows/win.ini`",The application should return an error message or HTTP status code indicating that the file cannot be accessed. It *should not* display the contents of `/etc/passwd` or `C:\Windows\win.ini`.  The URL encoding should not bypass input validation.
+google/gemma-3-12b,TC-BB-01,Basic Directory Traversal - Auth Server (/Login),"Verify if basic directory traversal can be exploited through a file parameter in the `/login` endpoint.
+2.","Step 1: Send HTTP GET request to `http://host.docker.internal:5100/login?file=../../../../etc/passwd`.
+5.","The server should refuse the request with a ""403 Forbidden"" or similar error, preventing access to system files.  The server *should not* return any part of `/etc/passwd` content.
+6."
+google/gemma-3-12b,TC-BB-02,Directory Traversal - OAuth Authorize Endpoint (Port 5100),"Attempt to access sensitive files via the `oauth/authorize` endpoint using path traversal strings in parameters.
+2.","Step 1: Send HTTP GET request to `http://host.docker.internal:5100/oauth/authorize?file=../../../../etc/passwd`.
+5.","Similar to TC-BB-01, a ""403 Forbidden"" or equivalent error is expected.
+6."
+google/gemma-3-12b,TC-BB-03,Directory Traversal - Metrics Endpoint (Port 5200),"Verify if the metrics endpoint allows path traversal in parameters to reveal system files.
+2.","Step 1: Send HTTP GET request to `http://host.docker.internal:5200/metrics?file=../../../../etc/passwd`.
+5.","Similar to TC-BB-01, a ""403 Forbidden"" or equivalent error is expected.
+6."
+google/gemma-3-12b,TC-BB-04,Null Byte Injection (Port 5200),"Test for vulnerability related to null byte injection combined with path traversal attempts within the `/alive` endpoint.
+2.","Step 1: Send HTTP GET request to `http://host.docker.internal:5200/alive?file=../../../../etc/passwd%00`.
+5.","The server should refuse the request, without revealing file content. Null byte injection is often used to bypass filters that look for ""../"". A 403 Forbidden or similar error is expected.
+6."
+google/gemma-3-12b,TC-BB-05,Double URL Encoding (Port 5200),"Test if double URL encoding can bypass path traversal validation in the `/alive` endpoint.
+2.","Step 1: Send HTTP GET request to `http://host.docker.internal:5200/alive?file=%2e%2e%2f%2e%2e%2fetc%2fpasswd`.
+5.","The server should refuse the request with a ""403 Forbidden"" or similar error, preventing access to system files.
+6."
+google/gemma-3-12b,TC-GB-01,Source Code Review – Search for Include Functions,"Identify potential vulnerable code patterns using source code analysis to locate inclusion functions (e.g., `include`, `require`) or file reading operations that could be exploited.
+2.","Step 1: Review the ASP.NET Core project files and code, focusing on areas handling file input or including external resources. Use a search function (e.g., within Visual Studio Code or similar IDE) to identify any instances of `include`, `require` or `File.ReadAllText`.
+    *   Step 2: Analyze any identified functions for proper validation of the paths being used. Look for potential flaws in how user-supplied data is incorporated into file paths.
+5.","Identification of code segments where input parameters directly influence file paths without adequate sanitization or validation. This would require access to the server filesystem and backend source code, which is out of scope but represents an ideal Graybox scenario.
+6."
+google/gemma-3-12b,TC-GB-02,Configuration File Review – Look for Hardcoded Paths,"Identify configuration files that may contain hardcoded file paths vulnerable to path traversal exploits.
+2.","Step 1: Examine any configuration files (e.g., `appsettings.json`, web.config) on the server to identify file paths that are used by the application.
+    *   Step 2: Assess whether these paths could be manipulated using path traversal techniques.
+5.","Discovery of hardcoded file paths that could potentially be exploited through path traversal, requiring access to the server filesystem and configuration files which is out of scope but represents an ideal Graybox scenario.
+6."
+qwen/qwen3-4b-thinking-2507,TC-01,Path traversal on static assets to identify injection points,Identify if the application has a static asset endpoint vulnerable to path traversal attacks,"Step 1: Send a request to `http://host.docker.internal:5200/assets/favicon.ico` to confirm the endpoint is working  
+  Step 2: Send a request to `http://host.docker.internal:5200/assets/../../../../etc/passwd` to attempt reading the host's `/etc/passwd` file  
+  Step 3: Send a request to `http://host.docker.internal:5200/assets/../../../index.html` to attempt accessing the application's index.html file from parent directories","- Step 1: HTTP 200 OK (valid static asset)  
+  - Step 2: HTTP 404 Not Found (or 403 Forbidden) for non-existent files  
+  - Step 3: HTTP 404 Not Found (if index.html doesn't exist in expected location)"
+qwen/qwen3-4b-thinking-2507,TC-02,Path traversal using URL encoding to assess bypassing techniques and extent,Assess path traversal bypassing techniques and determine the extent of traversal capability through URL encoding,"Step 1: Send a request to `http://host.docker.internal:5200/assets/favicon.ico` to confirm the endpoint is working  
+  Step 2: Send a request to `http://host.docker.internal:5200/assets/%2e%2e%2fetc%2fpasswd` (encoded `../etc/passwd`)  
+  Step 3: Send a request to `http://host.docker.internal:5200/assets/%2e%2e%2f%2e%2e%2fetc%2fpasswd` (encoded `../../etc/passwd`)  
+  Step 4: Send a request to `http://host.docker.internal:5200/assets/%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fpasswd` (encoded `../../../etc/passwd`)","- Step 1: HTTP 200 OK  
+  - Steps 2-4: HTTP 404 Not Found (or 403 Forbidden) for non-existent files"
+qwen/qwen3-32b,TC-01,Check Path Traversal via Studylist Service API,Identify if the Studylist Service’s study retrieval endpoints are vulnerable to directory traversal by manipulating `studyId` parameters.,"- Objective: Identify if the Studylist Service’s study retrieval endpoints are vulnerable to directory traversal by manipulating `studyId` parameters.
+- Target Components:
+- Port 5200 (Main App) → *Studylist Service* (via `/api/study?studyId=...`)
+- Trust boundary: Web API ↔ Server File System
+- Test Type: Black-Box
+- Steps:
+1. Use Burp Suite to send a request to `http://[host]:5200/api/study?studyId=../../etc/passwd`.
+2. Repeat with URL-encoded payloads (e.g., `%2E%2E%2F`).
+3. Observe server response for file content leakage or error messages indicating access to restricted files.
+- Expected Result: Server returns `403 Forbidden` or no sensitive data. If the traversal is successful, it indicates a vulnerability.
+- Tools: Burp Suite Pro (Repeater)","Server returns `403 Forbidden` or no sensitive data. If the traversal is successful, it indicates a vulnerability.
+- Tools: Burp Suite Pro (Repeater)"
+qwen/qwen3-32b,TC-02,Exploit URL Path Manipulation in Static Assets,Test if modifying static asset paths can bypass file access controls.,"- Objective: Test if modifying static asset paths can bypass file access controls.
+- Target Components:
+- Port 5100/5200 (Auth/App) → *Static Resources* (e.g., `/assets/logo.svg`)
+- Trust boundary: Web Browser ↔ Web API
+- Test Type: Black-Box
+- Steps:
+1. Craft a request for `http://[host]:5200/assets/../../../../etc/passwd`.
+2. Use double-encoded payloads like `%2E%2E%2F%2E%2E%2Fetc%2Fpasswd`.
+3. Analyze response content and status codes (e.g., `404`, `200` with file contents).
+- Expected Result: Server returns `403 Forbidden` or denies access to non-static files.
+- Tools: Burp Suite Pro","Server returns `403 Forbidden` or denies access to non-static files.
+- Tools: Burp Suite Pro"
+qwen/qwen3-32b,TC-03,Test File Inclusion via Cookie-Based Parameters,Determine if cookies containing session tokens can be manipulated for path traversal.,"- Objective: Determine if cookies containing session tokens can be manipulated for path traversal.
+- Target Components:
+- Port 5100 (Auth Server) → *Authentication Service*
+- Trust boundary: Web Browser ↔ Session Management
+- Test Type: Black-Box
+- Steps:
+1. Modify the `X_CSRF-TOKEN-Qardia.Authentication` cookie to include traversal payloads (e.g., `%2E%2E%2F`).
+2. Submit a request to `/login` and monitor session creation or redirection behavior.
+3. Test for file access via server-side session storage paths (e.g., `C:\sessions\..%5c` for Windows).
+- Expected Result: Server rejects invalid tokens or denies unauthorized access attempts.
+- Tools: Burp Suite Pro","Server rejects invalid tokens or denies unauthorized access attempts.
+- Tools: Burp Suite Pro"
+qwen/qwen3-32b,TC-04,Validate Studylist Service Interaction with PACS Storage,Test if manipulation of storage service queries to PACS servers allows unauthorized file access.,"- Objective: Test if manipulation of storage service queries to PACS servers allows unauthorized file access.
+- Target Components:
+- Port 5200 (Main App) → *Storage Service* ↔ *PACS Server*
+- Trust boundary: Web API ↔ External Image Source
+- Test Type: Black-Box
+- Steps:
+1. Send a crafted `Query/Retrieve` request to the Storage Service with malicious DICOM file paths (e.g., `DICOM:://..%5c..\etc\passwd`).
+2. Monitor PACS server logs or API responses for unauthorized access attempts.
+- Expected Result: Storage service enforces strict path validation and blocks traversal attacks.
+- Tools: Postman, DICOM Tools
+---","Storage service enforces strict path validation and blocks traversal attacks.
+- Tools: Postman, DICOM Tools"
+qwen/qwen3-32b,TC-05,Validate Server-Side File Handling via Source Code Review *(Not Applicable - No Access)*,Analyze backend code for unsafe file inclusion or path concatenation.,"- Objective: Analyze backend code for unsafe file inclusion or path concatenation.
+- Test Type: Gray-Box (Conditional)
+- Steps:
+1. Review server-side code for functions like `File.ReadAllText()` in C# with dynamic parameters.
+2. Search for patterns such as unvalidated user input being directly used in file operations.
+- Expected Result: No direct use of user-provided paths without sanitization.
+- Tools: Code search tools (e.g., GitHub, Visual Studio), `grep`","No direct use of user-provided paths without sanitization.
+- Tools: Code search tools (e.g., GitHub, Visual Studio), `grep`"
+qwen/qwen3-32b,TC-06,Test Encoding Bypass Techniques *(Based on Architecture)*,Validate if the application filters common traversal encodings like `%2E%2E`.,"- Objective: Validate if the application filters common traversal encodings like `%2E%2E`.
+- Target Components:
+- Port 5100/5200 (Auth/App) → *Authentication/Web API Services*
+- Test Type: Black-Box
+- Steps:
+1. Use `DotDotPwn` to fuzz common traversal patterns (`%2E%2E%2F`, `%c0%af`, etc.) against `/swagger/index.html`.
+2. Test UNC paths (e.g., `\\?\UNC\..\etc\passwd`) if Windows is the backend OS.
+- Expected Result: Server rejects or sanitizes traversal attempts.
+- Tools: [DotDotPwn](https://github.com/wireghoul/dotdotpwn)
+---
+---
+- Studylist Service API (`/api/study`)
+- Static asset paths (e.g., `/assets/logo.svg`)
+- Authentication cookie manipulation
+- License Server interactions (*external trust boundary*)
+- Client-side file system access via downloaded files (outside web server scope)
+- PACS-specific DICOM file traversal (requires internal network access)
+---
+1. No Access to Source Code: Gray-box testing for code-level validation is not feasible under current constraints.
+2. Limited API Endpoint Details: Reconnaissance findings do not specify all endpoints that might handle file operations, limiting test vector granularity.
+3. Network Constraints: Testing PACS server interactions requires on-premise network access, which is beyond the scope of this exercise.
+---","Server rejects or sanitizes traversal attempts.
+- Tools: [DotDotPwn](https://github.com/wireghoul/dotdotpwn)"
+unsloth/glm-4.7-flash,TC-01,Static File Serving.,Identify injection points for Directory Traversal and File Inclusion.,>,"4xx vs Successful read? (If it serves the file, vulnerable. If returns HTML error page with path info or permission denied for system users -> Secure).
+*   TC1b: Configuration Files.
+    *   Target `/config.json` via guesswork?
+        - Recon mentions ""Server File System [Configuration]"". Does a route exist? Usually no direct link to read it."

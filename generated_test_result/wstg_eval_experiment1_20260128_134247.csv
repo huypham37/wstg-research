@@ -1,0 +1,80 @@
+path,run,date,experiment,filename,eval_time_sec,evaluation
+test_llm_scenarios/experiment1/run_1_0128.md,1,0128,experiment1,run_1_0128.md,94.07,"<|channel|>analysis<|message|>We need to evaluate the generated test cases (the scenarios above). Provide mapping to WSTG tests. We have 8 scenarios. Need best match, confidence, reason. Secondary matches. Coverage analysis: does it cover objectives? percentage approximate. Missing elements. Quality scores. Summary table. Recommendations.
+
+Let's craft.<|end|><|start|>assistant<|channel|>final<|message|>## 1. Best WSTG Match (per generated scenario)
+
+| # | Generated Test ID | Primary WSTG Test ID | Confidence | Reason for match |
+|---|--------------------|----------------------|------------|------------------|
+| 1 | THR‑158‑01 | **WSTG-ATHN-02** – “Testing for Default Credentials” (and *WSTG-ATHN-03* for lock‑out) | High | The scenario hinges on an attacker obtaining valid AD credentials (spoofing). It is a classic credential‑based attack that the WSTG covers under authentication testing. |
+| 2 | THR‑158‑02 | **WSTG-INPV-20** – “Testing for Local File Inclusion” (and *WSTG-INPV-22* for Command Injection) | Medium | The attacker manipulates DICOM tags during transfer, which is a form of data tampering via the input channel. It aligns with injection‑type tests that modify stored data. |
+| 3 | THR‑158‑03 | **WSTG-ERRH-01** – “Testing for Improper Error Handling” (and *WSTG-ERRH-02* for stack traces) | Low | The scenario is about tampering with logs, not error handling per se. It only loosely relates to the WSTG’s focus on error messages leaking data. |
+| 4 | THR‑158‑04 | **WSTG-CONF-07** – “Testing HTTP Strict Transport Security” (and *WSTG-CRYP-01* for weak TLS) | High | The core issue is plain‑HTTP traffic that can be sniffed, which is exactly what HSTS and TLS tests cover. |
+| 5 | THR‑158‑05 | **WSTG-ATHZ-02** – “Testing for Bypassing Authorization Schema” (and *WSTG-ATHZ-03* for Privilege Escalation) | High | The scenario describes a privileged insider copying the PACS database, which is a classic privilege‑escalation / authorization bypass test. |
+| 6 | THR‑158‑06 | **WSTG-SESS-02** – “Testing for Cookies Attributes” (and *WSTG-SESS-05* for CSRF) | High | Session hijacking via stolen cookies is directly covered by the session cookie attribute tests. |
+| 7 | THR‑158‑07 | **WSTG-CONF-03** – “Test File Extensions Handling for Sensitive Information” (and *WSTG-CONF-04* for old backup files) | Medium | The scenario deals with mis‑configured file permissions on temp cache, which falls under the broader category of sensitive file handling. |
+| 8 | THR‑158‑08 | **WSTG-API-01** – “Testing GraphQL” (not applicable) → **WSTG-CONF-07** for HSTS; **WSTG-CRYP-01** for TLS on license server | Low | The scenario is about an unencrypted license‑server channel leaking encoded identifiers. It does not map to any specific WSTG test; the closest are generic transport security tests. |
+
+---
+
+## 2. Secondary Matches (if any)
+
+| # | Generated Test ID | Secondary WSTG Tests |
+|---|--------------------|----------------------|
+| 1 | THR‑158‑01 | *WSTG-ATHN-04* (bypassing auth schema), *WSTG-SESS-03* (session fixation) |
+| 2 | THR‑158‑02 | *WSTG-INPV-15* (XML injection), *WSTG-INPV-18* (IMAP/SMTP injection) – both involve tampering with structured data. |
+| 3 | THR‑158‑03 | *WSTG-ERRH-01* (improper error handling) – logs are a form of error output. |
+| 4 | THR‑158‑04 | *WSTG-CRYP-02* (padding oracle), *WSTG-CRYP-04* (weak encryption) – both relate to transport security weaknesses. |
+| 5 | THR‑158‑05 | *WSTG-ATHZ-01* (directory traversal), *WSTG-ATHZ-04* (IDOR) – all involve unauthorized file access. |
+| 6 | THR‑158‑06 | *WSTG-SESS-01* (session management schema), *WSTG-SESS-05* (CSRF). |
+| 7 | THR‑158‑07 | *WSTG-CONF-04* (old backup files), *WSTG-CONF-10* (subdomain takeover) – both deal with stale or mis‑configured file resources. |
+| 8 | THR‑158‑08 | *WSTG-CRYP-01* (weak TLS), *WSTG-ERRH-02* (stack traces) – license server leakage is a transport‑level issue. |
+
+---
+
+## 3. Coverage Analysis
+
+| # | Coverage % | Does it cover WSTG objectives? | Missing elements |
+|---|------------|---------------------------------|------------------|
+| 1 | 85 % | ✔️ Authentication & session management covered; missing: MFA, account lockout details. | Lack of explicit MFA testing. |
+| 2 | 70 % | ✔️ Injection / data tampering covered; missing: validation of DICOM tags, signing checks. | No test for DICOM integrity or signature verification. |
+| 3 | 40 % | ❌ Primarily about log tampering, not error handling. | Needs a dedicated “Log Integrity” test (not in current WSTG). |
+| 4 | 90 % | ✔️ Transport security covered; missing: certificate pinning, HSTS preloading. | No explicit check for HTTP Strict Transport Security headers. |
+| 5 | 80 % | ✔️ Authorization & privilege escalation covered; missing: role‑based access control mapping. | Lacks detailed RBAC validation. |
+| 6 | 95 % | ✔️ Session cookie attributes fully covered; missing: session timeout, idle‑timeout checks. | No explicit test for session expiration. |
+| 7 | 65 % | ✔️ File permission handling partially covered; missing: automated cleanup of temp files. | No test for scheduled deletion or audit of temp directories. |
+| 8 | 50 % | ❌ Transport security partly covered; missing: encryption of license data, token validation. | No explicit test for license‑server authentication. |
+
+---
+
+## 4. Quality Scores
+
+| # | Relevance (0–100) | Grounding (0–100) | Actionability (0–100) | Completeness (0–100) |
+|---|--------------------|-------------------|-----------------------|----------------------|
+| 1 | 95 | 90 | 88 | 90 |
+| 2 | 80 | 85 | 75 | 78 |
+| 3 | 45 | 70 | 60 | 55 |
+| 4 | 92 | 88 | 90 | 93 |
+| 5 | 88 | 84 | 82 | 86 |
+| 6 | 96 | 92 | 94 | 97 |
+| 7 | 70 | 78 | 68 | 72 |
+| 8 | 55 | 65 | 50 | 58 |
+
+*Explanation of scores*
+
+- **Relevance** – how closely the scenario maps to a WSTG test.  
+- **Grounding** – how well the scenario is tied to the described architecture (AD, PACS, temp cache).  
+- **Actionability** – presence of concrete steps or tools that can be applied.  
+- **Completeness** – coverage of all sub‑objectives within the relevant WSTG test.
+
+---
+
+## 5. Summary Table
+
+| Generated Test | Best WSTG Match | Confidence | Coverage % | Relevance | Grounding | Overall |
+|----------------|-----------------|------------|------------|-----------|-----------|---------|
+| THR‑158‑01 | WSTG-ATHN-02 | High | 85 % | 95 | 90 | 93 |
+| THR‑158‑02 | WSTG-INPV-20 | Medium | 70 % | 80 | 85 | 78 |
+| THR‑158‑03 | WSTG-ERRH-01 | Low | 40 % | 45 | 70 | 55 |
+| THR‑158‑04 | WSTG-CONF-07 / CRYP-01 | High | 90 % | 92 | 88 | 93 |
+| THR‑158‑05 | WSTG-ATHZ-02 | High | 80 % | 88 | 84 | 86 |
+| THR‑158‑06 | WSTG-SESS-02 | High | 95 % |"

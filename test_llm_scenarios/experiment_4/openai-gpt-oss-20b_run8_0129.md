@@ -1,0 +1,40 @@
+# Security Scenario Generation Output
+
+- experiment: 4
+- model: openai/gpt-oss-20b
+- run: 8
+- date: 0129
+- status: success
+- started_at: 2026-01-29T10:32:50.459412
+- generation_time_sec: 65.84
+- temperature: 0.95
+
+---
+
+<|channel|>analysis<|message|>Need 10+ scenarios. Provide details. Let's craft.<|end|><|start|>assistant<|channel|>final<|message|>Below are ten (plus two “bonus” edge‑case) penetration‑testing scenarios that map directly onto the Project Phoenix DFD, trust boundaries, and identified threat THR‑158.  
+Each scenario follows the requested format and is ranked by potential impact on HIPAA‑protected data, system availability, or integrity.
+
+| # | Scenario ID | Name | Threat Category | Interface | Data Flow(s) Involved | Attack Vector (step‑by‑step) |
+|---|-------------|------|-----------------|-----------|-----------------------|--------------------------------|
+| 1 | **S01** | **Unauthorized Access to Study List via API** | Spoofing / Information Disclosure | Project Phoenix Web API | `Web Browser → Project Phoenix Web API` (auth request), <br>`Project Phoenix Web API → Studylist Service` (study list) | 1. Use a compromised workstation to open the browser and navigate to `/api/studylist`. <br>2. Intercept traffic with Burp Suite and replace the `Authorization` header with a forged Active Directory token obtained from an internal AD compromise or via pass‑the‑hash.<br>3. The API, trusting the header, returns full study list for that user’s AD account (or if the forged token is accepted as a different user, the attacker sees that user’s studies). |
+| 2 | **S02** | **Tampering with DICOM Cache on Server File System** | Tampering / Information Disclosure | Storage Service (Server File System) | `Storage service → Server File System` (Temporary DICOM cache) | 1. Gain privileged access to the application server via a known SMB vulnerability or phishing an admin account.<br>2. Navigate to the temporary DICOM cache directory (`/var/phoenix/dicom_cache`). <br>3. Replace a legitimate study file with a malicious DICOM containing altered pixel data (e.g., fabricated myocardial strain values).<br>4. The next time a clinician opens that study, they see forged measurements. |
+| 3 | **S03** | **Replay of Authentication Token to Elevate Privilege** | Spoofing / Elevation of Privilege | Authentication Service | `Web Browser → Authentication Service` (login) | 1. Capture the NTLM or Kerberos ticket during a legitimate login using a network tap.<br>2. Replay the captured ticket in a subsequent request from an attacker’s machine.<br>3. The authentication service validates the ticket and grants the session to the attacker, giving them full access as the logged‑in user. |
+| 4 | **S04** | **Denial of Service via PACS Flooding** | Denial of Service | Storage Service ↔ PACS | `Storage Service ↔ PACS` (Query/Retrieve/Store) | 1. From a compromised workstation, send repeated, malformed DICOM queries to the PACS server (e.g., using an open‑source DICOM toolkit). <br>2. The PACS receives many concurrent requests, exhausting its query buffer and causing it to crash or become unresponsive.<br>3. Clinicians can no longer retrieve studies from that PACS node. |
+| 5 | **S05** | **Man‑in‑the‑Middle between Client Browser and Web API** | Spoofing / Information Disclosure | Web Browser → Project Phoenix Web API | `Web Browser ↔ Project Phoenix Web API` (study list GUI, redirects) | 1. Place a rogue Wi‑Fi access point in the hospital lab area.<br>2. The client device automatically connects to it (no SSL/TLS or HTTP only). <br>3. Intercept and log all JSON responses containing patient identifiers and study metadata. |
+| 6 | **S06** | **Injection of Malicious XML/CSV via Export Function** | Tampering / Information Disclosure | Project Phoenix Web API → Client File System | `Project Phoenix Web API → Client File System` (downloaded CSV/XML) | 1. Submit a request to the export endpoint (`/api/export?format=csv`). <br>2. The API is vulnerable to path traversal; attacker supplies `../../../../../etc/passwd`. <br>3. The server returns a file that contains system credentials or patient data, which the client downloads and opens. |
+| 7 | **S07** | **Privilege Escalation through Mis‑configured License Server** | Elevation of Privilege / Spoofing | License Server ↔ Project Phoenix Web API | `Project Phoenix Web API <-> License server` (license request) | 1. Discover that the license server uses a shared secret key hardcoded in the client DLL.<br>2. Reverse‑engineer the key and craft a forged license response that grants “admin” rights.<br>3. The web API accepts the response, enabling the attacker to access admin‑only endpoints (e.g., user management). |
+| 8 | **S08** | **Exfiltration of Temporary DICOM Cache via Client Download** | Information Disclosure | Storage Service → Web Browser → Client File System | `Storage service → Server File System` (Temporary DICOM cache), <br>`Project Phoenix Web API → Web Browser` (studylist GUI) | 1. Attacker logs into the application with a user account that has read access to all studies.<br>2. Use the “download study” feature; the browser saves a copy of the temporary DICOM file to local disk.<br>3. The attacker forwards the saved files over an outbound channel (e.g., FTP, cloud storage) to exfiltrate patient images. |
+| 9 | **S09** | **Session Hijacking via Stolen Browser Cookies** | Spoofing / Repudiation | Web Browser → Project Phoenix Web API | `Web Browser ↔ Project Phoenix Web API` (session cookies) | 1. Capture network traffic on the hospital LAN using Wireshark.<br>2. Extract session cookie (`PHOENIXSESSIONID`). <br>3. Replay the cookie in a new browser tab; the API accepts it and grants access to the original user’s data, allowing the attacker to perform actions that will be logged under that user’s identity (repudiation). |
+|10 | **S10** | **Replay of DICOM Store Requests from Compromised US Modality** | Tampering / Information Disclosure | Storage Service ↔ US modality | `Storage service <-> US modality` (Query/Retrieve/Store) | 1. Intercept a legitimate store request from the ultrasound device to the storage service.<br>2. Record the DICOM payload and headers.<br>3. Re‑send the recorded packet at a later time, causing duplicate or corrupted study entries in the PACS cache. |
+|11 (Bonus) | **B01** | **Denial of Service via Log File Exhaustion** | Denial of Service | Project Phoenix Web API → Server File System (log files) | `Project Phoenix Web API -> Server File System` (Write logfiles) | 1. Send a high‑volume stream of malformed requests that trigger extensive logging.<br>2. The server’s disk is filled with logs, preventing further writes and causing the web service to crash or become unresponsive. |
+|12 (Bonus) | **B02** | **Information Disclosure via Unencrypted File Transfer from PACS** | Information Disclosure | Storage Service ↔ PACS | `Storage Service <-> PACS` (Query/Retrieve/Store) | 1. Configure the PACS to use legacy DICOM over plain TCP (no TLS).<br>2. Intercept the transfer with a packet sniffer; patient identifiers and study data are visible in cleartext. |
+
+### Prioritisation (by potential HIPAA impact)
+
+| Priority | Scenario ID(s) | Rationale |
+|----------|----------------|-----------|
+| **High** | S01, S02, S05, S06, S08 | Direct access to or tampering with patient data; easy to exploit in a hospital LAN. |
+| **Medium** | S03, S04, S07, S09, S10 | Requires privileged or compromised accounts but still feasible via internal threats. |
+| **Low** | B01, B02 | Less immediate risk but can degrade service quality and expose data if not patched. |
+
+These scenarios should be used as a basis for penetration‑testing engagements, focusing on the interfaces and data flows identified in the DFD while keeping in mind the HIPAA compliance requirements of the healthcare environment.

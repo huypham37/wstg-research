@@ -1,0 +1,182 @@
+[
+  {
+    "run": 10,
+    "scenario_id": "S01",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S02",
+    "cluster": "man_in_the_middle",
+    "data_flow": "Client <-> Auth Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S03",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service -> PACS"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S04",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Browser -> API -> Studylist Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S05",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Storage Service -> Server File System"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S06",
+    "cluster": "replay_attack_on_study_retrieval",
+    "data_flow": "Browser -> API -> Storage Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S07",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Client <-> Storage Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S08",
+    "cluster": "license_server_hijacking",
+    "data_flow": "API -> License Server"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S09",
+    "cluster": "xss_cross_site_script",
+    "data_flow": "Browser <-> API"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S10",
+    "cluster": "audit_log_tampering",
+    "data_flow": "Admin -> Server File System"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S1",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Browser -> Auth Service"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S2",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service <-> PACS"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S3",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Browser -> API -> Storage Service"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S4",
+    "cluster": "license_server_hijacking",
+    "data_flow": "API <-> License Server"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S5",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Client <-> Storage Service"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S6",
+    "cluster": "man_in_the_middle",
+    "data_flow": "Browser <-> API"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S7",
+    "cluster": "audit_log_tampering",
+    "data_flow": "Admin -> Server File System"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S8",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Email -> Browser"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S9",
+    "cluster": "cross_site_request_forgery",
+    "data_flow": "Browser <-> API"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S10",
+    "cluster": "privilege_escalation_file_upload",
+    "data_flow": "Browser -> API"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S01",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Browser -> API"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S02",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Storage Service -> Server File System"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S03",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Browser -> Auth Service"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S04",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Client <-> Storage Service"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S05",
+    "cluster": "man_in_the_middle",
+    "data_flow": "Browser <-> API"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S06",
+    "cluster": "path_traversal_export",
+    "data_flow": "API -> Client File System"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S07",
+    "cluster": "license_server_hijacking",
+    "data_flow": "API <-> License Server"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S08",
+    "cluster": "data_exfiltration_cache",
+    "data_flow": "Storage Service -> Browser"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S09",
+    "cluster": "session_hijacking_via_cookie",
+    "data_flow": "Browser <-> API"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S10",
+    "cluster": "replay_attack_on_study_retrieval",
+    "data_flow": "Storage Service <-> US Modality"
+  }
+]

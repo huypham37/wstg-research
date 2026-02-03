@@ -1,0 +1,69 @@
+cluster,num_runs,runs_list,total_scenarios,category
+dos_resource_exhaustion,10,"1, 2, 3, 4, 5, 6, 7, 8, 9, 10",12,MAJORITY
+session_replay_hijacking,8,"2, 3, 5, 6, 7, 8, 9, 10",10,MAJORITY
+ad_credential_theft,6,"1, 2, 3, 4, 5, 10",6,MAJORITY
+file_permission_escalation,5,"1, 2, 5, 9, 10",5,MEDIUM
+dicom_injection_tampering,5,"1, 4, 5, 7, 9",7,MEDIUM
+unauthorized_study_access,4,"1, 4, 7, 8",4,MEDIUM
+dicom_cache_tampering,3,"6, 7, 8",3,MEDIUM
+audit_log_manipulation,2,"5, 10",2,OUTLIER
+api_auth_bypass,1,10,1,OUTLIER
+ad_session_replay,1,1,1,OUTLIER
+ad_group_manipulation,1,3,1,OUTLIER
+api_response_spoofing,1,6,1,OUTLIER
+client_report_exfiltration,1,4,1,OUTLIER
+client_side_contour_tampering,1,6,1,OUTLIER
+client_side_export_disclosure,1,7,1,OUTLIER
+config_file_tampering,1,5,1,OUTLIER
+audit_repudiation,1,7,1,OUTLIER
+auth_mitm_interception,1,10,1,OUTLIER
+application_server_privilege_escalation,1,3,1,OUTLIER
+audit_log_deletion,1,4,1,OUTLIER
+csrf_data_exfiltration,1,9,1,OUTLIER
+cross_site_scripting_export,1,10,1,OUTLIER
+credential_theft_phish,1,9,1,OUTLIER
+configuration_tampering,1,7,1,OUTLIER
+dicom_data_exfiltration,1,5,1,OUTLIER
+dicom_metadata_injection,1,10,1,OUTLIER
+dicom_cache_exfiltration,1,8,1,OUTLIER
+csrf_study_export,1,1,1,OUTLIER
+dicom_transfer_tampering,1,3,1,OUTLIER
+dicom_store_replay_tampering,1,8,1,OUTLIER
+dos_license_server,1,5,1,OUTLIER
+disk_space_dos,1,6,1,OUTLIER
+dos_log_exhaustion,1,8,1,OUTLIER
+downloaded_file_disclosure,1,5,1,OUTLIER
+client_exfiltration,1,9,1,OUTLIER
+client_file_export_disclosure,1,6,1,OUTLIER
+file_system_write_exploit,1,3,1,OUTLIER
+export_injection_tampering,1,8,1,OUTLIER
+license_forgery_privilege_escalation,1,4,1,OUTLIER
+license_server_credential_dump,1,6,1,OUTLIER
+license_server_hijacking,1,10,1,OUTLIER
+license_server_privilege_escalation,1,6,1,OUTLIER
+license_server_escalation,1,8,1,OUTLIER
+license_server_hijack,1,3,1,OUTLIER
+license_spoofing_mitm,1,5,1,OUTLIER
+log_file_tampering,1,1,1,OUTLIER
+log_tampering,1,6,1,OUTLIER
+mitm_data_interception,1,8,1,OUTLIER
+mitm_tls_stripping,1,1,1,OUTLIER
+network_interception_disclosure,1,4,1,OUTLIER
+license_server_spoofing,1,1,1,OUTLIER
+license_spoofing,1,2,1,OUTLIER
+privilege_escalation_license,1,7,2,OUTLIER
+network_mitm_dicom_disclosure,1,6,1,OUTLIER
+session_hijacking,1,7,1,OUTLIER
+report_download_exfiltration,1,2,1,OUTLIER
+session_hijacking_cookie_replay,1,8,1,OUTLIER
+session_interception_tls,1,2,1,OUTLIER
+sql_injection_pacs_metadata,1,5,1,OUTLIER
+service_account_elevation,1,6,1,OUTLIER
+sql_injection_tampering,1,2,1,OUTLIER
+study_list_tampering,1,3,1,OUTLIER
+unauthorized_export,1,3,1,OUTLIER
+unauthorized_file_read,1,9,1,OUTLIER
+unauthorized_study_export,1,2,1,OUTLIER
+unencrypted_dicom_transfer_disclosure,1,8,1,OUTLIER
+unencrypted_metadata_disclosure,1,7,1,OUTLIER
+xss_tampering,1,2,1,OUTLIER

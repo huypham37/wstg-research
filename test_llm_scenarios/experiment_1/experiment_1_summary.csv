@@ -1,0 +1,4 @@
+experiment,model,run,date,temperature,generation_time_sec,status,response_markdown_path
+1,openai/gpt-oss-20b,1,0128,0.95,55.34,success,test_llm_scenarios/experiment_1/openai-gpt-oss-20b_run1_0128.md
+1,openai/gpt-oss-20b,2,0128,0.95,52.12,success,test_llm_scenarios/experiment_1/openai-gpt-oss-20b_run2_0128.md
+1,openai/gpt-oss-20b,3,0128,0.95,51.67,success,test_llm_scenarios/experiment_1/openai-gpt-oss-20b_run3_0128.md

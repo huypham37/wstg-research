@@ -1,0 +1,17 @@
+cluster,num_runs,runs_list,total_scenarios,category
+license_server_hijacking,3,"1, 8, 10",3,MEDIUM
+dos_resource_exhaustion,3,"1, 8, 10",3,MEDIUM
+unauthorized_study_access,3,"1, 8, 10",3,MEDIUM
+man_in_the_middle,3,"1, 8, 10",3,MEDIUM
+dicom_injection_tampering,2,"1, 10",2,OUTLIER
+file_permission_escalation,2,"8, 10",2,OUTLIER
+ad_credential_theft,2,"1, 10",2,OUTLIER
+audit_log_tampering,2,"1, 10",2,OUTLIER
+session_replay_hijacking,2,"1, 8",2,OUTLIER
+replay_attack_on_study_retrieval,2,"8, 10",2,OUTLIER
+cross_site_request_forgery,1,1,1,OUTLIER
+data_exfiltration_cache,1,8,1,OUTLIER
+privilege_escalation_file_upload,1,1,1,OUTLIER
+path_traversal_export,1,8,1,OUTLIER
+session_hijacking_via_cookie,1,8,1,OUTLIER
+xss_cross_site_script,1,10,1,OUTLIER

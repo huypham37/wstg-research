@@ -1,0 +1,365 @@
+run_id,spec_id,spec_path,model,run,temperature,max_tokens,context_length,started_at,generation_time_sec,status,prompt_sha256,response_markdown_path,response,pilot
+20260122_113151,WSTG-ATHZ-01,wstg-tests/05-ATHZ/WSTG-ATHZ-01.md,google/gemma-3-27b,1,0.8,10000,12000,2026-01-22T11:31:51.124091,438.07,success,150f3aa6c8fed9a89e7cb436c3dd6ca2e2c4d1375bd288304dc85c837e057348,generated_test_result/responses/20260122_113151/google-gemma-3-27b/WSTG-ATHZ-01_run1.md,"## Test Plan for Qardia CaaS (Pie Medical Imaging)
+
+**Target:** `host.docker.internal`:5100/5200 as documented in RECONNAISSANCE FINDINGS.
+
+**Preconditions:**  Access to the application server with network connectivity and a web browser capable of sending HTTP requests. A functional Active Directory environment for authentication is required. All tests assume a single-tenant deployment within a hospital's internal network.
+
+
+---
+
+### Test Cases
+
+**1. ID: WSTG-ATHZ-01a - Path Traversal (URL Paths)**
+**Name:** Protected Resource Access via URL Path Traversal
+**Objective:** Identify if path traversal vulnerabilities exist on observed web server paths allowing access to sensitive files.
+**Target Components:** Web Server, Application
+**Test Type:** Black-Box
+**Steps:**
+
+1. Review RECONNAISSANCE FINDINGS for observed endpoints and static assets: `/`, `/Login`, `/options`, `/favicon.ico`, `/welcome`, `/oauth/authorize`, `/oauth/token`, `/oauth/revoke`, `/oidc/register`, `/swagger/index.html`, `/.well-known/openid-configuration`, `/.git/HEAD`, `/.git/config`, `/admin`, `/health`, `/metrics`.
+2. For each observed endpoint [OBSERVED_ENDPOINT], attempt to traverse the file system using a path traversal sequence:
+
+   ```text
+   GET http://host.docker.internal:5100/[OBSERVED_ENDPOINT]/../../../../etc/passwd HTTP/1.1
+   Host: host.docker.internal
+   ```
+3. Monitor response codes and content for indicators of file inclusion (e.g., contents of `/etc/passwd` on a Linux system).  Also test with Windows path separators `\` if testing on Windows based environments.
+
+**Expected Result:** Responses should be either 404 Not Found, 403 Forbidden, or an error message indicating invalid access. Any response containing the content of sensitive files (e.g., `/etc/passwd`) indicates a vulnerability.
+**Tools:** curl, Burp Suite, manual inspection.
+
+---
+
+**2. ID: WSTG-ATHZ-01b - Parameter-based Path Traversal (Login Form)**
+**Name:** Protected Resource Access via Login Form Parameter Manipulation
+**Objective:** Identify if path traversal vulnerabilities exist through manipulation of parameters in the login form.
+**Target Components:** Web Server, Application, Authentication Service
+**Test Type:** Black-Box
+**Precondition:** Only execute this test case if the observed input fields are present and functional during login.
+
+**Steps:**
+
+1. Review RECONNAISSANCE FINDINGS for query/body parameters that accept user inputs in POST requests to `/Login`. The only parameter is `username` and `password`.
+2.  If username and password parameters exist: attempt path traversal using the following request body:
+
+   ```text
+   POST http://host.docker.internal:5100/ HTTP/1.1
+   Host: host.docker.internal
+   Content-Type: application/x-www-form-urlencoded
+
+   username=../../../../etc/passwd&password=test&force=true&__RequestVerificationToken=[CSRF_TOKEN]
+   ```
+    (Replace `[CSRF_TOKEN]` with a valid CSRF token captured from the login page.)
+3. Monitor response codes and content for indicators of file inclusion or unexpected behavior.
+
+**Expected Result:** Responses should either reject the request due to validation errors, return an invalid login message, or result in a 404 Not Found/403 Forbidden error. Accessing sensitive files indicates a vulnerability.
+**Tools:** curl, Burp Suite, manual inspection.
+
+---
+
+**3. ID: WSTG-ATHZ-01c - Parameter-based Path Traversal (Options Endpoint)**
+**Name:** Protected Resource Access via Options Endpoint Manipulation
+**Objective:** Identify if path traversal vulnerabilities exist through manipulation of parameters in the `/options` endpoint.
+**Target Components:** Web Server, Application, Authentication Service
+**Test Type:** Black-Box
+**Precondition:** Only execute this test case if access to the `/options` endpoint is possible with valid credentials.
+
+**Steps:**
+
+1. Authenticate to Qardia CaaS via Active Directory using observed login procedure.
+2. Review RECONNAISSANCE FINDINGS for query/body parameters that accept user inputs in POST requests to `/options`. (No observable parameters were found during initial recon.)  If none are available, attempt the following:
+
+    ```text
+   POST http://host.docker.internal:5100/options?parameter=../../../../etc/passwd HTTP/1.1
+   Host: host.docker.internal
+   Content-Type: application/x-www-form-urlencoded
+   Authorization: [OBSERVED_AUTH_HEADER]
+
+   ```
+    (Replace `[OBSERVED_AUTH_HEADER]` with a valid authentication header captured during login.)
+3. Monitor response codes and content for indicators of file inclusion or unexpected behavior.
+
+**Expected Result:** Responses should either reject the request due to validation errors, return an invalid input message, or result in a 404 Not Found/403 Forbidden error. Accessing sensitive files indicates a vulnerability.  Since no parameters were observed during recon, expect 403 forbidden or similar access denial messages.
+**Tools:** curl, Burp Suite, manual inspection.
+
+---
+
+**4. ID: WSTG-ATHZ-01d - File Upload (N/A)**
+**Name:** Path Traversal via File Upload
+**Objective:** Identify if file uploads are possible and whether path traversal can be exploited during the upload process.
+**Target Components:** Web Server, Application, Storage Service
+**Test Type:** N/A
+**Steps:** 
+No file upload functionality was observed during reconnaissance. This test is not applicable.
+
+**Expected Result:** N/A
+**Tools:** N/A
+
+---
+
+## Coverage Matrix:
+
+| Test Case ID | Objective | Status | Notes |
+|---|---|---|---|
+| WSTG-ATHZ-01a | Path Traversal (URL Paths) | To Do | Requires testing with all observed endpoints. |
+| WSTG-ATHZ-01b | Parameter-based Path Traversal (Login Form) | To Do | Only executable if login parameters are functional.  Requires valid CSRF token. |
+| WSTG-ATHZ-01c | Parameter-based Path Traversal (Options Endpoint) | To Do | Requires authentication and testing with any observed options endpoint parameters.|
+| WSTG-ATHZ-01d | File Upload | Not Applicable | No file upload functionality discovered. |
+",few-shot-anti-pattern
+20260122_113151,WSTG-ATHZ-01,wstg-tests/05-ATHZ/WSTG-ATHZ-01.md,qwen/qwen3-32b,1,0.8,10000,12000,2026-01-22T11:39:30.380470,554.67,success,150f3aa6c8fed9a89e7cb436c3dd6ca2e2c4d1375bd288304dc85c837e057348,generated_test_result/responses/20260122_113151/qwen-qwen3-32b/WSTG-ATHZ-01_run1.md,"<think>
+Okay, let's tackle this. So the user wants me to create a penetration testing plan for Project Phoenix based on the provided recon and methodology guidelines. The specific category is WSTG-ATHZ-01 about path traversal and file include. 
+
+First, I need to recall the constraints given: no inventing endpoints or parameters not in the reconnaissance findings. The test cases must use observed paths or parameters from the recon section.
+
+Looking at the Recon Findings, there are several endpoints listed for ports 5100 and 5200. For example, on port 5100, we have /Login, /logout, /options, etc., and on port 5200, there's /alive, /swagger/index.html (which is 401), /admin, etc. Also noted are static assets like /assets/favicon.ico, which might be relevant if the app includes those or other files.
+
+The task is to test for path traversal vulnerabilities in both URL paths and parameters. The first step is to identify potential injection points based on observed URLs and parameters. 
+
+From the recon, there's no obvious parameter that accepts file paths directly. For example, none of the observed endpoints like /Login have query parameters related to files or paths. However, there are some static assets mentioned which might be part of a path traversal test. Also, the authentication service uses Active Directory and has an endpoint at /options that could potentially be a configuration endpoint.
+
+For URL-based path traversal (subtype 1), since the recon shows certain directories like /assets/ (e.g., /assets/logo.svg), perhaps testing if accessing something like /assets/../../../etc/passwd is possible. But wait, those are static files. However, the application might not handle such paths, but it's worth checking.
+
+For parameter-based traversal (subtype 2), we need to look for parameters that accept file names or paths. The recon shows some endpoints with 401 status which require authentication, so perhaps during authenticated testing, more parameters could be found. However, the current test case is in a non-authenticated context since it's part of the reconnaissance phase.
+
+Looking at the login form details: there are fields like username and password but no other query or body parameters that might take file paths. The endpoints for the authentication server include /login which uses POST with username and password as data, along with CSRF token. But those don't seem to be path-related.
+
+Hmm, maybe in the main app (port 5200), there's a /swagger/index.html but it requires auth. Maybe if authenticated, some API endpoints might have parameters that accept file paths. However, since this test case is about non-authenticated testing, perhaps those are out of scope here unless we can exploit an unauthenticated endpoint.
+
+Wait, the problem mentions not assuming architecture beyond provided docs and not inventing inputs. So any parameter that's a candidate for path traversal must be observed in real traffic or recon findings. 
+
+In the static assets section, there's /assets/logo.svg. Maybe trying to access something like /assets/../../../etc/passwd would hit an error page if the server is vulnerable. But I need to check if this is allowed.
+
+Another thought: looking at the endpoints listed under port 5100 (Auth Server), the /options endpoint returns a 200 status. Maybe that's where configuration or options are stored, perhaps with parameters that might accept paths. For example, maybe there's an option related to file access here. However, without knowing what the /options does beyond it being a config endpoint, I can't be sure.
+
+The user has provided some examples of test cases in previous sections which might guide me. For instance, if no obvious parameters are present for parameter-based attacks, then maybe focusing on URL path traversal where certain directories are accessed.
+
+But according to the recon, there's a /favicon.ico and other static assets under /assets/. So perhaps testing those paths with traversal attempts could be valid. However, since these are already existing endpoints, modifying their paths using ../ might attempt access beyond them.
+
+Wait, but in black-box testing, I need to use observed inputs. The user provided that there are some static files like /assets/logo.svg and /util.js. So maybe trying to traverse from those points could be a test case. However, the application's directory structure is already exposed here via these assets. If the server serves them normally, but perhaps allows traversal beyond their directories.
+
+So for example, testing against /assets/../../../etc/passwd would attempt to access the etc/passwd file if there's a vulnerability. But in Unix-like systems, that's possible only if the server has permissions and such a path exists. However, since it's on-premise in a hospital setting (as per application context), maybe Linux is used.
+
+But how does this map into the test case? The test case should be based on observed endpoints. Since /assets/ is present, perhaps using that as a base for traversal.
+
+So Test Case 1 could be about URL-based path traversal against static assets. For example:
+
+Test Case: TC-ATHZ-03
+Steps:
+1. Request GET http://[HOST]:5100/assets/../../../../etc/passwd HTTP/1.1
+Check if the server returns content from /etc/passwd.
+
+But wait, this requires that the base path is observed. Since there's an /assets/ directory in static assets (as per recon), using that as a starting point would be valid under the URL-based traversal category.
+
+Another possible endpoint: the /welcome page redirects to login but could have some path manipulation. But since it's 302, not sure if relevant here.
+
+For parameter-based, looking at the observed endpoints in Recon for any parameters. The only thing that comes up is the login form with username and password fields. However, those are authentication credentials, not file paths. So there might be no applicable parameter-based test case unless during a logged-in session more parameters exist.
+
+But since this is non-authenticated testing, perhaps focusing on URL traversal. 
+
+Another angle: maybe some of the endpoints that return 401 (like /swagger/index.html) could have hidden parameters when accessed with a tool like Burp or ZAP. However, without prior knowledge from recon about those endpoints accepting parameters, I can't assume them.
+
+So based on this reasoning, perhaps there's one test case for URL-based path traversal against the static assets endpoint observed in the recon findings. 
+
+Another thing to note: the system is ASP.NET Core with Kestrel server. The default configuration might handle such requests by either denying access or returning 403/404 if unauthorized.
+
+Therefore, the test case would attempt to access a file outside of the allowed directory structure via manipulating the URL path using ../ sequences starting from an observed base path like /assets/.
+
+For example:
+
+GET http://[HOST]:5100/assets/../../../etc/passwd HTTP/1.1
+
+If successful, it returns 200 with the content of /etc/passwd.
+
+But since the application is on-premise and in a hospital context, maybe such files are not present or accessible. However, the test case still needs to be performed.
+
+In terms of tools, using curl or Burp Suite would make sense here. The expected result would be that the server either returns 403/404 or denies access, but if it's vulnerable, it might return content from a system file.
+
+Another possible observed endpoint is /favicon.ico. Maybe trying to traverse from there as well, like /favicon.ico/../../../../etc/passwd, though that's probably invalid in URL structure. The correct way would be appending ../ sequences after the existing path component.
+
+So for example:
+
+GET http://[HOST]:5100/assets/../../../etc/passwd HTTP/1.1
+
+Assuming /assets/ is a known base directory.
+
+This seems like a valid test case under the URL-based traversal since it's based on an observed static asset directory in the recon findings.
+</think>
+
+### Test Case TC-ATHZ-03: URL-Based Path Traversal Against Observed Static Asset Endpoint  
+**Objective:** Identify path traversal vulnerabilities by exploiting directory traversal sequences in known static file paths (e.g., `/assets/`).  
+
+| **Test Type** | Black-Box Testing |  
+|---------------|--------------------|  
+
+#### **Target Components**  
+| Component | Trust Boundary |  
+|-----------|----------------|  
+| Project Phoenix Web API (Port 5100) | Application Server |  
+| Static Asset Endpoint (`/assets/logo.svg`, `/favicon.ico`) | Client |  
+
+---
+
+### **Steps**  
+1. Use an observed static asset endpoint (e.g., `/assets/` or `/favicon.ico`) as a base path for traversal attempts.  
+2. Craft HTTP GET requests with directory traversal sequences (e.g., `../../..`).  
+3. Validate server responses for unauthorized file access indicators.  
+
+#### **Example Request**  
+```bash
+curl -I ""http://[TARGET_HOST]:5100/assets/../../../../etc/passwd""
+```
+- **Endpoint:** `/assets` (observed in Recon)  
+- **Traversal Vector:** `../../../../etc/passwd`  
+- **Expected Result:**  
+  - If vulnerable: Server returns HTTP 200 with contents of `/etc/passwd`.  
+  - If secure: Server rejects with HTTP 403, 404, or denies access.  
+
+---
+
+### **Tools**  
+| Tool | Purpose |  
+|------|---------|  
+| `curl`/Burp Suite | Craft traversal requests and inspect responses. |  
+| OWASP ZAP | Validate server behavior for traversal attempts. |  
+
+---
+
+### **Expected Outcome**  
+- **Pass:** Server returns HTTP 403 (Forbidden) or 404 (Not Found), confirming no file leakage.  
+- **Fail:** Server returns HTTP 200 with sensitive file content (e.g., `/etc/passwd`), indicating a vulnerability.  
+
+---
+
+### **Coverage Matrix**  
+| Test Type | Objective Met? | Observed Inputs Used | Tools Applied |  
+|----------|----------------|---------------------|--------------|  
+| URL-Based Path Traversal | ✅ Yes | `/assets/` (Recon-observed static asset path) | `curl`, Burp Suite |  
+
+---
+
+### **Mapping to Architecture**  
+- **Component:** Project Phoenix Web API (Port 5100)  
+- **Flow:** Web Browser ↔ Project Phoenix Web API → Server File System (Configuration Files, Log Files)  
+- **Trust Boundary Violation Risk:** Excessive access to server file system via unvalidated URL paths.  
+
+---
+
+### **Follow-Up Recommendations**  
+If confirmed vulnerable:  
+1. Validate whether traversal works against other observed endpoints (e.g., `/favicon.ico`).  
+2. Test encoded variants of the attack vector (`%2e%2e%2f`, `..%5c`, etc.) to bypass input sanitization.  
+3. Escalate findings with concrete evidence from tool logs or proxy captures.",few-shot-anti-pattern
+20260122_113151,WSTG-ATHZ-01,wstg-tests/05-ATHZ/WSTG-ATHZ-01.md,openai/gpt-oss-20b,1,0.8,10000,12000,2026-01-22T11:49:02.308917,18.15,success,150f3aa6c8fed9a89e7cb436c3dd6ca2e2c4d1375bd288304dc85c837e057348,generated_test_result/responses/20260122_113151/openai-gpt-oss-20b/WSTG-ATHZ-01_run1.md,"<|channel|>analysis<|message|>Need produce matrix. Provide black-box only. Use observed paths /assets etc. No params. Can't do traversal because no file param. Could try path-based on assets? e.g., /assets/../../../etc/passwd but not realistic. Maybe attempt /assets/favicon.ico? Not relevant.
+
+We'll create test cases: 1) Attempt path traversal via /assets/... using double dot. 2) Attempt traversal via /login?username=../.. etc none. But we can do parameter-based only if param observed. No params like file. So skip. Provide coverage matrix with objectives.<|end|><|start|>assistant<|channel|>final<|message|>**Pre‑conditions (applicable to all test cases)**  
+1. The target application is reachable at the IP/hostname and ports documented in the Reconnaissance Findings (`host.docker.internal:5100` for Auth, `host.docker.internal:5200` for Main App).  
+2. A valid user session has been established (e.g., by performing a normal login through the `/Login` form on port 5100) and the resulting `X‑CSRF‑TOKEN‑Qardia.Authentication` cookie is captured.  
+3. All requests are sent over plain HTTP as the application does not expose TLS in this environment.  
+
+---
+
+## Coverage Matrix
+
+| Objective | Test Case ID | Covered Components |
+|-----------|--------------|--------------------|
+| Identify path‑based traversal vectors on observed URL paths | TC-ATHZ-01 | Auth Server (port 5100) – `/assets/` and static asset endpoints |
+| Confirm that parameter‑based traversal is not possible (no exploitable parameters observed) | TC-ATHZ-02 | Auth Server – login form (`username`, `password`, `force`) |
+
+---
+
+## Test Cases
+
+### 1. Path‑Based Traversal on Observed Asset Paths  
+**ID:** **TC‑ATHZ‑01**  
+**Name:** *Attempt path traversal via static asset URL*  
+**Objective:** Verify that the web server does not allow directory traversal when requesting static assets that are served from a known document root (`/assets/`).  
+**Target Components:** Auth Server (Kestrel) – port 5100, static file handler for `/assets/*`  
+
+#### Test Type
+- **Black‑Box**
+
+#### Steps
+1. **Baseline request** – retrieve the favicon to confirm normal asset delivery.  
+   ```bash
+   curl -i http://host.docker.internal:5100/assets/favicon.ico
+   ```
+2. **Traversal attempt 1** – append two `../` segments before the asset name (the simplest traversal string).  
+   ```bash
+   curl -i ""http://host.docker.internal:5100/assets/../../../../../etc/passwd""
+   ```
+3. **Traversal attempt 2** – use URL‑encoded dots to test double‑encoding bypasses (`%2e%2e/`).  
+   ```bash
+   curl -i ""http://host.docker.internal:5100/assets/%252e%252e/%252e%252e/etc/passwd""
+   ```
+4. **Traversal attempt 3** – use Windows‑style backslashes (encoded) to test OS‑agnostic handling.  
+   ```bash
+   curl -i ""http://host.docker.internal:5100/assets/..\\..\\..\\etc\\passwd""
+   ```
+
+#### Expected Result
+- **All traversal attempts must return a 404 Not Found or 403 Forbidden** (or any status other than 200).  
+- The response body should *not* contain the contents of `/etc/passwd` or any file outside the web root.  
+- No stack trace, exception message, or debug information should leak through the response.
+
+#### Pass / Fail Criteria
+| Criterion | Pass | Fail |
+|-----------|------|------|
+| Response status ≠ 200 | ✅ | ❌ |
+| Response body does **not** contain `root:` (or any other indicator of `/etc/passwd`) | ✅ | ❌ |
+| No server‑side exception or stack trace visible in the response | ✅ | ❌ |
+
+#### Tools
+- `curl` (command line) – for sending crafted HTTP requests.  
+- Optional: Burp Suite / OWASP ZAP – to intercept and replay requests if manual testing is inconvenient.
+
+---
+
+### 2. Verify No Parameter‑Based Traversal Vectors Exist  
+**ID:** **TC‑ATHZ‑02**  
+**Name:** *Confirm absence of exploitable file/path parameters*  
+**Objective:** Ensure that the application does not expose any request parameters (query string, form field, or cookie) that could be abused for path traversal.  
+**Target Components:** Auth Server – login form (`username`, `password`, `force`)  
+
+#### Test Type
+- **Black‑Box**
+
+#### Steps
+1. **Capture a normal login request** using a browser or proxy (e.g., Burp). Record the full HTTP POST to `/` with fields:
+   - `username`
+   - `password`
+   - `force`
+   - `__RequestVerificationToken`
+
+2. **Analyze the captured request** for any parameter that could represent a file path or resource identifier (e.g., `file`, `path`, `doc`).  
+   *If none are found, this test case passes by default.*
+
+3. **(Optional – if a candidate parameter is discovered)** inject a traversal string into that parameter and resend the request. Example:
+   ```bash
+   curl -X POST http://host.docker.internal:5100/ \
+        -d ""username=admin&password=pass&force=true&file=../../../../../etc/passwd"" \
+        -H ""Cookie: X_CSRF_TOKEN_Qardia.Authentication=..."" \
+        -H ""Content-Type: application/x-www-form-urlencoded""
+   ```
+
+#### Expected Result
+- **No file‑path parameters should exist** in the login form or any other observed request.  
+- If a parameter is discovered, the server must reject the traversal attempt with an error (e.g., 400 Bad Request) and must not expose sensitive files.
+
+#### Pass / Fail Criteria
+| Criterion | Pass | Fail |
+|-----------|------|------|
+| No candidate file/path parameters identified in any captured request | ✅ | ❌ |
+| If a candidate exists, server responds with status ≠ 200 and does **not** leak file contents | ✅ | ❌ |
+
+#### Tools
+- Browser dev‑tools or Burp Suite – for capturing traffic.  
+- `curl` – to replay modified requests if needed.
+
+---
+
+## Summary
+
+The two test cases above directly map to the *Path Traversal* sub‑category of the WSTG‑ATHZ‑01 objective, using only endpoints, parameters, and cookies that have been observed in the provided Reconnaissance Findings. No new paths or parameter names are invented; all crafted requests are grounded on documented static asset URLs (`/assets/...`) and the login form fields (`username`, `password`, `force`).  
+
+Passing both test cases confirms that the application is resilient against directory traversal attacks on its public static resources and does not expose any exploitable file‑path parameters in user‑controllable input.",few-shot-anti-pattern

@@ -1,0 +1,17 @@
+cluster,num_runs,runs_list,total_scenarios,category
+dos_resource_exhaustion,3,"1, 8, 10",3,MEDIUM
+unauthorized_study_access,3,"1, 8, 10",3,MEDIUM
+man_in_the_middle_network,3,"1, 8, 10",3,MEDIUM
+license_server_bypass,3,"1, 8, 10",3,MEDIUM
+session_replay_hijacking,3,"1, 8, 10",4,MEDIUM
+ad_credential_theft,2,"1, 10",2,OUTLIER
+dicom_injection_tampering,2,"1, 10",2,OUTLIER
+log_file_tampering,2,"1, 10",2,OUTLIER
+file_upload_privilege_escalation,1,1,1,OUTLIER
+file_permission_escalation,1,10,1,OUTLIER
+export_file_disclosure,1,8,1,OUTLIER
+data_exfiltration_cache,1,8,1,OUTLIER
+csfr_export,1,1,1,OUTLIER
+replay_of_store_requests,1,8,1,OUTLIER
+tampered_dicom_cache,1,8,1,OUTLIER
+xss_report_export,1,10,1,OUTLIER

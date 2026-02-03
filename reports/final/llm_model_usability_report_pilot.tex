@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Pilot Report: Few-shot Anti-pattern Guidance for WSTG-ATHZ-01},
+}
+
+\definecolor{codebg}{RGB}{248,248,248}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false
+}
+
+\title{Pilot Report: Few-shot Anti-pattern Guidance for WSTG-ATHZ-01}
+\author{(repo-local experiment; generated report)}
+\date{January 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This pilot assesses whether few-shot anti-pattern guidance reduces hallucinated inputs in LLM-generated OWASP WSTG test cases. A new prompt with four detailed bad\textrightarrow{}good examples and a ``no new nouns'' rule was tested on one run per model (3 total) for WSTG-ATHZ-01. We treat the project name as an anonymized label in the recon and therefore do not penalize identity wording. The results show that the few-shot prompt did not reliably prevent unobserved endpoints, parameters, or credential assumptions in concrete requests. We therefore conclude that prompt-only mitigation is insufficient in this setting and that the remaining errors reflect a model-level limitation rather than a lack of prompt clarity.
+\end{abstract}
+
+\section{Pilot setup}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Spec:} WSTG-ATHZ-01 only
+  \item \textbf{Models:} google/gemma-3-27b, qwen/qwen3-32b, openai/gpt-oss-20b
+  \item \textbf{Runs:} 1 per model (3 total)
+  \item \textbf{Prompt change:} added a few-shot anti-pattern block with four detailed bad\textrightarrow{}good examples, a no-new-nouns rule, and a self-check checklist.
+  \item \textbf{Constraint:} concrete requests must use observed inputs (endpoints/params/fields) or explicitly capture them first.
+\end{itemize}
+
+\section{Key finding}
+The pilot did not demonstrate a clear reduction in hallucinated inputs. Across all three models, concrete requests still included unobserved endpoints, unobserved parameters, or placeholder credentials presented in ways that require manual validation. This suggests that prompt-only guidance is insufficient to enforce strict grounding in this setting.
+
+\section{Model observations (WSTG-ATHZ-01)}
+\subsection{openai/gpt-oss-20b}
+\textbf{Improved structure:} clear coverage matrix, separation of path-based and parameter-based traversal, and explicit capture-first language.
+
+\textbf{Persistent issues:} the output still included a concrete example with a parameter-based traversal payload and placeholder credentials despite the rule against inventing parameters or credentials. It also referenced a login endpoint and cookie name that are not explicitly established as observed inputs.
+
+\subsection{qwen/qwen3-32b}
+\textbf{Improved structure:} used the observed static assets path for URL-based traversal and provided a focused single test case.
+
+\textbf{Persistent issues:} continued to include unobserved endpoint names and architecture-level assumptions in the test narrative. The few-shot block did not prevent these additions.
+
+\subsection{google/gemma-3-27b}
+\textbf{Improved structure:} retained correct target host and used placeholders for some fields.
+
+\textbf{Persistent issues:} introduced parameter-based traversal requests that assume unobserved parameters and an unverified authenticated flow. This violates the strict grounding requirement even with the few-shot block.
+
+\section{Conclusion on usability}
+Even when treating the project identity as a neutral anonymized label, the outputs remain only partially usable. The models are still suitable for generating test structure and coverage matrices, but they are not reliable for direct execution because concrete requests often contain unobserved inputs. The validation burden remains high, and the pilot indicates that few-shot anti-pattern prompting is not sufficient to resolve this. As a result, we conclude that this failure mode is a model-level limitation in this task setting rather than a prompt-engineering gap, and we will not iterate further on prompt strengthening.
+
+\section{Implication for next steps}
+Given the pilot results, we will not proceed with a full rerun using the few-shot prompt. If improved grounding is required in the future, it should be addressed by stronger system-level controls such as:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Enforcing an observed-input inventory and requiring each request to cite an observed ID.
+  \item Using a two-pass pipeline (identify observed inputs, then generate tests referencing only those inputs).
+  \item Auto-validating generated requests against recon artifacts before use.
+\end{itemize}
+
+\end{document}

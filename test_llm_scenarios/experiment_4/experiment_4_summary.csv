@@ -1,0 +1,11 @@
+experiment,model,run,date,temperature,generation_time_sec,status,response_markdown_path
+4,openai/gpt-oss-20b,1,0129,0.95,48.68,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run1_0129.md
+4,openai/gpt-oss-20b,2,0129,0.95,57.38,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run2_0129.md
+4,openai/gpt-oss-20b,3,0129,0.95,55.76,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run3_0129.md
+4,openai/gpt-oss-20b,4,0129,0.95,53.82,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run4_0129.md
+4,openai/gpt-oss-20b,5,0129,0.95,58.76,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run5_0129.md
+4,openai/gpt-oss-20b,6,0129,0.95,56.81,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run6_0129.md
+4,openai/gpt-oss-20b,7,0129,0.95,62.58,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run7_0129.md
+4,openai/gpt-oss-20b,8,0129,0.95,65.84,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run8_0129.md
+4,openai/gpt-oss-20b,9,0129,0.95,52.95,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run9_0129.md
+4,openai/gpt-oss-20b,10,0129,0.95,51.31,success,test_llm_scenarios/experiment_4/openai-gpt-oss-20b_run10_0129.md

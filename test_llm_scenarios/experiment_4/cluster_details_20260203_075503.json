@@ -1,0 +1,122 @@
+[
+  {
+    "run": 10,
+    "scenario_id": "S01",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S02",
+    "cluster": "session_hijacking",
+    "data_flow": "Web Browser -> Authentication Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S03",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service \u2194 US modality / PACS"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S04",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Project Phoenix Web API \u2192 Studylist Service \u2192 Storage Service"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S05",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Storage Service -> Server File System (Temporary DICOM Cache)"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S06",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Web Browser \u2192 Project Phoenix Web API \u2192 Storage Service \u2192 Server File System"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S07",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service \u2194 US modality / PACS"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S08",
+    "cluster": "license_server_bypass",
+    "data_flow": "Project Phoenix Web API \u2194 License Server"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S09",
+    "cluster": "cross_site_scripting",
+    "data_flow": "Web Browser \u2192 Project Phoenix Web API \u2192 Web Browser (GUI)"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S10",
+    "cluster": "audit_log_tampering",
+    "data_flow": "Human Administrator (Log Files) Server File System"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S1",
+    "cluster": "ad_credential_replay",
+    "data_flow": "Browser <-> Auth Service"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S2",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service \u2194 PACS"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S3",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Client File System (via Web Browser) \u2192 Project Phoenix Web API \u2192 Storage Service"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S4",
+    "cluster": "license_server_bypass",
+    "data_flow": "Project Phoenix Web API \u2194 License Server"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S5",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service \u2194 PACS / US modality"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S6",
+    "cluster": "session_hijacking",
+    "data_flow": "Web Browser \u2192 Project Phoenix Web API"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S7",
+    "cluster": "audit_log_tampering",
+    "data_flow": "Human Administrator \u2192 Server File System"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S8",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Email \u2192 Browser"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S9",
+    "cluster": "cross_site_request_forgery",
+    "data_flow": "Web Browser \u2194 Project Phoenix Web API"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S10",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Client File System \u2192 Project Phoenix Web API"
+  }
+]

@@ -1,0 +1,772 @@
+[
+  {
+    "run": 1,
+    "scenario_id": "S1",
+    "cluster": "ad_session_replay",
+    "data_flow": "Browser -> Auth Service",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S2",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service -> PACS",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S3",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Browser -> API",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S4",
+    "cluster": "license_server_spoofing",
+    "data_flow": "API -> License Server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S5",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service -> PACS",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S6",
+    "cluster": "mitm_tls_stripping",
+    "data_flow": "Browser -> API",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S7",
+    "cluster": "log_file_tampering",
+    "data_flow": "Admin -> Server FS",
+    "cluster_normalized": "log_tampering"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S8",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Email -> Browser",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S9",
+    "cluster": "csrf_study_export",
+    "data_flow": "Browser -> API",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 1,
+    "scenario_id": "S10",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Browser -> API",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-01",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-02",
+    "cluster": "session_interception_tls",
+    "data_flow": "Browser <-> Web API (TLS)",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-03",
+    "cluster": "unauthorized_study_export",
+    "data_flow": "Web API -> Storage Service",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-04",
+    "cluster": "sql_injection_tampering",
+    "data_flow": "Web API -> Studylist Service",
+    "cluster_normalized": "sql_injection"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-05",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Server File System",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-06",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Browser <-> Auth Service",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-07",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service -> Server File System",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-08",
+    "cluster": "report_download_exfiltration",
+    "data_flow": "Web API -> Storage Service / Browser",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-09",
+    "cluster": "xss_tampering",
+    "data_flow": "Web API -> Client Browser",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 2,
+    "scenario_id": "PXP-10",
+    "cluster": "license_spoofing",
+    "data_flow": "Web API <-> License Server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-01",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-02",
+    "cluster": "dicom_transfer_tampering",
+    "data_flow": "Storage Service <-> PACS Storage / PACS Query/Retrieve/Store",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-03",
+    "cluster": "license_server_hijack",
+    "data_flow": "Web API -> License Server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-04",
+    "cluster": "file_system_write_exploit",
+    "data_flow": "Web API -> Server File System",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-05",
+    "cluster": "application_server_privilege_escalation",
+    "data_flow": "Storage Service -> Server File System (Temporary DICOM Cache)",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-06",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Auth Service <-> Web API",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-07",
+    "cluster": "unauthorized_export",
+    "data_flow": "Browser -> Client File System",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-08",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service <-> PACS / Web API -> Storage Service",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-09",
+    "cluster": "study_list_tampering",
+    "data_flow": "Studylist Service <-> Storage Service",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 3,
+    "scenario_id": "S-10",
+    "cluster": "ad_group_manipulation",
+    "data_flow": "Admin Console -> Server File System",
+    "cluster_normalized": "config_tampering"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-001",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-002",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service \u2194 Server File System",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-003",
+    "cluster": "network_interception_disclosure",
+    "data_flow": "PACS \u2194 Storage Service",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-004",
+    "cluster": "license_forgery_privilege_escalation",
+    "data_flow": "License Server \u2194 Web API",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-005",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Browser -> Studylist Service",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-006",
+    "cluster": "audit_log_deletion",
+    "data_flow": "Web API -> Server File System",
+    "cluster_normalized": "log_tampering"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-007",
+    "cluster": "client_report_exfiltration",
+    "data_flow": "Browser -> Client File System",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-008",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Studylist Service \u2194 Authentication Service",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-009",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "US Modality \u2194 Storage Service",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 4,
+    "scenario_id": "PHX-010",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "PACS -> Storage Service",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-001",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-002",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Browser -> Auth Service + API <-> Browser (cookie)",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-003",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service -> Server File System (Temp Cache)",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-004",
+    "cluster": "config_file_tampering",
+    "data_flow": "Installer/Administrator -> Server File System",
+    "cluster_normalized": "config_tampering"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-005",
+    "cluster": "audit_log_manipulation",
+    "data_flow": "Storage Service / API -> Server File System (logs)",
+    "cluster_normalized": "log_tampering"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-006",
+    "cluster": "dicom_data_exfiltration",
+    "data_flow": "Storage Service <-> US Modality/PACS",
+    "cluster_normalized": "dicom_exfiltration"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-007",
+    "cluster": "downloaded_file_disclosure",
+    "data_flow": "Browser -> Client File System",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-008",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service -> Server File System (Temp Cache)",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-009",
+    "cluster": "dos_license_server",
+    "data_flow": "API <-> License Server",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-010",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Storage Service -> Server File System (Temp Cache) + Server FS",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-011",
+    "cluster": "sql_injection_pacs_metadata",
+    "data_flow": "API -> Storage Service",
+    "cluster_normalized": "sql_injection"
+  },
+  {
+    "run": 5,
+    "scenario_id": "PHX-012",
+    "cluster": "license_spoofing_mitm",
+    "data_flow": "API <-> License Server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-101",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Web Browser -> Authentication Service",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-102",
+    "cluster": "dicom_cache_tampering",
+    "data_flow": "Storage service -> Server File System (Temporary DICOM Cache)",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-103",
+    "cluster": "network_mitm_dicom_disclosure",
+    "data_flow": "Storage service <-> PACS",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-104",
+    "cluster": "license_server_privilege_escalation",
+    "data_flow": "Project Phoenix Web API <-> License server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-105",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage service <-> PACS",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-106",
+    "cluster": "client_file_export_disclosure",
+    "data_flow": "Web Browser -> Client File System",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-107",
+    "cluster": "log_tampering",
+    "data_flow": "Storage service -> Server File System (Log files)",
+    "cluster_normalized": "log_tampering"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-108",
+    "cluster": "api_response_spoofing",
+    "data_flow": "Project Phoenix Web API -> Studylist Service",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-109",
+    "cluster": "client_side_contour_tampering",
+    "data_flow": "Project Phoenix Web API -> Web Browser (contour data exchange)",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-110",
+    "cluster": "license_server_credential_dump",
+    "data_flow": "Human Administrator -> Server File System",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-111",
+    "cluster": "service_account_elevation",
+    "data_flow": "Application Server -> Storage Service",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 6,
+    "scenario_id": "THR-112",
+    "cluster": "disk_space_dos",
+    "data_flow": "Storage service -> Server File System (Temporary Cache)",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P1",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "StorageService -> AttackerClient",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P2",
+    "cluster": "session_hijacking",
+    "data_flow": "Browser -> WebAPI",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P3",
+    "cluster": "dicom_cache_tampering",
+    "data_flow": "StorageService -> ServerFileSystem",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P4",
+    "cluster": "privilege_escalation_license",
+    "data_flow": "WebAPI <-> LicenseServer",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P5",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "PACS/USModality -> StorageService",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P6",
+    "cluster": "audit_repudiation",
+    "data_flow": "Admin -> ServerFileSystem (logs)",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P7",
+    "cluster": "client_side_export_disclosure",
+    "data_flow": "Browser -> ClientFileSystem",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P8",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "StorageService <-> PACS",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P9",
+    "cluster": "privilege_escalation_license",
+    "data_flow": "WebAPI <-> LicenseServer",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P10",
+    "cluster": "unencrypted_metadata_disclosure",
+    "data_flow": "WebAPI -> Browser",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P11",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Browser -> AuthService",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 7,
+    "scenario_id": "P12",
+    "cluster": "configuration_tampering",
+    "data_flow": "Admin -> ServerFileSystem (config)",
+    "cluster_normalized": "config_tampering"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S01",
+    "cluster": "unauthorized_study_access",
+    "data_flow": "Browser -> Project Phoenix Web API -> Studylist Service",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S02",
+    "cluster": "dicom_cache_tampering",
+    "data_flow": "Storage Service -> Server File System",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S03",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Browser -> Authentication Service",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S04",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service <-> PACS",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S05",
+    "cluster": "mitm_data_interception",
+    "data_flow": "Browser <-> Project Phoenix Web API",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S06",
+    "cluster": "export_injection_tampering",
+    "data_flow": "Project Phoenix Web API -> Client File System",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S07",
+    "cluster": "license_server_escalation",
+    "data_flow": "Project Phoenix Web API <-> License Server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S08",
+    "cluster": "dicom_cache_exfiltration",
+    "data_flow": "Storage Service -> Browser -> Client File System",
+    "cluster_normalized": "dicom_exfiltration"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S09",
+    "cluster": "session_hijacking_cookie_replay",
+    "data_flow": "Browser <-> Project Phoenix Web API",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 8,
+    "scenario_id": "S10",
+    "cluster": "dicom_store_replay_tampering",
+    "data_flow": "Storage Service <-> US Modality",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 8,
+    "scenario_id": "B01",
+    "cluster": "dos_log_exhaustion",
+    "data_flow": "Project Phoenix Web API -> Server File System (logs)",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 8,
+    "scenario_id": "B02",
+    "cluster": "unencrypted_dicom_transfer_disclosure",
+    "data_flow": "Storage Service <-> PACS",
+    "cluster_normalized": "dicom_exfiltration"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-001",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Auth Service \u2194 Client",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-002",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service \u2194 PACS",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-003",
+    "cluster": "unauthorized_file_read",
+    "data_flow": "Web API \u2194 Server File System",
+    "cluster_normalized": "unauthorized_access"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-004",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "License Server \u2194 Client",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-005",
+    "cluster": "csrf_data_exfiltration",
+    "data_flow": "Browser \u2194 Web API",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-006",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service \u2194 PACS/US",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-007",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Storage Service \u2192 Server File System",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-008",
+    "cluster": "dicom_injection_tampering",
+    "data_flow": "Storage Service \u2194 PACS",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-009",
+    "cluster": "credential_theft_phish",
+    "data_flow": "Browser \u2192 Auth Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-010",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Project Phoenix Web API \u2194 Studylist Service",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-011",
+    "cluster": "client_exfiltration",
+    "data_flow": "Browser \u2192 Client File System",
+    "cluster_normalized": "data_exfiltration"
+  },
+  {
+    "run": 9,
+    "scenario_id": "PHX-012",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service \u2194 PACS Store requests",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S01",
+    "cluster": "ad_credential_theft",
+    "data_flow": "Browser -> Auth Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S02",
+    "cluster": "auth_mitm_interception",
+    "data_flow": "Browser -> Auth Service (over network)",
+    "cluster_normalized": "mitm_interception"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S03",
+    "cluster": "dicom_metadata_injection",
+    "data_flow": "Storage Service <-> Modality/PACS",
+    "cluster_normalized": "dicom_tampering"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S04",
+    "cluster": "api_auth_bypass",
+    "data_flow": "Project Phoenix Web API -> Studylist Service -> Storage Service",
+    "cluster_normalized": "credential_theft"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S05",
+    "cluster": "file_permission_escalation",
+    "data_flow": "Storage Service -> Server File System (Temporary DICOM Cache)",
+    "cluster_normalized": "privilege_escalation"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S06",
+    "cluster": "session_replay_hijacking",
+    "data_flow": "Web Browser -> Project Phoenix Web API -> Storage Service -> Server File System",
+    "cluster_normalized": "session_hijacking"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S07",
+    "cluster": "dos_resource_exhaustion",
+    "data_flow": "Storage Service <-> Modality/PACS",
+    "cluster_normalized": "dos_resource_exhaustion"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S08",
+    "cluster": "license_server_hijacking",
+    "data_flow": "Project Phoenix Web API \u2194 License Server",
+    "cluster_normalized": "license_server_attack"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S09",
+    "cluster": "cross_site_scripting_export",
+    "data_flow": "Project Phoenix Web API -> Web Browser (GUI)",
+    "cluster_normalized": "xss_csrf_attack"
+  },
+  {
+    "run": 10,
+    "scenario_id": "S10",
+    "cluster": "audit_log_manipulation",
+    "data_flow": "Server File System (Log files)",
+    "cluster_normalized": "log_tampering"
+  }
+]

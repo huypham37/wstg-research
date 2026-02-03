@@ -1,0 +1,34 @@
+# Security Scenario Generation Output
+
+- experiment: 1
+- model: openai/gpt-oss-20b
+- run: 2
+- date: 0128
+- status: success
+- started_at: 2026-01-28T15:46:26.522094
+- generation_time_sec: 52.12
+- temperature: 0.95
+
+---
+
+<|channel|>analysis<|message|>Need produce 10+ scenarios.<|end|><|start|>assistant<|channel|>final<|message|>## Security Test Scenarios for Project Phoenix
+
+| # | Scenario ID | Name | Threat Category | Interface (Entry Point) | Data Flow(s) Involved | Attack Vector / How It Would Be Performed |
+|---|-------------|------|-----------------|--------------------------|-----------------------|-------------------------------------------|
+| 1 | **PHX‑STRIDE‑001** | **Credential Interception During AD Login** | Spoofing / Information Disclosure | `Web Browser → Authentication Service` (login page) | Authentication Service ↔ Active Directory | An attacker injects a malicious JavaScript payload into the web UI (e.g., via XSS or compromised CDN script) that captures the user’s credentials as they type and forwards them to an external exfiltration endpoint. The attacker then uses those AD credentials to log in from another workstation, impersonating a legitimate clinician. |
+| 2 | **PHX‑STRIDE‑002** | **Tampering of DICOM Files in Temporary Cache** | Tampering / Information Disclosure | `Storage Service → Server File System (Temporary DICOM Cache)` | Storage Service ↔ Server File System | An attacker with physical or network access to the application server writes a malicious DICOM file into the temporary cache folder. When the storage service processes the file, it is silently accepted and forwarded to the PACS or displayed in the client browser. The attacker can embed altered pixel data (e.g., false measurements) that are later used for clinical decision‑making. |
+| 3 | **PHX‑STRIDE‑003** | **Privilege Escalation via Unrestricted Log Access** | Elevation of Privilege / Information Disclosure | `Project Phoenix Web API → Server File System` (log writes/reads) | Project Phoenix Web API ↔ Server File System | An authenticated user with limited rights exploits a path‑traversal bug in the log‑writing routine to read sensitive logs that contain AD usernames, timestamps, and possibly PHI references. By parsing these logs, the attacker can identify which users accessed specific patient studies and then target those sessions for further attacks. |
+| 4 | **PHX‑STRIDE‑004** | **Denial of Service by Flooding Storage Service with Store Requests** | Denial of Service (DoS) | `US Modality / PACS → Storage Service` (Query/Retrieve/Store) | Storage Service ↔ US Modality; Storage Service ↔ PACS | An attacker on the hospital network sends a high volume of bogus DICOM store requests to the storage service, exhausting its I/O bandwidth and memory. Legitimate studies cannot be stored or retrieved, leading to operational downtime during critical imaging workflows. |
+| 5 | **PHX‑STRIDE‑005** | **Replay Attack on Study List Retrieval** | Spoofing / Tampering | `Studylist Service → Authentication Service` (Auth info) | Studylist Service ↔ Authentication Service; Studylist Service ↔ Storage Service | An attacker captures a valid authentication token during a legitimate session and replays it to the study list service, forcing the server to return an outdated or maliciously altered list of studies. The client then displays incorrect patient‑study associations, potentially leading to diagnostic errors. |
+| 6 | **PHX‑STRIDE‑006** | **Exfiltration via Client‑side PDF Export** | Information Disclosure | `Web Browser → Client File System` (Download PDF) | Project Phoenix Web API ↔ Web Browser; Web Browser ↔ Client File System | A malicious add‑on or compromised browser extension intercepts the download event for a PDF report, captures the file contents (which include PHI such as patient identifiers and measurement data), and uploads it to an external cloud storage. |
+| 7 | **PHX‑STRIDE‑007** | **License Server Spoofing & Forced Re‑License** | Spoofing / Denial of Service | `Project Phoenix Web API ↔ License Server` (license request) | Project Phoenix Web API ↔ License Server | An attacker deploys a rogue license server on the hospital network that mimics the legitimate one. When the web API queries for a valid license, it receives false confirmation and then immediately revokes or alters the license to prevent further usage, causing the application to shut down unexpectedly. |
+| 8 | **PHX‑STRIDE‑008** | **Manipulation of Client‑side Image Rendering Parameters** | Tampering / Information Disclosure | `Web Browser ↔ Human User` (GUI Interaction) | Web Browser ↔ Project Phoenix Web API; Web Browser ↔ Client File System | A clinician uses a custom browser console script to modify rendering parameters (e.g., window/level, contour thresholds). The modified settings are sent back to the server via an AJAX call and cached in the user profile. Subsequent sessions inherit these tampered values, leading to inconsistent image interpretation across users. |
+| 9 | **PHX‑STRIDE‑009** | **Unauthorized Access to PACS via Unrestricted Query** | Information Disclosure / Spoofing | `Storage Service ↔ PACS` (Query/Retrieve/Store) | Storage Service ↔ PACS | An attacker compromises the application server and crafts a query that requests all studies associated with a specific patient ID pattern. Because authentication is only performed against AD, if the attacker has an account with minimal privileges, they may still retrieve metadata or even full DICOM files without proper authorization, violating HIPAA privacy rules. |
+|10 | **PHX‑STRIDE‑010** | **Session Hijacking through Insecure Cookie Handling** | Spoofing / Information Disclosure | `Web Browser → Authentication Service` (login) & session cookie | Project Phoenix Web API ↔ Web Browser | The authentication service sets a session cookie without the `Secure` and `HttpOnly` flags. An attacker sniffing internal traffic captures this cookie, then injects it into another browser instance to impersonate the user, gaining access to all of that user’s studies and reports. |
+
+> **Prioritisation Notes**  
+> *Scenario 1 (credential interception)* and *Scenario 5 (replay attack on study list retrieval)* are top‑priority due to direct patient data exposure and potential for large scale compromise.  
+> *Scenario 2 (tampering of DICOM files in cache)* and *Scenario 6 (exfiltration via PDF export)* carry high clinical impact because they alter or leak PHI.  
+> *Scenario 4 (DoS via store flood)*, while not directly disclosing data, threatens patient care continuity and should be mitigated early.  
+
+These scenarios provide a focused set of test cases that align with the DFD trust boundaries, threat model, and the stringent confidentiality requirements inherent to medical imaging software.

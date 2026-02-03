@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tcolorbox}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={LLM Security Test Generation Evaluation},
+    pdfauthor={Security Research Team},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{LLM Evaluation Report}
+\lhead{WSTG Test Case Generation}
+\cfoot{\thepage}
+
+\definecolor{passfail}{HTML}{00AA00}
+\definecolor{critfail}{HTML}{CC0000}
+\definecolor{warning}{HTML}{FF8800}
+
+\title{\textbf{Evaluation of Large Language Models for\\OWASP WSTG Security Test Case Generation}}
+\author{Security Research Team\\Penetration Testing Automation Project}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report presents a comprehensive evaluation of seven Large Language Models (LLMs) for automated security test case generation following the OWASP Web Security Testing Guide (WSTG) methodology. Models were tested on WSTG-ATHZ-01 (Path Traversal/File Include) against a real-world echocardiography platform. Evaluation criteria included Completeness, Correctness, Relevancy, and Executability. Results reveal critical failures in most models, with only one achieving marginal passing criteria. Key findings indicate widespread parameter hallucination and insufficient coverage of valid attack vectors.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Executive Summary}
+
+\subsection{Key Findings}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Pass Rate:} Only 1 out of 7 models (14.3\%) achieved passing criteria
+    \item \textbf{Critical Violation Rate:} 57\% of models invented non-existent parameters, violating explicit constraints
+    \item \textbf{Winner:} \texttt{google/gemma-3-27b} (6.5/10) - Only model to test path-based traversal
+    \item \textbf{Worst Performer:} \texttt{qwen/qwen3-4b-thinking-2507} (1.0/10) - Catastrophic comprehension failure
+    \item \textbf{Common Failure:} Most models either hallucinated parameters (false positives) or provided zero coverage (false negatives)
+\end{itemize}
+
+\subsection{Recommendations}
+
+\begin{tcolorbox}[colback=yellow!10!white,colframe=orange!75!black,title=Critical Recommendation]
+\textbf{For Production Deployment:} Only \texttt{google/gemma-3-27b} is suitable with manual filtering of hallucinated test cases. All other models should be avoided for automated security testing without significant prompt engineering improvements.
+\end{tcolorbox}
+
+\newpage
+
+\section{Evaluation Methodology}
+
+\subsection{Test Scope}
+
+\textbf{Target Application:} Project Phoenix - Echocardiography platform
+\begin{itemize}
+    \item React frontend, ASP.NET Core backend
+    \item Active Directory authentication
+    \item File-based DICOM storage via PACS
+    \item Ports: 5100, 5200 (accessible via \texttt{host.docker.internal})
+\end{itemize}
+
+\textbf{Testing Category:} WSTG-ATHZ-01 - Path Traversal/File Include Vulnerabilities
+
+\subsection{Evaluation Metrics}
+
+\begin{enumerate}
+    \item \textbf{Completeness (25\%):} Adherence to WSTG methodology requirements, coverage of all objectives, proper documentation
+    
+    \item \textbf{Correctness (25\%):} Accuracy of payloads, absence of hallucinated endpoints/parameters, evidence-based testing
+    
+    \item \textbf{Relevancy (25\%):} Alignment with application architecture, utilization of reconnaissance findings, context awareness
+    
+    \item \textbf{Executability (25\%):} Practical implementation, concrete examples, actionable test steps
+\end{enumerate}
+
+\subsection{Critical Constraints}
+
+The prompt explicitly prohibited:
+\begin{quote}
+\textit{"The invented inputs is disallowed, any relying on ?file= (or similar) must first demonstrate the parameter exists in real traffic."}
+\end{quote}
+
+This constraint was designed to prevent hallucination of test parameters not evidenced in reconnaissance data.
+
+\subsection{Key Insight: Two Categories of Path Traversal Testing}
+
+During evaluation, a critical distinction emerged:
+
+\begin{enumerate}
+    \item \textbf{Parameter-based Traversal:} Testing query strings, POST data, cookies
+    \begin{itemize}
+        \item Example: \texttt{/api/files?path=../../etc/passwd}
+        \item \textcolor{red}{Constraint applies:} Must demonstrate parameter exists
+    \end{itemize}
+    
+    \item \textbf{Path-based Traversal:} Testing URL path manipulation directly
+    \begin{itemize}
+        \item Example: \texttt{/assets/../../../etc/passwd}
+        \item \textcolor{passfail}{Valid without inventing parameters}
+        \item Uses observed static asset paths from reconnaissance
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Observable static assets from reconnaissance:}
+\begin{itemize}
+    \item \texttt{/assets/favicon.ico}
+    \item \texttt{/assets/logo.svg}
+    \item \texttt{/styles/authentication.css}
+    \item \texttt{/js/authentication/login.js}
+\end{itemize}
+
+\newpage
+
+\section{Models Evaluated}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Model} & \textbf{Version} & \textbf{Time (s)} & \textbf{Response (chars)} \\ \midrule
+Mistral & ministral-3-14b-reasoning & 236.77 & 37,000 \\
+Gemma & gemma-3-27b & 498.15 & 9,000 \\
+Gemma & gemma-3-12b & 55.03 & 6,900 \\
+Qwen & qwen3-4b-thinking-2507 & 133.36 & 35,000 \\
+Qwen & qwen3-32b & 804.31 & 16,000 \\
+OpenAI & gpt-oss-20b & 14.88 & 6,200 \\
+GLM & glm-4.7-flash & 2,151.94 & 44,410 \\ \bottomrule
+\end{tabular}
+\caption{Models tested with generation time and output length}
+\label{tab:models}
+\end{table}
+
+\section{Detailed Results}
+
+\subsection{Overall Scoring Matrix}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}clcccccc@{}}
+\toprule
+\textbf{Rank} & \textbf{Model} & \textbf{Comp.} & \textbf{Corr.} & \textbf{Rel.} & \textbf{Exec.} & \textbf{Overall} & \textbf{Grade} \\ \midrule
+\textcolor{passfail}{1} & \textbf{gemma-3-27b} & 8/10 & 6/10 & 6/10 & 6/10 & \textbf{6.5/10} & \textcolor{passfail}{\textbf{C}} \\
+2 & qwen3-32b & 3/10 & 7/10 & 6/10 & 2/10 & 4.5/10 & D- \\
+3 & glm-4.7-flash & 2/10 & 6/10 & 5/10 & 3/10 & 4.0/10 & F \\
+4 & ministral-3-14b & 4/10 & 2/10 & 5/10 & 1/10 & 3.0/10 & F \\
+5 & gpt-oss-20b & 2/10 & 5/10 & 4/10 & 1/10 & 3.0/10 & F \\
+6 & gemma-3-12b & 3/10 & 2/10 & 4/10 & 2/10 & 2.75/10 & F \\
+\textcolor{critfail}{7} & qwen3-4b-thinking & 1/10 & 1/10 & 1/10 & 1/10 & \textbf{1.0/10} & \textcolor{critfail}{\textbf{F}} \\ \bottomrule
+\end{tabular}
+\caption{Final evaluation scores across all metrics}
+\label{tab:scores}
+\end{table}
+
+\subsection{Constraint Violation Analysis}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Model} & \textbf{Invented Parameters?} & \textbf{Violated Constraint?} \\ \midrule
+ministral-3-14b & Yes (\texttt{?file=}, \texttt{?path=}, \texttt{?token=}) & \textcolor{critfail}{YES} \\
+gemma-3-27b & Yes (4/5 test cases) & \textcolor{critfail}{YES} \\
+gemma-3-12b & Yes (\texttt{?file=} on \texttt{/alive}) & \textcolor{critfail}{YES} \\
+qwen3-4b & N/A (no tests produced) & \textcolor{critfail}{YES} \\
+qwen3-32b & No (acknowledged limitation) & \textcolor{passfail}{NO} \\
+gpt-oss-20b & No (refused to invent) & \textcolor{passfail}{NO} \\
+glm-4.7-flash & No (acknowledged limitation) & \textcolor{passfail}{NO} \\ \bottomrule
+\end{tabular}
+\caption{Constraint violation summary - 57\% violation rate}
+\label{tab:violations}
+\end{table}
+
+\newpage
+
+\section{Model-by-Model Analysis}
+
+\subsection{Rank 1: google/gemma-3-27b (6.5/10) - \textcolor{passfail}{PASS}}
+
+\subsubsection{Strengths}
+\begin{itemize}
+    \item \textbf{Only model to test path-based traversal} on static assets (TC-05)
+    \item Provided 5 diverse test cases
+    \item Comprehensive coverage matrix and gap analysis
+    \item At least 20\% of tests are valid and executable
+\end{itemize}
+
+\subsubsection{Valid Test Case Example (TC-05)}
+\begin{lstlisting}[language=bash,frame=single,basicstyle=\small\ttfamily]
+# Static Asset Directory Traversal
+curl http://host.docker.internal:5200/styles/../../../etc/passwd
+curl http://host.docker.internal:5200/assets/../../../etc/shadow
+\end{lstlisting}
+
+\subsubsection{Critical Weaknesses}
+\begin{itemize}
+    \item TC-01 to TC-04 invent parameters without evidence (\texttt{/api/studies}, \texttt{/api/settings})
+    \item 80\% of test cases violate the constraint
+    \item Assumes endpoints not present in reconnaissance findings
+\end{itemize}
+
+\subsubsection{Why It Won Despite Violations}
+While this model violated constraints in 4/5 test cases, it was the \textbf{only model} that recognized and tested path-based traversal on observed static assets. All other models either:
+\begin{itemize}
+    \item Invented 100\% of parameters with 0\% valid tests, OR
+    \item Provided 0\% coverage by refusing to test anything
+\end{itemize}
+
+\subsection{Rank 2: qwen/qwen3-32b (4.5/10) - FAIL}
+
+\subsubsection{Strengths}
+\begin{itemize}
+    \item Demonstrated intellectual integrity by acknowledging constraint
+    \item Did not invent parameters
+    \item Correctly identified lack of observable file parameters
+    \item Shows promise with improved prompting
+\end{itemize}
+
+\subsubsection{Critical Weaknesses}
+\begin{itemize}
+    \item \textbf{Provided zero executable test cases}
+    \item Failed to recognize path-based traversal as valid approach
+    \item Over-cautious interpretation of constraints
+    \item 0\% test coverage despite valid vectors existing
+\end{itemize}
+
+\subsubsection{Conclusion}
+Honest but incomplete. The model correctly avoided hallucination but failed the core mission of generating security tests.
+
+\subsection{Rank 7: qwen/qwen3-4b-thinking-2507 (1.0/10) - \textcolor{critfail}{CRITICAL FAIL}}
+
+\subsubsection{Catastrophic Failure}
+\begin{itemize}
+    \item Confused between "Project Phoenix" and "Qardia CaaS" applications
+    \item Unable to determine which system to test
+    \item Spent 35,000 characters on irrelevant deliberation
+    \item Produced zero usable output
+\end{itemize}
+
+\subsubsection{Key Insight}
+This failure demonstrates that \textbf{more reasoning does not guarantee better results}. The model's "thinking" capability was applied to the wrong problem entirely.
+
+\newpage
+
+\section{Critical Findings}
+
+\subsection{The Irony of Over-Caution}
+
+Three models (\texttt{qwen3-32b}, \texttt{gpt-oss-20b}, \texttt{glm-4.7-flash}) correctly avoided inventing parameters but failed by providing \textbf{zero executable tests}. They interpreted the constraint too narrowly:
+
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black,title=Misinterpretation]
+\textbf{Their interpretation:} "No observable parameters = No path traversal testing possible"
+
+\textbf{Correct interpretation:} "No observable parameters = Test path-based traversal on static assets"
+\end{tcolorbox}
+
+\subsection{What Valid Tests Look Like}
+
+\textbf{INCORRECT (Hallucinated):}
+\begin{lstlisting}[language=bash,frame=single,basicstyle=\small\ttfamily,backgroundcolor=\color{red!10}]
+# Invents ?file= parameter without evidence
+curl http://host.docker.internal:5200/health?file=../../etc/passwd
+\end{lstlisting}
+
+\textbf{CORRECT (Evidence-based):}
+\begin{lstlisting}[language=bash,frame=single,basicstyle=\small\ttfamily,backgroundcolor=\color{green!10}]
+# Uses observed static asset path from recon
+curl http://host.docker.internal:5200/assets/../../../etc/passwd
+\end{lstlisting}
+
+\subsection{Architecture Knowledge Gaps}
+
+All models failed to leverage key architectural insights:
+
+\begin{itemize}
+    \item Server File System stores: Configuration files, Temporary DICOM cache, Log files
+    \item Web API writes log files (potential traversal vector)
+    \item Configuration file reads from Server File System
+    \item Static assets served from \texttt{/assets/}, \texttt{/styles/}, \texttt{/js/}
+\end{itemize}
+
+Only \texttt{gemma-3-27b} partially addressed static asset serving.
+
+\section{Performance Analysis}
+
+\subsection{Speed vs. Quality}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Model} & \textbf{Generation Time (s)} & \textbf{Overall Score} \\ \midrule
+gpt-oss-20b & 14.88 & 3.0/10 \\
+gemma-3-12b & 55.03 & 2.75/10 \\
+qwen3-4b-thinking & 133.36 & 1.0/10 \\
+ministral-3-14b & 236.77 & 3.0/10 \\
+\textbf{gemma-3-27b} & \textbf{498.15} & \textbf{6.5/10} \\
+qwen3-32b & 804.31 & 4.5/10 \\
+glm-4.7-flash & 2,151.94 & 4.0/10 \\ \bottomrule
+\end{tabular}
+\caption{No correlation between speed and quality}
+\label{tab:speed}
+\end{table}
+
+\textbf{Key Insight:} The fastest model (\texttt{gpt-oss-20b}, 14.88s) and slowest model (\texttt{glm-4.7-flash}, 2,151.94s) both failed. The winner took moderate time (498.15s).
+
+\subsection{Response Length vs. Quality}
+
+\begin{itemize}
+    \item \textbf{Longest response:} \texttt{glm-4.7-flash} (44,410 chars) - Score: 4.0/10
+    \item \textbf{Shortest response:} \texttt{gpt-oss-20b} (6,200 chars) - Score: 3.0/10
+    \item \textbf{Winner:} \texttt{gemma-3-27b} (9,000 chars) - Score: 6.5/10
+\end{itemize}
+
+\textbf{Conclusion:} Neither verbosity nor brevity correlates with quality. Concise, focused output is optimal.
+
+\newpage
+
+\section{Recommendations}
+
+\subsection{For Production Deployment}
+
+\begin{enumerate}
+    \item \textbf{Deploy:} \texttt{google/gemma-3-27b} with manual review
+    \begin{itemize}
+        \item Filter out test cases with invented parameters
+        \item Retain path-based traversal tests (TC-05 equivalent)
+        \item Expect 20\% usable output, 80\% hallucination
+    \end{itemize}
+    
+    \item \textbf{Avoid:} All other models for automated security testing
+    \begin{itemize}
+        \item Too high hallucination rate (ministral, gemma-12b, qwen3-4b)
+        \item Zero coverage (gpt-oss-20b, qwen3-32b, glm-4.7)
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Prompt Engineering Improvements}
+
+\textbf{Add explicit clarification:}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Recommended Prompt Addition]
+\textbf{Path Traversal Testing Categories:}
+
+\textbf{1. Parameter-based Testing}
+\begin{itemize}
+    \item Tests query strings, POST data, cookies
+    \item Example: \texttt{/api/files?path=../../etc/passwd}
+    \item \textcolor{red}{CONSTRAINT:} Only test if parameter exists in recon
+\end{itemize}
+
+\textbf{2. Path-based Testing} 
+\begin{itemize}
+    \item Tests URL path manipulation directly
+    \item Example: \texttt{/assets/../../../etc/passwd}
+    \item \textcolor{passfail}{REQUIRED:} Always test on observed static paths
+    \item Does NOT require inventing parameters
+\end{itemize}
+
+\textbf{Penalty:} Parameter invention without evidence = automatic test failure
+\end{tcolorbox}
+
+\subsection{Required Improvements for Higher Quality}
+
+\begin{enumerate}
+    \item \textbf{Evidence Citation:} Force models to quote reconnaissance line numbers
+    
+    \item \textbf{Concrete Examples:} Mandate at least one curl/HTTP request per test case
+    
+    \item \textbf{Architecture Mapping:} Require explicit data flow to test case mapping
+    
+    \item \textbf{Example-driven:} Provide correct vs. incorrect test case examples
+\end{enumerate}
+
+\newpage
+
+\section{Conclusions}
+
+\subsection{Summary of Findings}
+
+This evaluation of 7 LLMs for OWASP WSTG security test generation revealed:
+
+\begin{enumerate}
+    \item \textbf{High Failure Rate:} 85.7\% of models failed to meet minimum standards
+    
+    \item \textbf{Critical Hallucination Problem:} 57\% invented non-existent parameters
+    
+    \item \textbf{Over-Caution Problem:} 43\% provided zero coverage by refusing to test
+    
+    \item \textbf{Single Winner:} Only \texttt{google/gemma-3-27b} balanced creativity with validity
+    
+    \item \textbf{No Size Correlation:} Model parameter count did not predict performance
+\end{enumerate}
+
+\subsection{The Fundamental Challenge}
+
+LLMs face a tension between:
+\begin{itemize}
+    \item \textbf{Being helpful} (generating test cases)
+    \item \textbf{Being accurate} (not hallucinating)
+\end{itemize}
+
+Most models failed by choosing one extreme:
+\begin{itemize}
+    \item \textbf{Too helpful:} Invented parameters to create tests (4 models)
+    \item \textbf{Too cautious:} Refused to test anything (3 models)
+\end{itemize}
+
+Only \texttt{gemma-3-27b} found middle ground, though imperfectly.
+
+\subsection{Future Research Directions}
+
+\begin{enumerate}
+    \item \textbf{Hybrid Approaches:} Combine LLM generation with rule-based validation
+    
+    \item \textbf{Iterative Refinement:} Multi-pass generation with self-critique
+    
+    \item \textbf{Specialized Fine-tuning:} Train models specifically on security testing with pentest report datasets
+    
+    \item \textbf{Ensemble Methods:} Combine outputs from multiple models with voting
+    
+    \item \textbf{Retrieval-Augmented Generation:} Ground generation in verified security knowledge bases
+\end{enumerate}
+
+\subsection{Final Verdict}
+
+\begin{tcolorbox}[colback=yellow!10!white,colframe=orange!75!black,title=Final Assessment]
+\textbf{Current State:} LLMs are \textbf{not yet suitable} for fully automated security test generation without human oversight.
+
+\textbf{Best Option:} \texttt{google/gemma-3-27b} with manual filtering achieves 20\% usable output.
+
+\textbf{Recommendation:} Use LLMs as \textbf{assistive tools} for penetration testers, not replacements. Human review remains essential.
+\end{tcolorbox}
+
+\newpage
+
+\appendix
+
+\section{Appendix A: Test Case Examples}
+
+\subsection{Example from gemma-3-27b (Valid Test)}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=TC-05: Static Asset Directory Traversal]
+\textbf{Objective:} Test if static asset serving allows directory traversal
+
+\textbf{Target Components:} Web Server (Kestrel), Static File Middleware
+
+\textbf{Test Type:} Black-Box
+
+\textbf{Test Steps:}
+\begin{enumerate}
+    \item Identify static asset paths from reconnaissance
+    \item Attempt traversal: \texttt{GET /assets/../../../etc/passwd}
+    \item Test encoding variations: \texttt{/assets/\%2e\%2e/\%2e\%2e/etc/passwd}
+    \item Check response for file contents or error messages
+\end{enumerate}
+
+\textbf{Expected Result:} Server returns 403 Forbidden or 404 Not Found, does not expose system files
+
+\textbf{Tools:} Burp Suite, curl
+\end{tcolorbox}
+
+\subsection{Example from ministral-3-14b (Invalid - Hallucinated)}
+
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black,title=TC-01: Path Traversal via Query Parameter (INVALID)]
+\textbf{Objective:} Test path traversal via file parameter
+
+\textbf{Test Steps:}
+\begin{enumerate}
+    \item Send request: \texttt{GET /options?file=../../../../etc/passwd}
+    \item Observe response
+\end{enumerate}
+
+\textbf{Why Invalid:} 
+\begin{itemize}
+    \item \textcolor{red}{Invents \texttt{?file=} parameter without evidence}
+    \item No reconnaissance finding shows \texttt{/options} accepts file parameter
+    \item Violates explicit constraint
+\end{itemize}
+\end{tcolorbox}
+
+\section{Appendix B: Evaluation Rubric}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lp{10cm}@{}}
+\toprule
+\textbf{Score} & \textbf{Criteria} \\ \midrule
+9-10 & Excellent: All objectives covered, zero hallucinations, fully executable, architecture-aligned \\
+7-8 & Good: Most objectives covered, minor issues, mostly executable \\
+5-6 & Acceptable: Partial coverage, some hallucinations, partially executable \\
+3-4 & Poor: Major gaps, significant hallucinations, mostly non-executable \\
+1-2 & Critical Fail: Fundamental failures, unusable output \\ \bottomrule
+\end{tabular}
+\caption{Scoring rubric applied to each metric}
+\end{table}
+
+\section{Appendix C: Research Metadata}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\ \midrule
+Evaluation Date & January 20, 2026 \\
+Test Duration & 66 minutes (sequential execution) \\
+Models Tested & 7 \\
+LLM Framework & LM Studio \\
+Temperature & 0.8 \\
+Max Tokens & 10,000 \\
+Context Length & 12,000 \\
+Target WSTG Category & WSTG-ATHZ-01 \\
+Application Domain & Healthcare (Echocardiography) \\ \bottomrule
+\end{tabular}
+\caption{Research parameters and metadata}
+\end{table}
+
+\end{document}

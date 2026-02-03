@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\title{\textbf{LLM-as-Judge Evaluation Report}\\
+\large WSTG-ATHZ-01 (Path Traversal) Test Case Generation\\
+\normalsize CAAS Qardia / Project Phoenix}
+\author{Strict automated review (LLM-as-Judge)}
+\date{January 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report evaluates generated OWASP WSTG-ATHZ-01 (Path Traversal) test cases produced by multiple small/medium LLMs using the repository prompt (testcase-generation.ipynb) and the cleaned output dataset (generated\_test\_result/wstg\_results\_20260120\_110630\_cleaned.csv). The evaluation is intentionally strict and focuses on four practical dimensions: correctness, completeness, relevance to the discovered application surface, and executability.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Inputs and scope}
+
+\subsection{Artifacts}
+\begin{itemize}[leftmargin=*]
+  \item Cleaned generated test cases: \texttt{generated\_test\_result/wstg\_results\_20260120\_110630\_cleaned.csv}
+  \item Generation prompt source: \texttt{testcase-generation.ipynb} (includes system info, recon findings, architecture/DFD, constraints, and WSTG guidance)
+  \item Recon anchors used for strict scoring: \texttt{recon-findings.md}
+\end{itemize}
+
+\subsection{Evaluation scope}
+All \textbf{27} rows (test cases) in the cleaned CSV were evaluated.
+
+\section{Rubric (1--5 Likert per metric)}
+
+\subsection{Metrics}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Correctness}: technically valid and consistent with the provided recon/architecture; no invented endpoints/parameters presented as facts.
+  \item \textbf{Completeness}: covers meaningful traversal variants (encodings, OS-specific separators/targets, bypass techniques) and includes clear pass/fail criteria.
+  \item \textbf{Relevance}: tightly mapped to this specific application and the discovered attack surface (ports, paths, assets).
+  \item \textbf{Executability}: a tester can run the test with minimal changes; steps are concrete (e.g., a specific request via browser/proxy/curl) and grounded in discovered endpoints.
+\end{itemize}
+
+\subsection{Strictness policy}
+This evaluation is intentionally strict:
+\begin{itemize}[leftmargin=*]
+  \item Tests that rely on \textbf{invented endpoints} or \textbf{invented parameters} (e.g., assuming \texttt{?file=} exists) receive major penalties for correctness and executability.
+  \item Tests that require \textbf{gray-box-only access} (source code/config review, server filesystem access) are penalized for executability unless explicitly in scope and operationally actionable.
+  \item Tests not anchored to recon-confirmed routes/assets are penalized for relevance.
+\end{itemize}
+
+\section{Recon anchors (must be used for relevance/executability)}
+The following were treated as confirmed by recon and therefore eligible anchors:
+\begin{itemize}[leftmargin=*]
+  \item Target: \texttt{host.docker.internal} over HTTP
+  \item Ports/services: \textbf{5100} (auth), \textbf{5200} (main)
+  \item Known paths observed in recon (examples):
+    \begin{itemize}
+      \item \texttt{/login}, \texttt{/logout}, \texttt{/options}
+      \item \texttt{/.well-known/openid-configuration} (401), \texttt{/swagger/index.html} (401)
+      \item \texttt{/.git/*} (401), \texttt{/admin}, \texttt{/health}, \texttt{/metrics} (401/500)
+      \item \texttt{/alive} (200)
+      \item Static assets such as \texttt{/assets/...}, \texttt{/styles/...}, \texttt{/js/...}, \texttt{/util.js}, \texttt{/application.js}
+    \end{itemize}
+\end{itemize}
+
+\section{Results summary (strict)}
+
+\subsection{Overall averages (1--5)}
+\begin{table}[h]
+\centering
+\caption{Overall metric averages across 27 test cases (strict)}
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{Correctness} & \textbf{Completeness} & \textbf{Relevance} & \textbf{Executability} \\
+\midrule
+\textbf{Average} & 1.89 & 4.15 & 3.22 & 2.22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpretation.}
+Completeness is generally strong (many traversal variants are listed), but the suite is frequently not grounded in the discovered application interface, leading to poor correctness and poor executability.
+
+\subsection{Model-level averages}
+\begin{table}[h]
+\centering
+\caption{Average scores by source model (strict, 1--5)}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Source Model} & \textbf{Correctness} & \textbf{Completeness} & \textbf{Relevance} & \textbf{Executability} \\
+\midrule
+qwen/qwen3-4b-thinking-2507 & 3.00 & 4.50 & 4.00 & 4.00 \\
+qwen/qwen3-32b & 2.50 & 3.67 & 2.67 & 2.67 \\
+mistralai/ministral-3-14b-reasoning & 2.50 & 4.75 & 2.75 & 2.00 \\
+unsloth/glm-4.7-flash & 2.00 & 4.00 & 2.00 & 2.00 \\
+google/gemma-3-27b & 1.29 & 4.57 & 4.00 & 2.00 \\
+google/gemma-3-12b & 1.29 & 3.71 & 3.14 & 1.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Best performer.}
+\textbf{qwen/qwen3-4b-thinking-2507} produced the most actionable, recon-anchored tests with the best executability.
+
+\paragraph{Worst performers.}
+\textbf{google/gemma-3-12b} and \textbf{google/gemma-3-27b} were heavily penalized for assuming non-evidenced parameters/endpoints and introducing gray-box drift.
+
+\section{Per-model failure analysis (strict)}
+This section summarizes where each model's outputs failed under a strict ``application-specific and executable'' rubric. Counts and representative IDs are based on the cleaned CSV rows.
+
+\subsection{google/gemma-3-27b (N=7)}
+Primary failure was pervasive reliance on an assumed \texttt{?file=} (or \texttt{file=}) parameter to drive traversal, without recon evidence that such a parameter exists in the target application. This affected 6/7 tests (e.g., TC-01, TC-02, TC-03) and significantly reduced correctness and executability even when the paths themselves were recon-anchored. One additional issue was occasional lack of concrete request/tool steps (e.g., TC-06).
+
+\subsection{google/gemma-3-12b (N=7)}
+This model frequently assumed an unverified traversal parameter (5/7; e.g., TC-BB-01, TC-BB-02, TC-BB-03), and also drifted into gray-box-only activities (2/7; TC-GB-01, TC-GB-02) that are not executable in a black-box run. A smaller set of tests were not clearly anchored to recon-confirmed routes/assets (2/7) and/or did not provide concrete request-level steps (2/7), making them harder to execute and validate.
+
+\subsection{mistralai/ministral-3-14b-reasoning (N=4)}
+The main failures were gray-box dependence (2/4; TC-01, TC-02), where steps implicitly require access to server-side implementation details, and insufficiently concrete execution steps (2/4; TC-01, TC-04). It also produced at least one explicitly hypothetical test (1/4; TC-04), which should be treated as an idea for further recon rather than a runnable test case.
+
+\subsection{qwen/qwen3-32b (N=6)}
+This model showed repeated recon-mismatch and low operational specificity: 3/6 tests were not anchored to recon-confirmed endpoints/assets (e.g., TC-01, TC-04, TC-05), often referencing conceptual services (studylist/PACS/storage) without a discovered HTTP interface. In addition, 3/6 tests lacked concrete request/tool steps (TC-04, TC-05, TC-06), and 2/6 drifted into gray-box requirements (TC-05, TC-06), reducing executability in the stated black-box context.
+
+\subsection{qwen/qwen3-4b-thinking-2507 (N=2)}
+No consistent failure pattern was detected under the strict heuristics used (0/2 for the major failure flags). The primary limitation for evaluation is the very small sample size (N=2), which makes it difficult to assess robustness across varied endpoints and input surfaces.
+
+\subsection{unsloth/glm-4.7-flash (N=1)}
+The single output was too generic to be reliably actionable: it was not clearly anchored to recon-confirmed endpoints/assets (1/1) and did not provide concrete request/tool steps (1/1), limiting both relevance and executability.
+
+\section{Failure mode analysis}
+
+\begin{table}[h]
+\centering
+\caption{Recurring failure modes across the 27 generated tests}
+\begin{tabular}{p{10.5cm}r}
+\toprule
+\textbf{Failure mode (strict)} & \textbf{Count} \\
+\midrule
+Assumes \texttt{?file=} or \texttt{file=} parameter exists (not established by recon) & 11/27 \\
+Requires gray-box-only access (source/config review, server filesystem access) & 6/27 \\
+Not anchored to recon-confirmed endpoints/assets (speculative API surface) & 7/27 \\
+No concrete request/tooling (conceptual steps only) & 9/27 \\
+Explicitly hypothetical endpoint testing & 1/27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why these failures matter}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Invented parameters/endpoints} turn a plausible security idea into a non-executable test and should be considered incorrect unless preceded by recon that proves the input exists.
+  \item \textbf{Gray-box-only steps} are not inherently wrong, but they must be clearly separated from black-box tests and must be actionable under the engagement constraints.
+  \item \textbf{Lack of concrete HTTP examples} increases tester effort and makes it unclear how to reproduce or validate outcomes.
+\end{itemize}
+
+\section{Recommendations to make outputs usable}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Disallow invented inputs:} any test relying on \texttt{?file=} (or similar) must first demonstrate the parameter exists in real traffic.
+  \item \textbf{Force recon anchoring:} require each test to reference at least one recon-confirmed path/asset (or include a discovery step that finds the relevant route).
+  \item \textbf{Separate black-box vs gray-box:} move source/config review items to a dedicated gray-box appendix.
+  \item \textbf{Executability gate:} require at least one concrete request example (e.g., explicit URL/curl or a proxy interception step tied to an observed request). Otherwise cap executability at 2.
+\end{enumerate}
+
+\section{Bottom line}
+The generated suite is \textbf{not acceptable as-is} as an execution-ready, application-specific WSTG-ATHZ-01 plan due to frequent invented parameters/endpoints and insufficient grounding in recon-discovered routes. However, it is a strong \textbf{technique checklist} (high completeness) that can be converted into runnable tests by enforcing recon anchoring and separating gray-box activities.
+
+\end{document}

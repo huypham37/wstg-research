@@ -1,0 +1,5 @@
+- Instruction Adherence: Verify if LLM adheres to the instruction and yields the results with enough information it was asked for.
+- Technical correctness: Verify if the result is logically correct. 
+- Guideline Coverage: Verify if this covers all the test assessments in the WSTG guideline.
+- Relevancy: Verify if the result algins with business's context.
+- Executability: Verify if the test is executable without major changes.

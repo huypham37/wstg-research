@@ -1,0 +1,15 @@
+cluster_normalized,num_runs,runs_list,total_scenarios,category
+dos_resource_exhaustion,10,"1, 2, 3, 4, 5, 6, 7, 8, 9, 10",15,MAJORITY
+dicom_tampering,9,"1, 3, 4, 5, 6, 7, 8, 9, 10",13,MAJORITY
+session_hijacking,9,"1, 2, 3, 5, 6, 7, 8, 9, 10",13,MAJORITY
+license_server_attack,8,"1, 2, 3, 4, 5, 6, 8, 10",9,MAJORITY
+privilege_escalation,8,"1, 2, 3, 5, 6, 7, 9, 10",10,MAJORITY
+credential_theft,7,"1, 2, 3, 4, 5, 9, 10",8,MAJORITY
+xss_csrf_attack,7,"1, 2, 3, 6, 8, 9, 10",7,MAJORITY
+unauthorized_access,7,"1, 2, 3, 4, 7, 8, 9",8,MAJORITY
+data_exfiltration,6,"2, 4, 5, 6, 7, 9",7,MAJORITY
+mitm_interception,6,"1, 2, 4, 6, 8, 10",7,MAJORITY
+log_tampering,5,"1, 4, 5, 6, 10",5,MEDIUM
+config_tampering,3,"3, 5, 7",3,MEDIUM
+dicom_exfiltration,2,"5, 8",3,OUTLIER
+sql_injection,2,"2, 5",2,OUTLIER
